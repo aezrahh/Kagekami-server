@@ -97,4 +97,4 @@ Tests: `npm test`.
 ## Website
 
 The game's website lives in `docs/` (plain HTML, no build). It is served by GitHub Pages:
-Settings > Pages > Deploy from a branch > `main` / `/docs`. Address: https://aezrahh.github.io/kagekami-server/
+Settings > Pages > Deploy from a branch > `main` / `/docs`. Address: https://aezrahh.github.io/Kagekami-server/
