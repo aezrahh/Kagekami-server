@@ -93,3 +93,8 @@ Caddy), `KK_TRUST_PROXY=1` (on by itself on Render; set it behind another proxy 
 the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`.
 
 Tests: `npm test`.
+
+## Website
+
+The game's website lives in `docs/` (plain HTML, no build). It is served by GitHub Pages:
+Settings > Pages > Deploy from a branch > `main` / `/docs`. Address: https://aezrahh.github.io/kagekami-server/

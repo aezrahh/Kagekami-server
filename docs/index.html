@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kage Kami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Kage Kami is a free fan-made MOBA set in the shinobi world. Five Great Villages, 65 ninjas, ranked play and four modes.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a night-ink scroll. Full-bleed bands (hero, modes, villages, release, download), each with a centred 1120px inner column. */
+:root{
+  --ink:#0d1019;        /* page ground */
+  --ink-2:#151a27;      /* raised band */
+  --ink-3:#1e2536;      /* cards, chips */
+  --paper:#ece4d3;      /* main text, scroll colour */
+  --dim:#a9a395;        /* secondary text */
+  --chakra:#ff7b3a;     /* Kurama-chakra accent, used sparingly */
+  --line:#2a3246;
+  --leaf:#5fae5a; --cloud:#e8c547; --stone:#b08a63; --mist:#5aa6d6; --sand:#d9a35b;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--f-body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--chakra);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+h3{font-size:1.25rem}
+p{margin:0}
+.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--chakra)}
+.lede{color:var(--dim);max-width:62ch}
+section{padding-block:clamp(56px,8vw,96px)}
+.band{background:var(--ink-2)}
+.head{display:grid;gap:12px;margin-bottom:36px}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--ink)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem var(--f-display);text-decoration:none}
+.brand img{height:44px;width:auto}
+nav.top ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:.92rem}
+nav.top ul a{text-decoration:none;color:var(--dim)}
+nav.top ul a:hover{color:var(--paper)}
+@media (max-width:760px){nav.top ul{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--ink-3);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--dim)}
+.btn.primary{background:var(--chakra);border-color:var(--chakra);color:#1a0d05}
+.btn.sm{padding:8px 14px;font-size:.9rem;margin-left:auto}
+@media (max-width:760px){.btn.sm{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;padding-block:clamp(72px,12vw,150px) clamp(56px,8vw,96px);overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url(assets/hero.jpg) center 30%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,16,25,.55) 0%,rgba(13,16,25,.82) 60%,var(--ink) 100%)}
+.hero .wrap{display:grid;gap:22px}
+.hero h1{font-size:clamp(3.2rem,10vw,6.5rem);letter-spacing:.01em}
+.hero h1 .kanji{display:block;font-size:.32em;letter-spacing:.5em;color:var(--chakra);margin-bottom:.4em;font-weight:600}
+.hero p.tag{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ver{font:500 .85rem var(--f-mono);color:var(--dim)}
+.ver b{color:var(--paper)}
+.stats{display:flex;flex-wrap:wrap;gap:28px 44px;margin-top:18px;padding-top:22px;border-top:1px solid var(--line)}
+.stats div{display:grid}
+.stats strong{font:800 2rem var(--f-display);font-variant-numeric:tabular-nums}
+.stats span{font-size:.85rem;color:var(--dim)}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.mode{background:var(--ink-3);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mode .body{padding:20px 22px 24px;display:grid;gap:10px;align-content:start}
+.mode .meta{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mode p{color:var(--dim);font-size:.95rem}
+
+/* placeholder image slot: shows the file name until Jay drops the file in */
+.slot{position:relative;aspect-ratio:16/9;max-width:100%;background:repeating-linear-gradient(135deg,var(--ink-2) 0 12px,var(--ink) 12px 24px);border-bottom:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .lbl{position:absolute;inset:auto 10px 10px auto;font:500 .7rem var(--f-mono);color:var(--dim);background:var(--ink);padding:4px 8px;border-radius:4px;border:1px dashed var(--line)}
+.slot.filled .lbl{display:none}
+
+/* villages */
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.vtab{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--ink-3);color:var(--paper);font:600 .95rem var(--f-body);cursor:pointer}
+.vtab img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--paper)}
+.vtab[aria-selected="true"]{border-color:var(--vc);box-shadow:inset 0 0 0 1px var(--vc)}
+.vtab small{font:500 .75rem var(--f-mono);color:var(--dim)}
+.vpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+@media (max-width:760px){.vpanel{grid-template-columns:1fr}}
+.vinfo{display:grid;gap:14px}
+.vinfo h3{font-size:1.8rem;color:var(--vc)}
+.vinfo p{color:var(--dim)}
+.roster{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.roster li{padding:7px 12px;border-radius:6px;background:var(--ink-3);border:1px solid var(--line);border-left:3px solid var(--vc);font-size:.93rem}
+.dev{margin-top:22px;font-size:.92rem;color:var(--dim)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.gallery .slot{border-radius:8px;border:1px solid var(--line)}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 32px}
+.feat{display:grid;gap:6px;padding-top:14px;border-top:2px solid var(--line)}
+.feat h3{font-size:1.08rem}
+.feat p{color:var(--dim);font-size:.94rem}
+
+/* release */
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+@media (max-width:860px){.rel{grid-template-columns:1fr}}
+.latest{background:var(--ink-3);border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;gap:12px;align-content:start}
+.latest .num{font:800 3.4rem/1 var(--f-display);color:var(--chakra)}
+.latest .date{font:500 .82rem var(--f-mono);color:var(--dim)}
+.log{list-style:none;margin:0;padding:0;display:grid}
+.log li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.log li b{font:500 .95rem var(--f-mono);color:var(--paper);font-variant-numeric:tabular-nums}
+.log li span{color:var(--dim)}
+
+/* download */
+.dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+@media (max-width:860px){.dl{grid-template-columns:1fr}}
+.req{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem}
+.req li{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;background:var(--ink-3);border-radius:6px}
+.req li span:first-child{color:var(--dim)}
+.steps{margin:0;padding-left:1.2em;display:grid;gap:6px;color:var(--dim)}
+
+footer{border-top:1px solid var(--line);padding-block:36px;font-size:.86rem;color:var(--dim)}
+footer .wrap{display:grid;gap:14px}
+footer .links{display:flex;flex-wrap:wrap;gap:18px}
+.disc{max-width:80ch}
+</style>
+</head>
+<body>
+
+<!--
+  =====================================================================
+  KAGE KAMI WEBSITE. Edit the SITE settings in the script at the bottom
+  (play link, Discord, socials). Drop images into assets/ with the file
+  names shown on the grey striped boxes; they appear automatically.
+  Full list of files: see README.md next to this page.
+  =====================================================================
+-->
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="Kage Kami" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span>Kage Kami</span></a>
+    <ul>
+      <li><a href="#modes">Modes</a></li>
+      <li><a href="#villages">Villages</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#patch">Patch notes</a></li>
+    </ul>
+    <a class="btn primary sm" href="#download">Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg" role="img" aria-label="The Hokage Rock above the Hidden Leaf"></div>
+  <div class="wrap">
+    <span class="eyebrow">Free fan-made MOBA · PC</span>
+    <h1><span class="kanji">影 神</span>Kage Kami</h1>
+    <p class="tag">Five Great Villages. One battlefield. Lead your shinobi through lanes, jungle and the Ten-Tails crater, and climb the ranks until the village names you Kage.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download for Windows</a>
+      <a class="btn" id="playBtn" href="#" hidden>Play in browser</a>
+      <a class="btn" href="#modes">See the modes</a>
+    </div>
+    <p class="ver">Current version <b id="verTop">25.8</b> · Server 2.6.0</p>
+    <div class="stats">
+      <div><strong>65</strong><span>playable ninjas</span></div>
+      <div><strong>5</strong><span>Great Villages</span></div>
+      <div><strong>5</strong><span>game modes</span></div>
+      <div><strong>Top 500</strong><span>Kage leaderboard</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Game modes</span>
+      <h2>Pick your battlefield</h2>
+      <p class="lede">Every mode runs on the same kits, items and ninja tools, so what you learn in one carries into the rest.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-five-villages.jpg"><span class="lbl">mode-five-villages.jpg</span></div>
+        <div class="body">
+          <span class="meta">5 villages · free for all</span>
+          <h3>Five Villages</h3>
+          <p>All five Great Villages on one pentagon map. Outer lanes link neighbours, mid lanes run through the Ten-Tails crater, and the last Kage Tower standing wins. Rosters are village-locked and lore-accurate.</p>
+        </div>
+      </article>
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-two-village-rift.jpg"><span class="lbl">mode-two-village-rift.jpg</span></div>
+        <div class="body">
+          <span class="meta">5v5 · three lanes</span>
+          <h3>Two-Village Rift</h3>
+          <p>The classic 5v5. Three lanes, a full jungle, summoning bosses and the Ten-Tails Husk. Two villages, one Kage Tower each.</p>
+        </div>
+      </article>
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-arame.jpg"><span class="lbl">mode-arame.jpg</span></div>
+        <div class="body">
+          <span class="meta">All random · one lane</span>
+          <h3>Arame</h3>
+          <p>Random ninjas, one lane and nonstop fighting. Kinjutsu augments change your kit as the match goes on.</p>
+        </div>
+      </article>
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-kami-kura.jpg"><span class="lbl">mode-kami-kura.jpg</span></div>
+        <div class="body">
+          <span class="meta">Auto battler</span>
+          <h3>Kami Kura</h3>
+          <p>Draft ninjas, place them on your board and let them fight it out. Build around village bonuses and be the last one standing.</p>
+        </div>
+      </article>
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-ranked.jpg"><span class="lbl">mode-ranked.jpg</span></div>
+        <div class="body">
+          <span class="meta">Online · role queue</span>
+          <h3>Ranked</h3>
+          <p>Queue for your role and climb the tiers to Kage. The climb is meant to be hard. The best players sit on the server-wide Top 500 board.</p>
+        </div>
+      </article>
+      <article class="mode">
+        <div class="slot" data-src="assets/shots/mode-chunin-exam.jpg"><span class="lbl">mode-chunin-exam.jpg</span></div>
+        <div class="body">
+          <span class="meta">1v1 · arena</span>
+          <h3>Chūnin Exam Arena</h3>
+          <p>One-on-one bouts on hand-built stages. Ultimates open at 15 seconds, so every round builds to a big moment.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="villages" class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Roster</span>
+      <h2>Five villages, 65 ninjas</h2>
+      <p class="lede">Each ninja has a passive, three jutsu and an ultimate that changes the fight. Pick a village to see who fights for it.</p>
+    </div>
+    <div class="vtabs" role="tablist" id="vtabs"></div>
+    <div class="vpanel" id="vpanel" role="tabpanel"></div>
+    <p class="dev">38 more ninjas are in development and arrive village by village as their models and animations are finished.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Screenshots</span>
+      <h2>From the battlefield</h2>
+    </div>
+    <div class="gallery">
+      <div class="slot" data-src="assets/shots/shot-1.jpg"><span class="lbl">shot-1.jpg</span></div>
+      <div class="slot" data-src="assets/shots/shot-2.jpg"><span class="lbl">shot-2.jpg</span></div>
+      <div class="slot" data-src="assets/shots/shot-3.jpg"><span class="lbl">shot-3.jpg</span></div>
+      <div class="slot" data-src="assets/shots/shot-4.jpg"><span class="lbl">shot-4.jpg</span></div>
+      <div class="slot" data-src="assets/shots/shot-5.jpg"><span class="lbl">shot-5.jpg</span></div>
+      <div class="slot" data-src="assets/shots/shot-6.jpg"><span class="lbl">shot-6.jpg</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What's inside</span>
+      <h2>Built like a real MOBA</h2>
+    </div>
+    <div class="feats">
+      <div class="feat"><h3>Ninja tools on D and F</h3><p>Body Flicker, Healing Scroll, Reverse Summon and seven more. Pick two before every match.</p></div>
+      <div class="feat"><h3>Chakra natures</h3><p>Fire, wind, lightning, earth and water counter each other, so matchups matter.</p></div>
+      <div class="feat"><h3>Items with passives</h3><p>Full items build from components and carry passives. Save your own item sets and the shop follows them.</p></div>
+      <div class="feat"><h3>Jungle and bosses</h3><p>Camps in every sector, five summoning bosses and the Ten-Tails Husk for the late game.</p></div>
+      <div class="feat"><h3>Smart bots</h3><p>Bots lane, jungle, build and level their skills in the recommended order. Play offline any time.</p></div>
+      <div class="feat"><h3>Online play</h3><p>East and West servers, ranked role queue, Village War and the Top 500 leaderboard.</p></div>
+      <div class="feat"><h3>Your keys, your HUD</h3><p>Rebind every key, resize the minimap, pin the ninja info panel and pick the map look you like.</p></div>
+      <div class="feat"><h3>Japanese voices</h3><p>Battle voices for the roster plus an announcer for kills, towers and bosses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="patch">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Patch notes</span>
+      <h2>What changed lately</h2>
+    </div>
+    <div class="rel">
+      <div class="latest">
+        <span class="eyebrow">Latest release</span>
+        <span class="num" id="verBig">25.8</span>
+        <span class="date">Latest update</span>
+        <h3>Hidden Stone kit identity</h3>
+        <p class="lede">Every Hidden Stone ninja's jutsu were reworked so the village plays like itself: heavy earth techniques, tough frontliners and slow, crushing control. Hidden Leaf, Sand and Cloud got the same treatment in the releases before it.</p>
+      </div>
+      <ul class="log">
+        <li><b>25.7</b><span>Hidden Sand kit identity. Sand, wind and puppet jutsu now feel distinct from the other villages.</span></li>
+        <li><b>25.6</b><span>Hidden Leaf kit identity across 43 jutsu.</span></li>
+        <li><b>25.5</b><span>Jutsu cooldowns now shrink as you rank them up.</span></li>
+        <li><b>25.4</b><span>Hidden Cloud kit identity. Lightning speed and raw strength across 33 jutsu.</span></li>
+        <li><b>25.3</b><span>Hit marks. A mark and a sound tell you when your jutsu lands on a rival ninja. Turn it off in settings.</span></li>
+        <li><b>25.2</b><span>Skillshots fly faster and wider, so aimed jutsu land more often.</span></li>
+        <li><b>25.1</b><span>Enemy camp timers only show after your team takes the camp.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="band">
+  <div class="wrap dl">
+    <div class="head" style="margin:0">
+      <span class="eyebrow">Download</span>
+      <h2>Get Kage Kami for Windows</h2>
+      <p class="lede">The desktop launcher keeps the game up to date from GitHub releases. Download the full zip once, then the launcher fetches the small update zips for you.</p>
+      <div class="cta" style="margin-top:10px">
+        <a class="btn primary" href="https://github.com/aezrahh/Kagekami-server/releases/latest" target="_blank" rel="noopener">Latest release on GitHub</a>
+        <a class="btn" href="https://github.com/aezrahh/Kagekami-server/releases" target="_blank" rel="noopener">All releases</a>
+      </div>
+      <ol class="steps" style="margin-top:14px">
+        <li>Open the latest release and download <code>kage-kami-X.Y-full.zip</code>.</li>
+        <li>Unzip it anywhere and run the Kage Kami launcher.</li>
+        <li>Pick the East or West server in the launcher for online play.</li>
+      </ol>
+    </div>
+    <ul class="req" aria-label="System requirements">
+      <li><span>System</span><span>Windows 10 or 11, 64-bit</span></li>
+      <li><span>Graphics</span><span>Any GPU with WebGL 2</span></li>
+      <li><span>Memory</span><span>4 GB RAM</span></li>
+      <li><span>Storage</span><span>About 500 MB unzipped</span></li>
+      <li><span>Online</span><span>Internet for ranked and Village War</span></li>
+      <li><span>Price</span><span>Free</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links" id="social">
+      <a href="https://github.com/aezrahh/Kagekami-server" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="disc">Kage Kami is a non-commercial fan project. It is not affiliated with, endorsed by or connected to Masashi Kishimoto, Shueisha, Studio Pierrot, VIZ Media, Bandai Namco or CyberConnect2. Naruto and all related names and characters belong to their owners. No money is charged for the game.</p>
+    <p>Kage Kami <span id="verFoot">25.8</span></p>
+  </div>
+</footer>
+
+<script>
+/* ===== SITE SETTINGS: edit these ===== */
+const SITE = {
+  version: "25.8",
+  playUrl: "",          // a public link to play in the browser; leave "" to hide the button
+  links: {              // footer links; leave "" to hide
+    discord: "",
+    youtube: "",
+    x: "",
+    tiktok: ""
+  }
+};
+
+/* Village data. Portraits are optional: drop assets/ninjas/<id>.png to show one later. */
+const VILLAGES = [
+  { id:"leaf",  name:"Hidden Leaf",  kanji:"木ノ葉", col:"var(--leaf)",  sym:"assets/villages/leaf.png",
+    text:"The largest roster. Clan specialists, legendary Sannin and four Hokage, with strong all-round kits.",
+    ninjas:["Naruto Uzumaki","Sasuke Uchiha","Kakashi Hatake","Sakura Haruno","Rock Lee","Neji Hyūga","Hashirama Senju","Tobirama Senju","Hiruzen Sarutobi","Minato Namikaze","Tsunade","Jiraiya","Orochimaru","Itachi Uchiha","Tobi","Shikamaru Nara","Shino Aburame","Tenten","Boruto Uzumaki","Sarada Uchiha","Mitsuki"] },
+  { id:"cloud", name:"Hidden Cloud", kanji:"雲", col:"var(--cloud)", sym:"assets/villages/cloud.jpg",
+    text:"Lightning speed and raw strength. Fast engages, two Jinchūriki and the Raikage at the front.",
+    ninjas:["A (Fourth Raikage)","Third Raikage","Killer B","Yugito Nii","Darui","Omoi","C","Mabui","Kinkaku","Ginkaku","Kakuzu","Hidan"] },
+  { id:"stone", name:"Hidden Stone", kanji:"岩", col:"var(--stone)", sym:"assets/villages/stone.jpg",
+    text:"Earth, lava and dust. Tough frontliners and long-range artists who wear the enemy down.",
+    ninjas:["Ōnoki","Mū","Kurotsuchi","Kitsuchi","Akatsuchi","Rōshi","Han","Deidara","Pain","Nagato","Konan","Jūgo"] },
+  { id:"mist",  name:"Hidden Mist", kanji:"霧", col:"var(--mist)", sym:"assets/villages/mist.webp",
+    text:"Water, fog and silent killers. The Seven Swordsmen and their blades hunt anyone caught alone.",
+    ninjas:["Mei Terumī","Yagura","Utakata","Zabuza","Haku","Kisame","Suigetsu","Chōjūrō","Fuguki","Ao"] },
+  { id:"sand",  name:"Hidden Sand", kanji:"砂", col:"var(--sand)", sym:"assets/villages/sand.webp",
+    text:"Sand, wind and puppets. Zone control and traps that turn the desert into a fortress.",
+    ninjas:["Gaara","Rasa","Temari","Kankurō","Sasori","Chiyo","Ebizō","Baki","Pakura","Matsuri"] }
+];
+
+/* ---- no need to edit below ---- */
+document.querySelectorAll("#verTop,#verBig,#verFoot").forEach(e => e.textContent = SITE.version);
+if (SITE.playUrl) { const b = document.getElementById("playBtn"); b.href = SITE.playUrl; b.target = "_blank"; b.hidden = false; }
+const social = document.getElementById("social");
+const names = { discord:"Discord", youtube:"YouTube", x:"X", tiktok:"TikTok" };
+for (const [k, url] of Object.entries(SITE.links)) if (url) {
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = names[k] || k; social.appendChild(a);
+}
+
+/* image slots: load the file if it exists, otherwise keep the striped placeholder */
+document.querySelectorAll(".slot[data-src]").forEach(s => {
+  const img = new Image(); img.alt = "";
+  img.onload = () => { s.prepend(img); s.classList.add("filled"); };
+  img.src = s.dataset.src;
+});
+
+/* gallery: show only the shots that exist; keep placeholders if there are none */
+Promise.all([...document.querySelectorAll(".gallery .slot")].map(s => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = s.dataset.src; }))).then(ok => {
+  if (ok.some(Boolean)) document.querySelectorAll(".gallery .slot").forEach((s, i) => { if (!ok[i]) s.hidden = true; });
+});
+
+const tabs = document.getElementById("vtabs"), panel = document.getElementById("vpanel");
+function show(i) {
+  const v = VILLAGES[i];
+  [...tabs.children].forEach((t, j) => t.setAttribute("aria-selected", j === i));
+  panel.style.setProperty("--vc", v.col);
+  panel.innerHTML = `<div class="vinfo"><span class="eyebrow" style="color:${v.col}">${v.kanji} · ${v.ninjas.length} ninjas</span><h3>${v.name}</h3><p>${v.text}</p></div>
+    <ul class="roster">${v.ninjas.map(n => `<li>${n}</li>`).join("")}</ul>`;
+}
+VILLAGES.forEach((v, i) => {
+  const b = document.createElement("button");
+  b.className = "vtab"; b.id = "vt-" + v.id; b.setAttribute("role", "tab"); b.style.setProperty("--vc", v.col);
+  b.innerHTML = `<img src="${v.sym}" alt="">${v.name} <small>${v.ninjas.length}</small>`;
+  b.onclick = () => show(i);
+  tabs.appendChild(b);
+});
+show(0);
+</script>
+</body>
+</html>
