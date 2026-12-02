@@ -109,6 +109,9 @@ the arena online only on a server that lists `arena`.
   and uninitialized memory disclosure) that let one client slow down or crash the server.
 - Match rooms pass on each player's presence at most 40 times a second (games send 30 at most), so one client can't
   flood a room. The newest update always arrives.
+- A match counts for ranked and Village War only with two or more different accounts seated (one account in two tabs
+  is not a match), and each seat's games go to one account: signing in to another account on the same connection after a
+  match doesn't count it again.
 
 Settings (environment variables): `DATABASE_URL` (accounts, above), `KK_PASSWORD`, `PORT`, `KK_HOST` (address to listen on, for example `127.0.0.1` behind
 Caddy), `KK_TRUST_PROXY=1` (on by itself on Render; set it behind another proxy that sets `X-Forwarded-For`), `KK_SECRET` (keeps player IDs
