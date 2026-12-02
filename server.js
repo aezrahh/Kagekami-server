@@ -54,16 +54,18 @@
 //   cut back, never refused, exactly like the 2.6 limits.
 // - The lobby passes on each member's presence at most LOBBY_HZ times a second (the newest one always arrives), so one
 //   client can't make the server send thousands of messages a second to everyone in the lobby.
+// Server 2.7.1: ws 8.23.1 (fixes three memory-exhaustion and memory-disclosure advisories in 8.18), and match rooms pass
+// on each member's presence at most ROOM_HZ times a second, like the lobby.
 // - Nothing about players is logged or written to disk. Addresses are kept in memory only, for the limits above.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), net = require('net');
 const { WebSocketServer } = require('ws');
 
-const VERSION = '2.7.0';
+const VERSION = '2.7.1';
 // what this server supports, so a game can check before offering a mode online (welcome.feat and /status)
 const FEATURES = ['acct', 'kage', 'vwar', 'arena'];
 const Store = require('./store');
 const MAX_PRESENCE = 4096, MAX_ROOMS_PER_CLIENT = 4, MAX_MSGS_PER_SEC = 120, MAX_BYTES_PER_SEC = 96 * 1024, ROOM_RE = /^[a-z0-9-]{1,32}$/;
-const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby', LOBBY_HZ = 4;
+const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby', LOBBY_HZ = 4, ROOM_HZ = 40;
 // a match must run this long before it counts for ranked or Village War (surrender opens at 10:30 on Quick, 15:00 otherwise)
 const RANK_MATCH_MS = 8 * 60 * 1000, MATCH_KEEP_MS = 6 * 3600 * 1000;
 const MID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
@@ -275,8 +277,9 @@ function start(o = {}) {
         const p = r === LOBBY ? m.p : filterPresence(c, room, r, m.p);
         mine.p = p; mine.at = now;
         // 2.7: the lobby gets at most LOBBY_HZ updates a second from each member; the newest one is sent when the wait ends
-        if (r === LOBBY) {
-          const gap = 1000 / LOBBY_HZ, wait = (mine.sent || 0) + gap - now;
+        // 2.7.1: match rooms likewise at most ROOM_HZ (games send 30 a second at most, so play is unchanged)
+        {
+          const gap = 1000 / (r === LOBBY ? LOBBY_HZ : ROOM_HZ), wait = (mine.sent || 0) + gap - now;
           if (wait > 0) { if (!mine.tm) mine.tm = setTimeout(() => { mine.tm = null; if (!c.rooms.has(r)) return; mine.sent = Date.now();
             for (const o of room.members.values()) if (o !== c) send(o.ws, { t: 'p', r, ...info(c), p: mine.p, at: mine.at }); }, wait); return; }
           mine.sent = now;

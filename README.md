@@ -103,6 +103,13 @@ the arena online only on a server that lists `arena`.
   flood everyone in the lobby.
 - `KK_DB_VERIFY=1` checks the database's TLS certificate (recommended with Neon).
 
+## Server 2.7.1
+
+- `ws` 8.18.0 → 8.23.1: fixes three published advisories (memory exhaustion from tiny fragments, unbounded pong replies,
+  and uninitialized memory disclosure) that let one client slow down or crash the server.
+- Match rooms pass on each player's presence at most 40 times a second (games send 30 at most), so one client can't
+  flood a room. The newest update always arrives.
+
 Settings (environment variables): `DATABASE_URL` (accounts, above), `KK_PASSWORD`, `PORT`, `KK_HOST` (address to listen on, for example `127.0.0.1` behind
 Caddy), `KK_TRUST_PROXY=1` (on by itself on Render; set it behind another proxy that sets `X-Forwarded-For`), `KK_SECRET` (keeps player IDs
 the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`, `KK_DB_VERIFY=1`.
