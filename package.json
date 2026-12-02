@@ -1,6 +1,6 @@
 {
   "name": "kagekami-server",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "private": true,
   "description": "Kage Kami multiplayer server",
   "main": "server.js",
@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "pg": "8.16.3",
-    "ws": "8.18.0"
+    "ws": "8.23.1"
   }
 }

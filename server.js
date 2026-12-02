@@ -54,16 +54,20 @@
 //   cut back, never refused, exactly like the 2.6 limits.
 // - The lobby passes on each member's presence at most LOBBY_HZ times a second (the newest one always arrives), so one
 //   client can't make the server send thousands of messages a second to everyone in the lobby.
+// Server 2.7.1: ws 8.23.1 (fixes three memory-exhaustion and memory-disclosure advisories in 8.18), and match rooms pass
+// on each member's presence at most ROOM_HZ times a second, like the lobby. A match counts only with two or more different
+// accounts seated, and each seat's games go to one account (signing in to another account on the same connection after a
+// match doesn't count it again).
 // - Nothing about players is logged or written to disk. Addresses are kept in memory only, for the limits above.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), net = require('net');
 const { WebSocketServer } = require('ws');
 
-const VERSION = '2.7.0';
+const VERSION = '2.7.1';
 // what this server supports, so a game can check before offering a mode online (welcome.feat and /status)
 const FEATURES = ['acct', 'kage', 'vwar', 'arena'];
 const Store = require('./store');
 const MAX_PRESENCE = 4096, MAX_ROOMS_PER_CLIENT = 4, MAX_MSGS_PER_SEC = 120, MAX_BYTES_PER_SEC = 96 * 1024, ROOM_RE = /^[a-z0-9-]{1,32}$/;
-const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby', LOBBY_HZ = 4;
+const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby', LOBBY_HZ = 4, ROOM_HZ = 40;
 // a match must run this long before it counts for ranked or Village War (surrender opens at 10:30 on Quick, 15:00 otherwise)
 const RANK_MATCH_MS = 8 * 60 * 1000, MATCH_KEEP_MS = 6 * 3600 * 1000;
 const MID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
@@ -98,17 +102,20 @@ function start(o = {}) {
   // byMatch: public id -> Set of match ids it held a seat in; used: account -> Set of match ids already counted (ranked / vw)
   const matchMs = o.matchMs !== undefined ? +o.matchMs : (store ? RANK_MATCH_MS : 0);
   const matches = new Map(), byMatch = new Map(), usedRank = new Map(), usedVW = new Map();
-  function sawRun(id, seats, now) {
+  // 2.7.1: the accounts signed in on the seated connections (m.accts) and which account each seat's games went to (m.owner)
+  function sawRun(id, seats, now, room) {
     if (typeof id !== 'string' || !MID_RE.test(id)) return;
     const bys = new Set(); for (const s of seats) if (Array.isArray(s) && typeof s[2] === 'string' && PUB_RE.test(s[2])) bys.add(s[2]);
     let m = matches.get(id);
-    if (!m) { if (matches.size >= 5000) return; m = { t0: now, bys: new Set(), wins: new Set(), vwWins: new Set() }; matches.set(id, m); }
+    if (!m) { if (matches.size >= 5000) return; m = { t0: now, bys: new Set(), wins: new Set(), vwWins: new Set(), accts: new Set(), owner: new Map() }; matches.set(id, m); }
     for (const b of bys) { if (m.bys.size >= 40) break; m.bys.add(b); let l = byMatch.get(b); if (!l) byMatch.set(b, l = new Set()); if (l.size < 60) l.add(id); }
+    if (room) for (const o of room.members.values()) if (o.acct && m.bys.has(o.by) && m.accts.size < 40) m.accts.add(o.acct);
   }
+  const players = m => store ? m.accts.size : m.bys.size;
   // the matches that can still count for this connection's account: seen with two or more players, run long enough, not used
   function credits(c, used, now) {
     const l = byMatch.get(c.by), u = used.get(c.acct) || new Set(), out = [];
-    if (l) for (const id of l) { const m = matches.get(id); if (m && m.bys.size >= 2 && now - m.t0 >= matchMs && !u.has(id)) out.push([id, m]); }
+    if (l) for (const id of l) { const m = matches.get(id); if (m && m.bys.size >= 2 && players(m) >= 2 && now - m.t0 >= matchMs && !u.has(id) && (!m.owner.has(c.by) || m.owner.get(c.by) === c.acct)) out.push([id, m]); }
     return out.sort((a, b) => a[1].t0 - b[1].t0);
   }
   const use = (used, h, id) => { let u = used.get(h); if (!u) used.set(h, u = new Set()); u.add(id); };
@@ -217,7 +224,7 @@ function start(o = {}) {
         const seats = Array.isArray(out.seats) ? out.seats : [];
         room.lock = new Set(seats.filter(s => Array.isArray(s) && typeof s[2] === 'string').map(s => s[2]).slice(0, 40));
         room.lock.add(c.by);
-        if (out.st === 'run' && out.mt && typeof out.mt === 'object') sawRun(out.mt.id, seats, Date.now());
+        if (out.st === 'run' && out.mt && typeof out.mt === 'object') sawRun(out.mt.id, seats, Date.now(), room);
       } else room.lock = null;
     }
     return out;
@@ -275,8 +282,9 @@ function start(o = {}) {
         const p = r === LOBBY ? m.p : filterPresence(c, room, r, m.p);
         mine.p = p; mine.at = now;
         // 2.7: the lobby gets at most LOBBY_HZ updates a second from each member; the newest one is sent when the wait ends
-        if (r === LOBBY) {
-          const gap = 1000 / LOBBY_HZ, wait = (mine.sent || 0) + gap - now;
+        // 2.7.1: match rooms likewise at most ROOM_HZ (games send 30 a second at most, so play is unchanged)
+        {
+          const gap = 1000 / (r === LOBBY ? LOBBY_HZ : ROOM_HZ), wait = (mine.sent || 0) + gap - now;
           if (wait > 0) { if (!mine.tm) mine.tm = setTimeout(() => { mine.tm = null; if (!c.rooms.has(r)) return; mine.sent = Date.now();
             for (const o of room.members.values()) if (o !== c) send(o.ws, { t: 'p', r, ...info(c), p: mine.p, at: mine.at }); }, wait); return; }
           mine.sent = now;
@@ -330,8 +338,8 @@ function start(o = {}) {
         // 2.7: one result per match the server saw this player seated in; a win needs a match with a seat left that hasn't won
         let cr = null;
         if (matchMs > 0) { const list = credits(c, usedVW, now); if (!list.length) { reply({ ok: true, counted: false, skip: 'match' }); return; }
-          cr = m.win ? list.find(([, x]) => x.vwWins.size < x.bys.size - 1) : list[0];
-          if (!cr) { reply({ ok: true, counted: false, skip: 'win' }); return; } use(usedVW, c.acct, cr[0]); if (m.win) cr[1].vwWins.add(c.acct); }
+          cr = m.win ? list.find(([, x]) => x.vwWins.size < players(x) - 1) : list[0];
+          if (!cr) { reply({ ok: true, counted: false, skip: 'win' }); return; } use(usedVW, c.acct, cr[0]); cr[1].owner.set(c.by, c.acct); if (m.win) cr[1].vwWins.add(c.acct); }
         store.addVW(c.acct, Store.weekOf(now), m.v, m.win, now).then(counted => { if (counted) { vwC = null; l.push(now); } else if (cr) { usedVW.get(c.acct).delete(cr[0]); cr[1].vwWins.delete(c.acct); } reply({ ok: true, counted }); }, fail); return;
       }
       if (m.t === 'rank') {
@@ -344,7 +352,7 @@ function start(o = {}) {
           let credit = null, taken = [];
           if (matchMs > 0) { const base = prev && row.g >= prev.g ? prev : null, dg = Math.max(0, row.g - (base ? base.g : 0)), dw = Math.max(0, row.w - (base ? base.w : 0));
             const list = credits(c, usedRank, Date.now()).slice(0, dg); let wins = 0;
-            for (const [id, x] of list) { use(usedRank, h, id); taken.push(id); if (wins < dw && x.wins.size < x.bys.size - 1) { x.wins.add(h); wins++; } }
+            for (const [id, x] of list) { use(usedRank, h, id); x.owner.set(c.by, h); taken.push(id); if (wins < dw && x.wins.size < players(x) - 1) { x.wins.add(h); wins++; } }
             credit = { games: list.length, wins }; }
           const ok = Store.checkRank(row, prev, since, now, rankGameMs, credit);
           return store.setRank(h, ok).then(() => reply({ ok: true, ...(ok.tier !== row.tier || ok.seals !== row.seals || ok.g !== row.g || ok.w !== row.w ? { held: true } : {}) }),
