@@ -72,7 +72,7 @@ const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = i => 'KK-HARD-ABCD-EFGH-JK
   ok(x.g === 2 && x.tier === -1, 'a new season (fewer games) starts again');
 
   // over the socket: held rows say so
-  srv = await start({ port: 7575, store, log: () => {} }); const B = client('ws://127.0.0.1:7575'); await B.ready; await sleep(40);
+  srv = await start({ port: 7575, store, log: () => {}, matchMs: 0 }); const B = client('ws://127.0.0.1:7575'); await B.ready; await sleep(40);
   await B.ask({ t: 'acct', code: code(1) });
   r = await B.ask({ t: 'rank', row: { mode: 'ffa', nm: 'Cheat', tier: 5, seals: 999, mmr: 3000, g: 300, w: 300 } });
   ok(r && r.ok && r.held === true, 'a held row is answered with held');
@@ -81,7 +81,7 @@ const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code = i => 'KK-HARD-ABCD-EFGH-JK
   // 6. Village War: brand-new accounts don't count yet; one address adds at most vwPerHour results
   r = await B.ask({ t: 'vw', v: 'leaf', win: true }); ok(r && r.ok && r.counted === false && r.skip === 'new', 'a brand-new account\'s result does not count yet');
   B.ws.close(); await srv.stop();
-  srv = await start({ port: 7576, store: Store.open({ memory: true }), log: () => {}, vwMinAge: 0, vwPerHour: 2, freshPerDay: 10 }); const U6 = 'ws://127.0.0.1:7576';
+  srv = await start({ port: 7576, store: Store.open({ memory: true }), log: () => {}, vwMinAge: 0, vwPerHour: 2, freshPerDay: 10, matchMs: 0 }); const U6 = 'ws://127.0.0.1:7576';
   const counted = [];
   for (let i = 0; i < 3; i++) { const c = client(U6); await c.ready; await sleep(30); await c.ask({ t: 'acct', code: code(10 + i) }); const y = await c.ask({ t: 'vw', v: 'sand', win: true }); counted.push(y && y.counted ? 1 : y && y.skip); c.ws.close(); }
   ok(counted.join() === '1,1,address', 'at most 2 counted results an hour from one address (' + counted.join() + ')');

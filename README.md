@@ -88,9 +88,24 @@ the arena online only on a server that lists `arena`.
 - Village War: results from accounts made in the last 10 minutes answer `counted:false, skip:"new"`, and one address adds
   at most 12 counted results an hour (`skip:"address"`).
 
+## Security pass 2 (server 2.7)
+
+- Match rooms stay locked after the host drops. Before, a running match whose host disconnected was open to anyone for a
+  moment: an outsider could join and claim host, then publish the match's turns. Now only the match's seated players can
+  rejoin or take over until a host says the match is over.
+- Ranked and Village War count only matches the server saw: a room whose host published a running match (`st:"run"`,
+  `mt.id`) with two or more different players seated, running for at least 8 minutes. Each match counts once per account,
+  and all but one of its seated players at most can claim a win from it, so both players of a duel can't both take the
+  win. A placed player's seals rise by at most 30 per counted win. As in 2.6, extra games, wins and seals are cut back,
+  never refused (`held:true`); Village War answers `counted:false` with `skip:"match"` or `skip:"win"`.
+  The server keeps this in memory only: a match running while the server restarts doesn't count.
+- The lobby passes on each player's presence at most 4 times a second (the newest always arrives), so one client can't
+  flood everyone in the lobby.
+- `KK_DB_VERIFY=1` checks the database's TLS certificate (recommended with Neon).
+
 Settings (environment variables): `DATABASE_URL` (accounts, above), `KK_PASSWORD`, `PORT`, `KK_HOST` (address to listen on, for example `127.0.0.1` behind
 Caddy), `KK_TRUST_PROXY=1` (on by itself on Render; set it behind another proxy that sets `X-Forwarded-For`), `KK_SECRET` (keeps player IDs
-the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`.
+the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`, `KK_DB_VERIFY=1`.
 
 Tests: `npm test`.
 

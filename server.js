@@ -45,16 +45,28 @@
 // - Ranked rows are held to what the game's own rules allow: at most one game per RANK_GAME_MS since the account's last
 //   row, and no more rank and seals than that many games can earn. Village War skips accounts made in the last
 //   10 minutes and caps results per address per hour.
+// Server 2.7 (security pass 2):
+// - A match room stays locked after its host drops: until a seated player publishes that the match is over, only its
+//   seated players may (re)join the room or take over as host, so an outsider can't slip in and hijack a running match.
+// - Ranked and Village War only count matches the server saw: a room whose host published a running match (st "run", mt.id)
+//   with at least two different players seated, running for at least RANK_MATCH_MS. Each match counts once per account,
+//   and at most all but one of its seated players can claim a win from it (a duel has one winner). Rows beyond that are
+//   cut back, never refused, exactly like the 2.6 limits.
+// - The lobby passes on each member's presence at most LOBBY_HZ times a second (the newest one always arrives), so one
+//   client can't make the server send thousands of messages a second to everyone in the lobby.
 // - Nothing about players is logged or written to disk. Addresses are kept in memory only, for the limits above.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), net = require('net');
 const { WebSocketServer } = require('ws');
 
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 // what this server supports, so a game can check before offering a mode online (welcome.feat and /status)
 const FEATURES = ['acct', 'kage', 'vwar', 'arena'];
 const Store = require('./store');
 const MAX_PRESENCE = 4096, MAX_ROOMS_PER_CLIENT = 4, MAX_MSGS_PER_SEC = 120, MAX_BYTES_PER_SEC = 96 * 1024, ROOM_RE = /^[a-z0-9-]{1,32}$/;
-const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby';
+const MAX_ROOM_MEMBERS = 30, MAX_JOINS_PER_MIN = 20, LOBBY = 'lobby', LOBBY_HZ = 4;
+// a match must run this long before it counts for ranked or Village War (surrender opens at 10:30 on Quick, 15:00 otherwise)
+const RANK_MATCH_MS = 8 * 60 * 1000, MATCH_KEEP_MS = 6 * 3600 * 1000;
+const MID_RE = /^[A-Za-z0-9_.:-]{1,64}$/;
 // per address: new connections a minute, new accounts a day, counted Village War results an hour
 const MAX_CONNS_PER_MIN = 30, MAX_FRESH_PER_DAY = 20, MAX_VW_PER_HOUR = 12, VW_MIN_AGE = 10 * 60 * 1000;
 // JSON.parse that drops "__proto__" keys at any depth
@@ -82,6 +94,24 @@ function start(o = {}) {
   const freshBy = new Map(), vwBy = new Map(), connBy = new Map();   // address -> times of new accounts (a day), counted Village War results (an hour), connections (a minute)
   const recent = (m, a, now, win) => { const l = (m.get(a) || []).filter(t => now - t < win); m.set(a, l); return l; };
   const rankGameMs = o.rankGameMs !== undefined ? +o.rankGameMs : Store.RANK_GAME_MS, vwMinAge = o.vwMinAge !== undefined ? +o.vwMinAge : VW_MIN_AGE;
+  // matches the server saw run: id -> { t0, bys: Set of seated public ids, wins: Set of accounts that claimed a win, vwWins }
+  // byMatch: public id -> Set of match ids it held a seat in; used: account -> Set of match ids already counted (ranked / vw)
+  const matchMs = o.matchMs !== undefined ? +o.matchMs : (store ? RANK_MATCH_MS : 0);
+  const matches = new Map(), byMatch = new Map(), usedRank = new Map(), usedVW = new Map();
+  function sawRun(id, seats, now) {
+    if (typeof id !== 'string' || !MID_RE.test(id)) return;
+    const bys = new Set(); for (const s of seats) if (Array.isArray(s) && typeof s[2] === 'string' && PUB_RE.test(s[2])) bys.add(s[2]);
+    let m = matches.get(id);
+    if (!m) { if (matches.size >= 5000) return; m = { t0: now, bys: new Set(), wins: new Set(), vwWins: new Set() }; matches.set(id, m); }
+    for (const b of bys) { if (m.bys.size >= 40) break; m.bys.add(b); let l = byMatch.get(b); if (!l) byMatch.set(b, l = new Set()); if (l.size < 60) l.add(id); }
+  }
+  // the matches that can still count for this connection's account: seen with two or more players, run long enough, not used
+  function credits(c, used, now) {
+    const l = byMatch.get(c.by), u = used.get(c.acct) || new Set(), out = [];
+    if (l) for (const id of l) { const m = matches.get(id); if (m && m.bys.size >= 2 && now - m.t0 >= matchMs && !u.has(id)) out.push([id, m]); }
+    return out.sort((a, b) => a[1].t0 - b[1].t0);
+  }
+  const use = (used, h, id) => { let u = used.get(h); if (!u) used.set(h, u = new Set()); u.add(id); };
   const freshPerDay = +o.freshPerDay || MAX_FRESH_PER_DAY, vwPerHour = +o.vwPerHour || MAX_VW_PER_HOUR, connsPerMin = +o.connsPerMinute || MAX_CONNS_PER_MIN;
   const maxConns = +o.maxConnections || 300, maxPerIp = +o.maxPerAddress || 16, trustProxy = !!o.trustProxy;
   // the key that turns private tokens into public ids; new on every start unless KK_SECRET is set
@@ -97,7 +127,9 @@ function start(o = {}) {
   const fails = new Map();   // address -> { n, until }: wrong passwords
   const sweep = setInterval(() => { const now = Date.now(); for (const [k, f] of fails) if (f.until < now && now - f.at > 600000) fails.delete(k);
     for (const [a, m] of acctTries) { for (const [h, t] of m) if (now - t >= 3600000) m.delete(h); if (!m.size) acctTries.delete(a); }
-    for (const [m, win] of [[freshBy, 864e5], [vwBy, 3600000], [connBy, 60000]]) for (const a of [...m.keys()]) if (!recent(m, a, now, win).length) m.delete(a); }, 60000);
+    for (const [m, win] of [[freshBy, 864e5], [vwBy, 3600000], [connBy, 60000]]) for (const a of [...m.keys()]) if (!recent(m, a, now, win).length) m.delete(a);
+    for (const [id, m] of matches) if (now - m.t0 > MATCH_KEEP_MS) matches.delete(id);
+    for (const mp of [byMatch, usedRank, usedVW]) for (const [k, l] of mp) { for (const id of l) if (!matches.has(id)) l.delete(id); if (!l.size) mp.delete(k); } }, 60000);
 
   const server = http.createServer((req, res) => { try { serveHttp(req, res); } catch (e) { log('HTTP error: ' + (e && e.message)); try { res.writeHead(500); res.end(); } catch (x) {} } });
   function serveHttp(req, res) {
@@ -137,6 +169,7 @@ function start(o = {}) {
 
   function leave(c, r) {
     const room = rooms.get(r); if (!room || !room.members.has(c.peer)) return;
+    const mine = c.rooms.get(r); if (mine && mine.tm) clearTimeout(mine.tm);
     room.members.delete(c.peer); c.rooms.delete(r);
     if (room.host === c.peer) room.host = null;
     for (const o of room.members.values()) send(o.ws, { t: 'bye', r, peer: c.peer });
@@ -147,10 +180,13 @@ function start(o = {}) {
     const h = room.host && room.members.get(room.host); const p = h && h.rooms.get(room.name).p;
     return p && Array.isArray(p.seats) ? p.seats : [];
   }
+  // 2.7: the lock outlives the host (room.lock holds the seated public ids while a match is set up or running), so a
+  // room whose host dropped mid-match is still closed to outsiders
   function matchLocked(room) {
     const h = room.host && room.members.get(room.host); const p = h && h.rooms.get(room.name).p;
-    return !!(p && (p.st === 'prep' || p.st === 'run'));
+    return !!(p && (p.st === 'prep' || p.st === 'run')) || !!room.lock;
   }
+  const seatedIn = (room, by) => roomSeats(room).some(s => Array.isArray(s) && s[2] === by) || !!(room.lock && room.lock.has(by));
   // decide what of a member's presence the others get to see
   function filterPresence(c, room, r, p) {
     const out = {};
@@ -170,10 +206,20 @@ function start(o = {}) {
     const claims = isHostP(out);
     if (room.host !== c.peer) {
       const h = room.host && room.members.get(room.host), hp = h && h.rooms.get(r).p;
-      const canTake = !h || !isHostP(hp) || hp.vis === 0;
+      // 2.7: while a match is locked only one of its seated players may take over
+      const canTake = (!h || !isHostP(hp) || hp.vis === 0) && (!room.lock || room.lock.has(c.by));
       if (claims && canTake) room.host = c.peer;
       else for (const k of HOST_KEYS) if (k in out && out[k] !== null) delete out[k];
     } else if (out.host === null || ('host' in out && out.host !== 1)) room.host = null;
+    // the host's match state: lock the room to its seats while it is set up or running, and note a running match
+    if (room.host === c.peer && isHostP(out)) {
+      if (out.st === 'prep' || out.st === 'run') {
+        const seats = Array.isArray(out.seats) ? out.seats : [];
+        room.lock = new Set(seats.filter(s => Array.isArray(s) && typeof s[2] === 'string').map(s => s[2]).slice(0, 40));
+        room.lock.add(c.by);
+        if (out.st === 'run' && out.mt && typeof out.mt === 'object') sawRun(out.mt.id, seats, Date.now());
+      } else room.lock = null;
+    }
     return out;
   }
 
@@ -217,7 +263,7 @@ function start(o = {}) {
         if (room && r !== LOBBY) {
           if (room.members.size >= MAX_ROOM_MEMBERS) { send(ws, { t: 'err', r, m: 'That room is full.' }); return; }
           // during a match only its players may come (back) in
-          if (matchLocked(room) && !roomSeats(room).some(s => Array.isArray(s) && s[2] === c.by)) { send(ws, { t: 'err', r, m: 'A match is in progress in that room.' }); return; }
+          if (matchLocked(room) && !seatedIn(room, c.by)) { send(ws, { t: 'err', r, m: 'A match is in progress in that room.' }); return; }
         }
         if (!room) rooms.set(r, room = { name: r, members: new Map(), host: null });
         c.rooms.set(r, { p: {}, at: now }); room.members.set(c.peer, c);
@@ -228,6 +274,13 @@ function start(o = {}) {
         if (Buffer.byteLength(JSON.stringify(m.p)) > MAX_PRESENCE) { send(ws, { t: 'err', r, m: 'Presence over 4 KiB.' }); return; }
         const p = r === LOBBY ? m.p : filterPresence(c, room, r, m.p);
         mine.p = p; mine.at = now;
+        // 2.7: the lobby gets at most LOBBY_HZ updates a second from each member; the newest one is sent when the wait ends
+        if (r === LOBBY) {
+          const gap = 1000 / LOBBY_HZ, wait = (mine.sent || 0) + gap - now;
+          if (wait > 0) { if (!mine.tm) mine.tm = setTimeout(() => { mine.tm = null; if (!c.rooms.has(r)) return; mine.sent = Date.now();
+            for (const o of room.members.values()) if (o !== c) send(o.ws, { t: 'p', r, ...info(c), p: mine.p, at: mine.at }); }, wait); return; }
+          mine.sent = now;
+        }
         for (const o of room.members.values()) if (o !== c) send(o.ws, { t: 'p', r, ...info(c), p, at: now });
       } else if (m.t === 'leave') leave(c, r);
     };
@@ -274,15 +327,28 @@ function start(o = {}) {
         // 2.6: brand-new accounts don't count yet, and one address adds at most vwPerHour results an hour
         if (now - (c.acctAt || 0) < vwMinAge) { reply({ ok: true, counted: false, skip: 'new' }); return; }
         const l = recent(vwBy, addr, now, 3600000); if (l.length >= vwPerHour) { reply({ ok: true, counted: false, skip: 'address' }); return; }
-        store.addVW(c.acct, Store.weekOf(now), m.v, m.win, now).then(counted => { if (counted) { vwC = null; l.push(now); } reply({ ok: true, counted }); }, fail); return;
+        // 2.7: one result per match the server saw this player seated in; a win needs a match with a seat left that hasn't won
+        let cr = null;
+        if (matchMs > 0) { const list = credits(c, usedVW, now); if (!list.length) { reply({ ok: true, counted: false, skip: 'match' }); return; }
+          cr = m.win ? list.find(([, x]) => x.vwWins.size < x.bys.size - 1) : list[0];
+          if (!cr) { reply({ ok: true, counted: false, skip: 'win' }); return; } use(usedVW, c.acct, cr[0]); if (m.win) cr[1].vwWins.add(c.acct); }
+        store.addVW(c.acct, Store.weekOf(now), m.v, m.win, now).then(counted => { if (counted) { vwC = null; l.push(now); } else if (cr) { usedVW.get(c.acct).delete(cr[0]); cr[1].vwWins.delete(c.acct); } reply({ ok: true, counted }); }, fail); return;
       }
       if (m.t === 'rank') {
         const row = Store.cleanRank(m.row); if (!row) { reply({ err: 'Bad ranked standing.' }); return; }
         c.rankT = c.rankT || {}; if (now - (c.rankT[row.mode] || 0) < 1500) { reply({ err: 'busy' }); return; } c.rankT[row.mode] = now;
         // 2.6: held to what the game's rules allow since this account's last row (held: true tells the game it was cut)
         const h = c.acct, since = c.acctAt || now;
-        store.getRank(h, row.mode).then(prev => { const ok = Store.checkRank(row, prev, since, now, rankGameMs);
-          return store.setRank(h, ok).then(() => reply({ ok: true, ...(ok.tier !== row.tier || ok.seals !== row.seals || ok.g !== row.g ? { held: true } : {}) })); }).catch(fail); return;
+        store.getRank(h, row.mode).then(prev => {
+          // 2.7: games and wins only from matches the server saw (taken now, so two posts can't spend the same match)
+          let credit = null, taken = [];
+          if (matchMs > 0) { const base = prev && row.g >= prev.g ? prev : null, dg = Math.max(0, row.g - (base ? base.g : 0)), dw = Math.max(0, row.w - (base ? base.w : 0));
+            const list = credits(c, usedRank, Date.now()).slice(0, dg); let wins = 0;
+            for (const [id, x] of list) { use(usedRank, h, id); taken.push(id); if (wins < dw && x.wins.size < x.bys.size - 1) { x.wins.add(h); wins++; } }
+            credit = { games: list.length, wins }; }
+          const ok = Store.checkRank(row, prev, since, now, rankGameMs, credit);
+          return store.setRank(h, ok).then(() => reply({ ok: true, ...(ok.tier !== row.tier || ok.seals !== row.seals || ok.g !== row.g || ok.w !== row.w ? { held: true } : {}) }),
+            e => { for (const id of taken) { usedRank.get(h).delete(id); const x = matches.get(id); if (x) x.wins.delete(h); } throw e; }); }).catch(fail); return;
       }
     }
     ws.on('close', () => { for (const r of [...c.rooms.keys()]) leave(c, r); const n = (perIp.get(addr) || 1) - 1; if (n > 0) perIp.set(addr, n); else perIp.delete(addr); });
