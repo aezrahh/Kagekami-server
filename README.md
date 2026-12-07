@@ -113,9 +113,16 @@ the arena online only on a server that lists `arena`.
   is not a match), and each seat's games go to one account: signing in to another account on the same connection after a
   match doesn't count it again.
 
+## Server 2.7.2
+
+- New setting `KK_RANK_WIN_SEALS` (1 to 30, default 30): the most seals one counted ranked win may add. Game 30.4 split each
+  rank into three divisions and an honest win now adds at most 10 saved seals, so a modified game could still climb three
+  times faster than anyone playing fairly under the old cap of 30. Set it to `10` once desktop players run game 30.4 or newer
+  (older games still give up to 30 a win, and the lower cap would slow them down).
+
 Settings (environment variables): `DATABASE_URL` (accounts, above), `KK_PASSWORD`, `PORT`, `KK_HOST` (address to listen on, for example `127.0.0.1` behind
 Caddy), `KK_TRUST_PROXY=1` (on by itself on Render; set it behind another proxy that sets `X-Forwarded-For`), `KK_SECRET` (keeps player IDs
-the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`, `KK_DB_VERIFY=1`.
+the same across restarts, so matches survive them), `KK_MAX_CONNECTIONS`, `KK_MAX_PER_ADDRESS`, `KK_DB_VERIFY=1`, `KK_RANK_WIN_SEALS`.
 
 Tests: `npm test`.
 

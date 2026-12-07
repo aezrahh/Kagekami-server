@@ -62,7 +62,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), net = require('net');
 const { WebSocketServer } = require('ws');
 
-const VERSION = '2.7.1';
+const VERSION = '2.7.2';
 // what this server supports, so a game can check before offering a mode online (welcome.feat and /status)
 const FEATURES = ['acct', 'kage', 'vwar', 'arena'];
 const Store = require('./store');
@@ -97,7 +97,7 @@ function start(o = {}) {
   const acctTries = new Map();   // address -> Map(account hash -> last sign-in time), the last hour
   const freshBy = new Map(), vwBy = new Map(), connBy = new Map();   // address -> times of new accounts (a day), counted Village War results (an hour), connections (a minute)
   const recent = (m, a, now, win) => { const l = (m.get(a) || []).filter(t => now - t < win); m.set(a, l); return l; };
-  const rankGameMs = o.rankGameMs !== undefined ? +o.rankGameMs : Store.RANK_GAME_MS, vwMinAge = o.vwMinAge !== undefined ? +o.vwMinAge : VW_MIN_AGE;
+  const rankGameMs = o.rankGameMs !== undefined ? +o.rankGameMs : Store.RANK_GAME_MS, vwMinAge = o.vwMinAge !== undefined ? +o.vwMinAge : VW_MIN_AGE, rankWinSeals = o.rankWinSeals !== undefined ? +o.rankWinSeals : 30;
   // matches the server saw run: id -> { t0, bys: Set of seated public ids, wins: Set of accounts that claimed a win, vwWins }
   // byMatch: public id -> Set of match ids it held a seat in; used: account -> Set of match ids already counted (ranked / vw)
   const matchMs = o.matchMs !== undefined ? +o.matchMs : (store ? RANK_MATCH_MS : 0);
@@ -354,7 +354,7 @@ function start(o = {}) {
             const list = credits(c, usedRank, Date.now()).slice(0, dg); let wins = 0;
             for (const [id, x] of list) { use(usedRank, h, id); x.owner.set(c.by, h); taken.push(id); if (wins < dw && x.wins.size < players(x) - 1) { x.wins.add(h); wins++; } }
             credit = { games: list.length, wins }; }
-          const ok = Store.checkRank(row, prev, since, now, rankGameMs, credit);
+          const ok = Store.checkRank(row, prev, since, now, rankGameMs, credit, rankWinSeals);
           return store.setRank(h, ok).then(() => reply({ ok: true, ...(ok.tier !== row.tier || ok.seals !== row.seals || ok.g !== row.g || ok.w !== row.w ? { held: true } : {}) }),
             e => { for (const id of taken) { usedRank.get(h).delete(id); const x = matches.get(id); if (x) x.wins.delete(h); } throw e; }); }).catch(fail); return;
       }
@@ -387,7 +387,7 @@ if (require.main === module) {
   process.on('uncaughtException', e => log('Error (kept running): ' + (e && e.stack || e)));
   process.on('unhandledRejection', e => log('Error (kept running): ' + (e && e.stack || e)));
   storeReady.then(store => start({ store, port: get('port') || env.PORT, host: get('host') || env.KK_HOST, password: get('password') || env.KK_PASSWORD, game: get('game'), secret, log,
-    trustProxy: env.KK_TRUST_PROXY === '1' || env.RENDER === 'true', maxConnections: env.KK_MAX_CONNECTIONS, maxPerAddress: env.KK_MAX_PER_ADDRESS }))
+    trustProxy: env.KK_TRUST_PROXY === '1' || env.RENDER === 'true', maxConnections: env.KK_MAX_CONNECTIONS, maxPerAddress: env.KK_MAX_PER_ADDRESS, rankWinSeals: env.KK_RANK_WIN_SEALS }))
     .then(srv => {
       let down = false;
       const bye = () => { if (down) return; down = true; log('Shutting down: asking players to reconnect'); srv.drain(); setTimeout(() => srv.stop().then(() => process.exit(0)), 1500).unref(); setTimeout(() => process.exit(0), 5000).unref(); };

@@ -115,14 +115,15 @@ function cleanRank(m) {
 const RK_PLACE = 5, RANK_GAME_MS = 2 * 60 * 1000;
 // Server 2.7: credit ({games, wins}, from the matches the server itself saw this player seated in) caps the new games and
 // wins, and with a placed row the rank can rise by at most 30 seals a counted win.
-function checkRank(row, prev, since, now, gameMs = RANK_GAME_MS, credit = null) {
+function checkRank(row, prev, since, now, gameMs = RANK_GAME_MS, credit = null, winSeals = 30) {
+  winSeals = Math.max(1, Math.min(30, Math.round(+winSeals) || 30));   // 2.7.2: most seals one counted win may add (KK_RANK_WIN_SEALS)
   const r = { ...row }, base = prev && r.g >= prev.g ? prev : null, g0 = base ? base.g : 0, w0 = base ? base.w : 0;
   if (gameMs > 0) { const room = 1 + Math.floor(Math.max(0, now - (base ? base.at : since)) / gameMs); if (r.g > g0 + room) r.g = g0 + room; }
   if (credit) { r.g = Math.min(r.g, g0 + credit.games); r.w = Math.min(r.w, w0 + credit.wins); }
   r.w = Math.min(r.w, r.g); if (base) r.w = Math.min(r.w, base.w + (r.g - base.g));
   if (base && r.g === base.g) { r.tier = base.tier; r.seals = base.seals; r.mmr = base.mmr; r.w = base.w; return r; }   // no new game, no new rank
   if (r.g < RK_PLACE || r.tier < 0) { r.tier = -1; r.seals = 0; }
-  else { let cap = 280 + 30 * (r.g - RK_PLACE); if (credit && base && base.tier >= 0 && base.g >= RK_PLACE) cap = Math.min(cap, base.tier * 100 + base.seals + 30 * Math.max(0, r.w - base.w));
+  else { let cap = 280 + winSeals * (r.g - RK_PLACE); if (credit && base && base.tier >= 0 && base.g >= RK_PLACE) cap = Math.min(cap, base.tier * 100 + base.seals + winSeals * Math.max(0, r.w - base.w));
     let pts = r.tier * 100 + r.seals; if (pts > cap) { pts = cap; r.tier = Math.min(KAGE, Math.floor(pts / 100)); r.seals = pts - r.tier * 100; } }
   // rating moves at most 64 a game (the placement K factor)
   const m0 = base ? base.mmr : 1000, dm = 64 * (r.g - g0) + (base ? 0 : 200); r.mmr = Math.max(m0 - dm, Math.min(m0 + dm, r.mmr));
