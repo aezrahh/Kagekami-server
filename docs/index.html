@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kage Kami</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Kage Kami is a free fan-made MOBA set in the shinobi world. Five Great Villages, 65 ninjas, ranked play and four modes.">
+<meta name="description" content="Kage Kami is a free fan-made MOBA set in the shinobi world. Five Great Villages, 66 ninjas, ranked play and five modes.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -173,12 +173,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
     <p class="tag">Five Great Villages. One battlefield. Lead your shinobi through lanes, jungle and the Ten-Tails crater, and climb the ranks until the village names you Kage.</p>
     <div class="cta">
       <a class="btn primary" href="#download">Download for Windows</a>
-      <a class="btn" id="playBtn" href="#" hidden>Play in browser</a>
+      <a class="btn" id="playBtn" href="#" hidden title="Five Villages and Two Villages against bots, no download">Play in browser</a>
       <a class="btn" href="#modes">See the modes</a>
     </div>
-    <p class="ver">Current version <b id="verTop">31.2</b> · Server 2.7.2</p>
+    <p class="ver" id="playNote" hidden>Try it first: the browser demo has Five Villages and Two Villages against bots, with village or open rosters.</p>
+    <p class="ver">Current version <b id="verTop">31.6</b> · Server 2.7.2</p>
     <div class="stats">
-      <div><strong>65</strong><span>playable ninjas</span></div>
+      <div><strong>66</strong><span>playable ninjas</span></div>
       <div><strong>5</strong><span>Great Villages</span></div>
       <div><strong>5</strong><span>game modes</span></div>
       <div><strong>Top 500</strong><span>Kage leaderboard</span></div>
@@ -250,7 +251,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Roster</span>
-      <h2>Five villages, 65 ninjas</h2>
+      <h2>Five villages, 66 ninjas</h2>
       <p class="lede">Each ninja has a passive, three jutsu and an ultimate that changes the fight. Pick a village to see who fights for it.</p>
     </div>
     <div class="vtabs" role="tablist" id="vtabs"></div>
@@ -312,12 +313,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
     <div class="rel">
       <div class="latest">
         <span class="eyebrow">Latest release</span>
-        <span class="num" id="verBig">31.2</span>
+        <span class="num" id="verBig">31.6</span>
         <span class="date">Latest update</span>
-        <h3>Every ninja within reach</h3>
-        <p class="lede">A long balance push brought all 63 tested ninjas to a 45 to 55 percent win rate, judged over more than two thousand games in both village-locked and open-roster play. Sarada, Fuguki and Yagura got reworked kits so they finally fit their roles.</p>
+        <h3>Cleaner fights, sharper bots</h3>
+        <p class="lede">A knock-back can no longer leave a ninja stuck inside the rocks beside a lane. Five Villages bots stopped idling at their fountain, so matches end sooner and play harder. The ninja-select page keeps Enter the Rift in view, and the game gained the setting behind this site's browser demo.</p>
       </div>
       <ul class="log">
+        <li><b>31.2</b><span>Every tested ninja within a 45 to 55 percent win rate over more than two thousand games, with reworked kits for Sarada, Fuguki and Yagura.</span></li>
         <li><b>30.9</b><span>Home-village heritage: in open roster and ranked, every ninja carries a small trait from their home village.</span></li>
         <li><b>30.7</b><span>Village bonds: a full village team in locked games earns a unique bonus, like Leaf healing when an ally falls or Stone cutting damage when low.</span></li>
         <li><b>30.4</b><span>Ranked divisions III, II and I inside every tier.</span></li>
@@ -363,15 +365,15 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
       <a href="https://github.com/aezrahh/Kagekami-server" target="_blank" rel="noopener">GitHub</a>
     </div>
     <p class="disc">Kage Kami is a non-commercial fan project. It is not affiliated with, endorsed by or connected to Masashi Kishimoto, Shueisha, Studio Pierrot, VIZ Media, Bandai Namco or CyberConnect2. Naruto and all related names and characters belong to their owners. No money is charged for the game.</p>
-    <p>Kage Kami <span id="verFoot">31.2</span></p>
+    <p>Kage Kami <span id="verFoot">31.6</span></p>
   </div>
 </footer>
 
 <script>
 /* ===== SITE SETTINGS: edit these ===== */
 const SITE = {
-  version: "31.2",
-  playUrl: "",          // a public link to play in the browser; leave "" to hide the button
+  version: "31.6",
+  playUrl: "",          // a public link to play in the browser; leave "" to use the site's own play/ folder when it exists
   links: {              // footer links; leave "" to hide
     discord: "",
     youtube: "",
@@ -384,7 +386,7 @@ const SITE = {
 const VILLAGES = [
   { id:"leaf",  name:"Hidden Leaf",  kanji:"木ノ葉", col:"var(--leaf)",  sym:"assets/villages/leaf.png",
     text:"The largest roster. Clan specialists, legendary Sannin and four Hokage, with strong all-round kits.",
-    ninjas:["Naruto Uzumaki","Sasuke Uchiha","Kakashi Hatake","Sakura Haruno","Rock Lee","Neji Hyūga","Hashirama Senju","Tobirama Senju","Hiruzen Sarutobi","Minato Namikaze","Tsunade","Jiraiya","Orochimaru","Itachi Uchiha","Tobi","Shikamaru Nara","Shino Aburame","Tenten","Boruto Uzumaki","Sarada Uchiha","Mitsuki"] },
+    ninjas:["Naruto Uzumaki","Sasuke Uchiha","Kakashi Hatake","Sakura Haruno","Rock Lee","Neji Hyūga","Hashirama Senju","Tobirama Senju","Hiruzen Sarutobi","Minato Namikaze","Tsunade","Jiraiya","Orochimaru","Itachi Uchiha","Tobi","Shikamaru Nara","Shino Aburame","Tenten","Boruto Uzumaki","Sarada Uchiha","Mitsuki","Shin"] },
   { id:"cloud", name:"Hidden Cloud", kanji:"雲", col:"var(--cloud)", sym:"assets/villages/cloud.jpg",
     text:"Lightning speed and raw strength. Fast engages, two Jinchūriki and the Raikage at the front.",
     ninjas:["A (Fourth Raikage)","Third Raikage","Killer B","Yugito Nii","Darui","Omoi","C","Mabui","Kinkaku","Ginkaku","Kakuzu","Hidan"] },
@@ -401,7 +403,10 @@ const VILLAGES = [
 
 /* ---- no need to edit below ---- */
 document.querySelectorAll("#verTop,#verBig,#verFoot").forEach(e => e.textContent = SITE.version);
-if (SITE.playUrl) { const b = document.getElementById("playBtn"); b.href = SITE.playUrl; b.target = "_blank"; b.hidden = false; }
+/* Play in browser: SITE.playUrl if set; otherwise the button shows by itself once a "play" folder sits beside this page (docs/play/). */
+const showPlay = url => { const b = document.getElementById("playBtn"); b.href = url; b.target = "_blank"; b.rel = "noopener"; b.hidden = false; document.getElementById("playNote").hidden = false; };
+if (SITE.playUrl) showPlay(SITE.playUrl);
+else if (location.protocol !== "file:") fetch("play/index.html", { method: "HEAD" }).then(r => { if (r.ok) showPlay("play/"); }).catch(() => {});
 const social = document.getElementById("social");
 const names = { discord:"Discord", youtube:"YouTube", x:"X", tiktok:"TikTok" };
 for (const [k, url] of Object.entries(SITE.links)) if (url) {
