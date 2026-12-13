@@ -106,6 +106,11 @@ nav.top ul a:hover{color:var(--paper)}
 .roster li{padding:7px 12px;border-radius:6px;background:var(--ink-3);border:1px solid var(--line);border-left:3px solid var(--vc);font-size:.93rem}
 .dev{margin-top:22px;font-size:.92rem;color:var(--dim)}
 
+/* gameplay video */
+.reel{margin:0;display:grid;gap:12px}
+.reel video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
+.reel figcaption{font-size:.9rem;color:var(--dim)}
+
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
 .gallery .slot{border-radius:8px;border:1px solid var(--line)}
@@ -156,6 +161,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="Kage Kami" onload="this.nextElementSibling.hidden=true" onerror="this.remove()"><span>Kage Kami</span></a>
     <ul>
+      <li><a href="#gameplay">Gameplay</a></li>
       <li><a href="#modes">Modes</a></li>
       <li><a href="#villages">Villages</a></li>
       <li><a href="#features">Features</a></li>
@@ -186,6 +192,23 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
     </div>
   </div>
 </header>
+
+<section id="gameplay" class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Gameplay</span>
+      <h2>See it in motion</h2>
+      <p class="lede">Objectives, team fights and lane play from Five Villages, Two Villages, Arame, the Chūnin Exam Arena and Kami Kura.</p>
+    </div>
+    <figure class="reel">
+      <video controls playsinline muted preload="none" poster="assets/video/gameplay-poster.jpg" width="1280" height="720" aria-label="Kage Kami gameplay highlights">
+        <source src="assets/video/gameplay.mp4" type="video/mp4">
+        <a href="assets/video/gameplay.mp4">Watch the gameplay video</a>
+      </video>
+      <figcaption>Matches against bots in version 31.6, filmed without the on-screen HUD. The video has no sound.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="modes">
   <div class="wrap">
