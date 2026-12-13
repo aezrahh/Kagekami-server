@@ -1133,11 +1133,11 @@ body.pnl #bottom { z-index: 10; }
   <div class="overlay" id="menu">
     <div class="sheet" id="menuSheet"></div>
     <button id="evChip" hidden></button>
-    <div id="krRel">Kage Kami 31.6</div>
+    <div id="krRel">Kage Kami 32.3</div>
   </div>
   <div class="overlay" id="shop" hidden><div class="sheet"><div class="shop-top"><h2>Village Armory</h2><p id="shopNote"></p><input id="shopQ" type="search" placeholder="Search items (Ctrl+F)" aria-label="Search items" autocomplete="off" spellcheck="false"><button id="shopUndo" title="Undo your last buy or sell (full refund while you stay in the shop)">↶ Undo</button><button id="shopClose">Close</button></div><div id="shopList"></div></div></div>
   <div class="overlay" id="score" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2 id="scoreTitle">Scoreboard</h2><div class="row" id="scoreBtns"><button id="scoreClose">Close</button></div></div><div id="scoreBody"></div></div></div>
-  <div class="overlay" id="codexO" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2>Kage Kami Codex <small class="rel">31.6</small></h2><button id="codexClose">Close</button></div><div class="cx-tabs" id="cxTabs"></div><div id="cxBody"></div></div></div>
+  <div class="overlay" id="codexO" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2>Kage Kami Codex <small class="rel">32.3</small></h2><button id="codexClose">Close</button></div><div class="cx-tabs" id="cxTabs"></div><div id="cxBody"></div></div></div>
   <div class="overlay" id="storeO" hidden><div class="sheet"><div class="store-top"><h2>Store<small>商店</small></h2><div class="row"><span class="ryo ryo-amt"></span><button id="storeClose">Close <kbd class="hk">Esc</kbd></button></div></div>
     <p class="store-note">Each village starts with one ninja per role; the rest unlock for 1,500 Ryō each. Every ninja's first skin is free. Win or lose, each match pays Ryō: 200 for a win or 75 for a loss, plus 10 per kill, 5 per assist and 5 per 20 creeps. Pick a ninja or a skin to see it on the stage, then buy it with the button under the stage. Ranked games also pay Chakra Shards (晶): 5 for a win, 2 for a loss. Turn them into Ryō in the Convert Ryō tab, 100 Ryō a shard. What you buy is saved in this browser.</p>
     <div class="store-seg" id="storeSeg"><button data-sv="shinobi">Shinobi &amp; Skins</button><button data-sv="bundles">Bundles</button><button data-sv="pass">巻 Battle Pass</button><button data-sv="missions">任 Missions</button><button data-sv="ryo" class="seg-ryo">晶 Convert Ryō</button><button data-sv="dev" id="storeDevB" hidden>Dev tool</button></div><div class="store-vil" id="storeVil"></div><div class="store-ninjas" id="storeNinjas"></div><div id="storeSkins"></div></div></div>
@@ -1147,6 +1147,7 @@ body.pnl #bottom { z-index: 10; }
     <label class="setR">Music <input type="range" id="setMus" min="0" max="100" step="5"><span id="setMusV"></span></label>
     <label class="setR">Sound effects <input type="range" id="setSfx" min="0" max="100" step="5"><span id="setSfxV"></span></label>
     <label class="setR">Ambience <input type="range" id="setAmb" min="0" max="100" step="5"><span id="setAmbV"></span></label>
+    <label class="chk" title="Each village's own sounds: its call as a match starts and when towers fall, quiet sounds near a Kage Tower, dance music, and the win and defeat cues"><input type="checkbox" id="setVil650"> Village sounds</label><!-- p652 -->
     <label class="chk"><input type="checkbox" id="setVox"> All voice lines</label><label class="chk"><input type="checkbox" id="setVoxGen"> Computer-generated voice lines (ninjas without a real voice)</label>
     <h3 class="setH">Display</h3>
     <label class="chk"><input type="checkbox" id="setRange"> Attack range ring <kbd class="hk">V</kbd></label><label class="chk"><input type="checkbox" id="setInspect"> Ninja info panel (hover or click a ninja)</label><label class="chk"><input type="checkbox" id="setAutoLvl"> Level jutsu automatically in the recommended order</label><label class="chk"><input type="checkbox" id="setAmc"> Attack-move on cursor <kbd class="hk">A</kbd> (no click needed, like League)</label><div class="hint" style="opacity:.75;font-size:12px;margin:2px 0 4px">Hold <kbd class="hk">`</kbd> to target ninjas only: clicks and attack-move ignore minions, monsters and towers.</div>
@@ -1176,11 +1177,11 @@ body.pnl #bottom { z-index: 10; }
   <div class="overlay" id="help" hidden><div class="sheet" style="width:min(620px,100%)"><div class="row" style="justify-content:space-between"><h2>Controls</h2><button id="helpClose">Close</button></div>
     <div class="abl">
       <div><span class="kk">RMB</span><span>Right-click the ground to move (hold it to keep steering), or right-click an enemy to attack it. Standing still, you attack any enemy that walks into range (a jungle monster only once it fights you) but never chase.<small>On touch screens, tap instead. Scroll the mouse wheel to zoom the camera, out as far as League's fully zoomed-out view.</small></span></div>
-      <div><span class="kk">A</span><span>Attack-move: press A, then left-click. You walk there and fight anything that comes into range, champions first. <kbd>S</kbd> stops.</span></div>
+      <div><span class="kk">A</span><span>Attack-move: press A, then left-click. You walk there and fight anything that comes into range, ninjas first. <kbd>S</kbd> stops.</span></div>
       <div><span class="kk">V</span><span>Show or hide the ring that marks your auto attack range. It still appears while an attack-move is armed.</span></div>
       <div><span class="kk">T</span><span>Emote wheel: hold T, point the mouse at an emote and let go (or click it). It pops up over your ninja for everyone who can see you. Let go in the middle to cancel.</span></div>
       <div><span class="kk">Ctrl 1-4</span><span>Animations: 1 Joke, 2 Taunt, 3 Dance, 4 Laugh. Your ninja plays it until you move, attack or cast. Shift+1-4 does the same if your browser keeps Ctrl+number for its tabs.</span></div>
-      <div><span class="kk">QWER</span><span>Hold a key to aim: an arrow shows a skillshot's path, or a circle shows where an area jutsu lands. Release to cast. Each level gives a skill point (Alt or Ctrl plus Q, W, E or R): any of Q, W or E at level 1, and your ultimate R from level 6. Hover an ability button for its description and live damage numbers.<small>On touch screens, drag from an ability button to aim and let go to cast, tap it to aim at the nearest enemy champion, or hold it to read the tooltip.</small></span></div>
+      <div><span class="kk">QWER</span><span>Hold a key to aim: an arrow shows a skillshot's path, or a circle shows where an area jutsu lands. Release to cast. Each level gives a skill point (Alt or Ctrl plus Q, W, E or R): any of Q, W or E at level 1, and your ultimate R from level 6. Hover an ability button for its description and live damage numbers.<small>On touch screens, drag from an ability button to aim and let go to cast, tap it to aim at the nearest enemy ninja, or hold it to read the tooltip.</small></span></div>
       <div><span class="kk">D F</span><span>Use your two ninja tools toward the cursor (enemy-target tools pick the enemy nearest it).<small>On touch screens, tap the tool buttons.</small></span></div>
       <div><span class="kk">1-7</span><span>Use an item active (gold-bordered slots) toward your cursor. Items sit on 1, 2, 3, 5, 6 and 7; key 4 is the ward slot.<small>On touch screens, tap the item slot.</small></span></div>
       <div><span class="kk">B</span><span>Recall to your village after an 8 second channel (4 with the Ten-Tails chakra). Taking damage or moving cancels it.</span></div>
@@ -1189,7 +1190,7 @@ body.pnl #bottom { z-index: 10; }
       <div><span class="kk">Y</span><span>Free camera: the view stops following your ninja so you can look at any part of the map. Drag with the left mouse button, push the cursor to a screen edge, use the arrow keys or click the minimap to pan; hold <kbd>Space</kbd> to look at your ninja. You still only see what your village has vision of. Press Y again to lock it.<small>On touch screens, tap Cam, then tap the minimap to look there.</small></span></div>
       <div><span class="kk">Tab</span><span>Hold to view the scoreboard. <kbd>Esc</kbd> opens the settings menu and pauses.</span></div>
       <div><span class="kk">N</span><span>Turn the sound effects on or off: weapon swings, thrown kunai, a sound for each nature's jutsu, clone poofs, the ultimate's boom and gold coins. <button id="sfxBtn" style="padding:3px 10px;font-size:13px;margin-left:6px"></button></span></div>
-      <div><span class="kk">🎮</span><span><b>Controller.</b> Left stick moves, right stick aims. <kbd>A</kbd> attacks the nearest enemy (champions first). <kbd>X</kbd> <kbd>Y</kbd> <kbd>B</kbd> <kbd>RT</kbd> are Q W E R: hold to aim, release to cast; hold <kbd>LT</kbd> and press one to level it. <kbd>LB</kbd> <kbd>RB</kbd> use the D and F tools.<small>D-pad: up recall, down ward, left armory, right item active. View holds the scoreboard, Menu opens the settings, L3 stops, R3 frees the camera (the left stick then pans it). In menus the D-pad or left stick moves the gold ring, A presses and B goes back. PlayStation pads use the same places: Cross, Square, Triangle, Circle.</small></span></div>
+      <div><span class="kk">🎮</span><span><b>Controller.</b> Left stick moves, right stick aims. <kbd>A</kbd> attacks the nearest enemy (ninjas first). <kbd>X</kbd> <kbd>Y</kbd> <kbd>B</kbd> <kbd>RT</kbd> are Q W E R: hold to aim, release to cast; hold <kbd>LT</kbd> and press one to level it. <kbd>LB</kbd> <kbd>RB</kbd> use the D and F tools.<small>D-pad: up recall, down ward, left armory, right item active. View holds the scoreboard, Menu opens the settings, L3 stops, R3 frees the camera (the left stick then pans it). In menus the D-pad or left stick moves the gold ring, A presses and B goes back. PlayStation pads use the same places: Cross, Square, Triangle, Circle.</small></span></div>
       <div><span class="kk">M</span><span>Mute or unmute the music. Each village has its own theme, and it changes as you cross into another village's land.</span></div>
     </div>
     <h3>Winning</h3>
@@ -6791,13 +6792,32 @@ let skAutoT = 0;
 function skAutoTick(h) { if (!SK_AUTO || !h || !h.isPlayer || !h.alive || !(h.pts > 0) || (NET && NET.spec)) return; const now = performance.now(); if (now - skAutoT < 400) return;
   const i = skNext(h); if (i == null) return; skAutoT = now; learnAb(h, i); }
 
+/* p605: saved values are checked where they are read. A damaged value (not a number, not an object, a wrong field) falls back to
+   the default for that part only; storage itself is never cleared here. SAVE605.on = 0 reads everything as before. */
+const SAVE605 = { on: 1 };
+// key binds: only known actions, each bound to one allowed key, no key bound twice
+const save605Keys = o => { if (!SAVE605.on) return o && typeof o === "object" ? o : {};
+  const out = {}, used = new Set(); if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+  for (const d of KB_DEF) { const k = o[d]; if (typeof k !== "string" || k === d || used.has(k) || !(/^[a-z0-9]$/.test(k) || /^[\[\];',.\/\\\-=]$/.test(k))) continue; used.add(k); out[d] = k; }
+  return out; };
+// one queue's ranked standing: numbers stay numbers and lists stay lists
+const save605Rank = r => { if (!SAVE605.on || !r || r.__ok605) return r;
+  const num = (k, d) => { if (typeof r[k] !== "number" || !Number.isFinite(r[k])) r[k] = d; };
+  num("mmr", 1000); num("g", 0); num("w", 0); num("tier", -1); num("seals", 0); num("m0", r.mmr);
+  if (r.peak != null) num("peak", r.tier); if (r.sn != null) num("sn", 0);
+  for (const k of ["hist", "log"]) if (!Array.isArray(r[k])) r[k] = [];
+  for (const k of ["past", "got"]) if (r[k] != null && !Array.isArray(r[k])) delete r[k];
+  if (Array.isArray(r.past)) r.past = r.past.filter(x => x && typeof x === "object");
+  if (r.rew != null && (typeof r.rew !== "object" || Array.isArray(r.rew))) delete r.rew;
+  try { Object.defineProperty(r, "__ok605", { value: 1, enumerable: false }); } catch (e) {}
+  return r; };
 // p426: key rebinding. Each action keeps its default key inside the game; the player's key is translated to it.
 const KB_ACTS = [["q", "Jutsu Q"], ["w", "Jutsu W"], ["e", "Jutsu E"], ["r", "Ultimate R"], ["d", "Ninja tool D"], ["f", "Ninja tool F"],
   ["1", "Item 1"], ["2", "Item 2"], ["3", "Item 3"], ["4", "Item 4 / ward"], ["5", "Item 5"], ["6", "Item 6"], ["7", "Item 7"],
   ["b", "Recall"], ["p", "Shop"], ["g", "Buy next item"], ["a", "Attack-move"], ["s", "Stop"], ["y", "Camera lock"], ["v", "Range ring"],
   ["t", "Emote wheel"], ["c", "Codex"], ["m", "Music"], ["n", "Sound effects"]];
 const KB_DEF = KB_ACTS.map(a => a[0]);
-let KB = (() => { try { const o = JSON.parse(localStorage.getItem("kr-keys") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } })();
+let KB = (() => { try { return save605Keys(JSON.parse(localStorage.getItem("kr-keys") || "{}")); } catch (e) { return {}; } })();   /* p605 */
 let KB_IN = null, KB_OUT = null, kbWait = null;
 function kbBuild() { KB_IN = new Map(); KB_OUT = new Set();
   for (const d of KB_DEF) { const k = KB[d] || d; if (k !== d) { KB_IN.set(k, d); KB_OUT.add(d); } }
@@ -7607,7 +7627,7 @@ function monsterReward(u, kh) {
   } else if (u.big === "tt") {
     vs.ttUntil = G.t + 150;
     G.units.filter(h => h.kind === "hero" && h.team === kh.team && h.respawnAt !== Infinity).forEach(h => giveGold(h, 250));
-    announce("Ten-Tails chakra seized", `${V[kh.team].name} gains 150s of empowered champions and minions`, { k: kh, q: 1, snd: kh.team === P.team ? "objK" : "objKBad", cls: (kh.team === P.team ? "ak-good" : "ak-bad") + " ak-big" });
+    announce("Ten-Tails chakra seized", `${V[kh.team].name} gains 150s of empowered ninjas and minions`, { k: kh, q: 1, snd: kh.team === P.team ? "objK" : "objKBad", cls: (kh.team === P.team ? "ak-good" : "ak-bad") + " ak-big" });
   }
 }
 
@@ -8799,7 +8819,7 @@ const STYLE = {
   assassin: { n: "Backstab", crit: .12, d: "Hits from behind a target always crit and deal +40% damage." },
   mage:     { n: "Chakra Pulse", crit: .03, d: "Every hit restores 1.5% of your max chakra. Every third hit in a row bursts, dealing 60% damage to enemies around the target." },
   marksman: { n: "Focus Fire", crit: .15, d: "Hits in a row on the same target stack +7% attack speed, up to 5 times. At 5 stacks, each hit ricochets to another enemy for 40% damage." },
-  support:  { n: "Guiding Mark", crit: .03, d: "Hits mark enemy champions for 3s. The next allied champion to hit a marked target deals 30 + 5 per level bonus damage and heals for 30 + 4 per level." }
+  support:  { n: "Guiding Mark", crit: .03, d: "Hits mark enemy ninjas for 3s. The next allied ninja to hit a marked target deals 30 + 5 per level bonus damage and heals for 30 + 4 per level." }
 };
 const critChance = h => STYLE[h.def.cls].crit + .006 * (h.lvl - 1) + (h.crit || 0);
 function heroHit(h, tg, dmg) {
@@ -8964,9 +8984,12 @@ function laneRejoin(m) { // a point on the current leg a little ahead of the min
   const j = Math.min(m.wp, m.path.length - 1) + 1, a = lanePt(m, j - 1), b = lanePt(m, j), dx = b.x - a.x, dy = b.y - a.y, l = HYP(dx, dy) || 1;
   const t = clamp(((m.x - a.x) * dx + (m.y - a.y) * dy) / l + 150, 0, l); return { x: a.x + dx / l * t, y: a.y + dy / l * t };
 }
+/* p606: the simulation's three busiest loops skip far-away units before doing any other work. Results are identical. */
+const SIM606 = { on: 1 };
 function minionTarget(m) {
-  let best = null, bs = 1e9;
+  let best = null, bs = 1e9; const q606 = SIM606.on, mx = m.x, my = m.y;
   for (const e of G.units) {
+    if (q606) { const lim = 381 + e.r, dx = e.x - mx; if (dx > lim || dx < -lim) continue; const dy = e.y - my; if (dy > lim || dy < -lim) continue; }   // p606
     if (!e.alive || e.team === m.team || e.kind === "monster") continue;
     const d = D(m, e) - e.r; if (d > 380 || laneOff(m, e.x, e.y) > MINION_LEASH) continue;
     let pri = e.kind === "hero" ? (e.aggroU > G.t && e.aggroV === m.team ? 0 : 3) : e.kind === "minion" || e.kind === "clone" ? 1 : 2;
@@ -9011,8 +9034,9 @@ function inTowerLane(t, x, y, pad = 0) {
 }
 const towerReach = (t, e) => D(t, e) - e.r <= t.range && inTowerLane(t, e.x, e.y, e.r * .5);
 function towerTarget(t) {
-  let best = null, bs = 1e9;
+  let best = null, bs = 1e9; const q606 = SIM606.on, tx = t.x, ty = t.y, tr = t.range + 1;
   for (const e of G.units) {
+    if (q606) { const lim = tr + e.r, dx = e.x - tx; if (dx > lim || dx < -lim) continue; const dy = e.y - ty; if (dy > lim || dy < -lim) continue; }   // p606
     if (!e.alive || e.team === t.team || e.kind === "tower" || e.kind === "core" || (e.kind === "monster" && !e.raid)) continue;
     const d = D(t, e) - e.r; if (d > t.range || !inTowerLane(t, e.x, e.y, e.r * .5) || (hidable(e) && !sees(t.team, e))) continue;
     const pri = e.kind === "hero" ? (e.aggroU > G.t && e.aggroV === t.team ? 0 : 2) : 1;
@@ -11025,11 +11049,14 @@ function splashMinions(p, primary) {
   if (n) G.fx.push({ k: "burst", x: p.x, y: p.y, r: SPLASH_R, col: p.col, nat: p.nat, t: G.t, dur: .35, an: p.e._an, proj: 1 });
 }
 function separate() {
-  const us = G.units.filter(u => u.alive && !u.dash);
-  for (let i = 0; i < us.length; i++) {
-    const a = us[i];
-    for (let j = i + 1; j < us.length; j++) {
-      const b = us[j], dx = b.x - a.x, dy = b.y - a.y, rr = (a.r + b.r) * (a.kind === "minion" && b.kind === "minion" ? 1.5 : 1);   /* p394: elbow room */
+  const us = G.units.filter(u => u.alive && !u.dash), n606 = us.length, mn = new Array(n606); let mr = 0;
+  for (let i = 0; i < n606; i++) { const u = us[i]; mn[i] = u.kind === "minion"; if (u.r > mr) mr = u.r; }
+  const q606 = SIM606.on;
+  for (let i = 0; i < n606; i++) {
+    const a = us[i], am = mn[i], lim = q606 ? (a.r + mr) * 1.5 + 1 : 1e9;   // p606: no pair of this unit reaches further than lim
+    for (let j = i + 1; j < n606; j++) {
+      const b = us[j], dx = b.x - a.x; if (dx > lim || dx < -lim) continue;
+      const dy = b.y - a.y, rr = (a.r + b.r) * (am && mn[j] ? 1.5 : 1);   /* p394: elbow room */
       if (dx > rr || dx < -rr || dy > rr || dy < -rr) continue;
       const d = HYP(dx, dy) || .01; if (d >= rr) continue;
       const as = a.ms === 0, bs = b.ms === 0; if (as && bs) continue;
@@ -12303,7 +12330,7 @@ function sbItems(h) {
 }
 // ======================================================= 13.5x MATCH HISTORY (Jay: "match history ... gold and damage graphs on the end screen")
 const HIST_K = "kr-hist", HIST_N = 20, HIST_STEP = 30;
-const histLoad = () => { try { const a = JSON.parse(localStorage.getItem(HIST_K) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const histLoad = () => { try { const a = JSON.parse(localStorage.getItem(HIST_K) || "[]"); return Array.isArray(a) ? (SAVE605.on ? a.filter(r => r && typeof r === "object" && !Array.isArray(r)) : a) : [];   /* p605 */ } catch (e) { return []; } };
 // gold per village every 30 game seconds (UI side: reads G.t, writes only G.tl)
 setInterval(() => { try {
   if (!G || G.over || KURA || !G.units) return; const tl = G.tl || (G.tl = []); const at = tl.length ? tl[tl.length - 1].t + HIST_STEP : 0; if (G.t < at) return;
@@ -13176,7 +13203,7 @@ const rkLeft = (s, now = Date.now()) => { const ms = Math.max(0, s.end - now); i
 const Rank = (() => {
   let st = null, db = null, me = null, boardOld = {}, boardVer = {}; const subs = new Set();
   const bd = () => acct() || !db ? boardOld : boardVer;   // p384: claude.ai counts only cross-checked games; the desktop server board stays as it was
-  const load = () => { if (!st) { try { st = JSON.parse(localStorage.getItem("kr-ranked") || "{}") || {}; } catch (e) { st = {}; } } return st; };
+  const load = () => { if (!st) { try { st = JSON.parse(localStorage.getItem("kr-ranked") || "{}") || {}; } catch (e) { st = {}; } if (SAVE605.on && (typeof st !== "object" || Array.isArray(st))) st = {};   /* p605 */ } return st; };
   // 15.5: a claimed season reward (r.got) written by another tab survives this tab's save; q = quiet (no cloud save stamp)
   const save = q => { const q0 = window.__krQuiet; try { let o = null; try { o = JSON.parse(localStorage.getItem("kr-ranked") || "null"); } catch (e) {}
       if (o && typeof o === "object") for (const m in st) { const a = st[m], b = o[m]; if (a && typeof a === "object" && b && Array.isArray(b.got)) {
@@ -13196,7 +13223,8 @@ const Rank = (() => {
     if (pk >= 0 && !(Array.isArray(r.got) && r.got.includes(sn))) r.rew = { sn, peak: pk };
     save(1); setTimeout(() => { push(m); fire(); }, 0); return true;
   }
-  const get = m => { const s = load(), r = s[m] || (s[m] = { mmr: 1000, g: 0, w: 0, tier: -1, seals: 0, hist: [], sn: tgt(), peak: -1, m0: 1000, log: [] }); roll(m, r); return r; };
+  const get = m => { const s = load(); if (SAVE605.on && s[m] && (typeof s[m] !== "object" || Array.isArray(s[m]))) delete s[m];   /* p605 */
+    const r = save605Rank(s[m]) || (s[m] = { mmr: 1000, g: 0, w: 0, tier: -1, seals: 0, hist: [], sn: tgt(), peak: -1, m0: 1000, log: [] }); roll(m, r); return r; };
   const fire = () => subs.forEach(f => { try { f(); } catch (e) {} });
   const name = () => { try { const n = window.KRNet && KRNet.me && KRNet.me().name; if (n && n !== "Shinobi") return n; } catch (e) {} return (me && me.name) || "Shinobi"; };
   const tierOf = mmr => { let t = 0; RK_TIERS.forEach((x, i) => { if (mmr >= x.mmr - 75) t = i; }); return Math.min(t, 2); }; // 7.9: placements top out at Chunin
@@ -14675,6 +14703,27 @@ const ST_MODES = [
   { x: "settings", jp: "設定", en: "Settings", sub: "Sound, display and controls", djp: "音量、表示、操作方法を整える。", den: "Music and sound effect volume, voice lines, the range ring, free camera and the controls." }];
 const ST_VJP = { leaf: "木ノ葉隠れの里", sand: "砂隠れの里", mist: "霧隠れの里", cloud: "雲隠れの里", stone: "岩隠れの里" };
 const ST_NAV = ST_MODES.filter(o => !["codex", "store", "settings"].includes(o.x) && !DEMO603.hide.includes(o.x || o.m)   /* p603 */), ST_CODEX = ST_MODES.find(o => o.x === "codex");
+/* p607: the description bar under the village cards keeps the height of its tallest hover text, so the cards do not move under the pointer */
+const HOV607 = { on: 1, h: 0, tight: 0 };
+function hov607Fit() { try {
+  const d = $("stDesc"), m = $("menuSheet"); if (!HOV607.on || !d || !m || !d.isConnected) return; const cards = m.querySelectorAll(".st-card[data-v]"); if (!cards.length) return;
+  if (document.body.classList.contains("tm")) { d.style.minHeight = d.style.maxHeight = d.style.overflow = ""; HOV607.h = 0; const mm = $("menu"); if (mm) mm.classList.remove("st-tight"); return; }
+  const keep = d.innerHTML, menu = $("menu"); d.style.minHeight = d.style.maxHeight = d.style.overflow = ""; let h = 0;
+  // a window too short for the title menu (cards and bar pushed off the bottom): a tighter layout for the list, logo, cards and bar
+  if (menu) { menu.classList.remove("st-tight"); if (d.getBoundingClientRect().bottom - innerHeight > 1) menu.classList.add("st-tight"); HOV607.tight = menu.classList.contains("st-tight") ? 1 : 0; }
+  cards.forEach(b => { const v = V[+b.dataset.v]; if (!v) return; const o = stVil(v); d.innerHTML = `<p class="st-djp">${o.djp}</p><p class="st-den">${o.den}</p><p class="st-lanes">${laneRows(v)}</p>`; h = Math.max(h, d.offsetHeight); });
+  d.innerHTML = keep; const base = d.offsetHeight; if (!h) return; d.style.maxHeight = ""; d.style.overflow = ""; d.style.minHeight = h + "px";
+  // a window too short for the taller bar: keep what fits (never less than the bar's own height) and cut the rest, so nothing below moves off screen
+  const over = Math.ceil(d.getBoundingClientRect().bottom - innerHeight); if (over > 0) { h = Math.max(base, h - over); d.style.minHeight = d.style.maxHeight = h + "px"; d.style.overflow = "hidden"; }
+  HOV607.h = h;
+} catch (e) {} }
+addEventListener("resize", () => hov607Fit());
+try { const st607 = document.createElement("style"); st607.textContent = `#menu.st-tight .st-item { margin-bottom: 3px; padding-top: 2px; padding-bottom: 2px; }
+#menu.st-tight .st-en small, #menu.st-tight .st-tag { display: none; } #menu.st-tight .st-jp { font-size: 20px; } #menu.st-tight .st-num { font-size: 18px; } #menu.st-tight .st-en { font-size: 14px; }
+#menu.st-tight .st-kanji { font-size: 44px; } #menu.st-tight .st-logo { font-size: 28px; } #menu.st-tight .st-list { margin-top: 6px; }
+#menu.st-tight .st-vil { margin-bottom: 6px; padding-top: 4px; } #menu.st-tight .st-vh { margin-bottom: 4px; font-size: 12px; } #menu.st-tight .st-vh span { font-size: 20px; }
+#menu.st-tight .st-card { padding-top: 4px; padding-bottom: 4px; } #menu.st-tight .st-desc { min-height: 60px; padding-top: 6px; padding-bottom: 8px; }`; document.head.appendChild(st607); } catch (e) {}
+try { document.fonts.ready.then(() => hov607Fit()); } catch (e) {}
 const stVil = v => ({ djp: `${ST_VJP[v.id] || v.jp} ・ ${v.land} ・ ${v.kage}`, den: `${v.name} (${v.land}), led by the ${v.kage}. Village perk, ${v.perk.n}: ${v.perk.d}.` });
 // ======================================================= 13.8x MENU REWORK, SETTINGS TABS AND CREDITS (ui/p275)
 // Settings > Credits (p275). Edit this file, not the patch: p275 inlines it into the page.
@@ -14716,6 +14765,7 @@ function stRosHtml() { const on = sel.mode === "ffa" || sel.mode === "duel";
     m.querySelectorAll(".st-item[data-m]").forEach(b => b.addEventListener("click", ros));
     m.querySelectorAll(".st-card[data-v]").forEach(b => { const lane = () => { const v = V[+b.dataset.v]; if (v) desc.insertAdjacentHTML("beforeend", `<p class="st-lanes">${laneRows(v)}</p>`); };
       b.addEventListener("mouseenter", lane); b.addEventListener("focus", lane); });
+    hov607Fit();   /* p607 */
   };
 }
 // Settings: tabs
@@ -14753,7 +14803,7 @@ function stormMenu(m) {
       m.querySelectorAll(".st-item").forEach(x => x.classList.toggle("on", x === b)); desc(ST_NAV[i]); }; });
   const cx = $("stCodex"); cx.onmouseenter = cx.onfocus = () => desc(ST_CODEX); cx.onmouseleave = cx.onblur = () => desc(cur()); cx.onclick = () => openCodex();
   m.querySelectorAll(".st-card[data-v]").forEach(b => { b.onmouseenter = b.onfocus = () => desc(stVil(V[+b.dataset.v])); b.onmouseleave = b.onblur = () => desc(cur()); });
-  m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { sel.team = +b.dataset.v; Music.play(sel.team); sel.hero = (ROSTER[V[sel.team].id].find(h => Ryo.ownsHero(h.id)) || ROSTER[V[sel.team].id][0]).id; showMenu(); });
+  m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { sel.team = +b.dataset.v; Music.play(sel.team); try { Sfx.menu650(sel.team); } catch (e) {} /* p652 */ sel.hero = (ROSTER[V[sel.team].id].find(h => Ryo.ownsHero(h.id)) || ROSTER[V[sel.team].id][0]).id; showMenu(); });
 }
 function showMenu() {
   try { setTimeout(rkRewSoon, 0); } catch (e) {}   // 15.5: end-of-season reward
@@ -14782,7 +14832,7 @@ function showMenu() {
       <div class="row" style="margin-top:18px"><button id="openCodex">Open the Codex</button><span class="tag" style="margin:0">All ${V.reduce((n, v) => n + ROSTER[v.id].length, 0)} shinobi, every item and every rule of the rift.</span></div>`;
     $("openCodex").onclick = () => openCodex();
     m.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { sel.mode = b.dataset.m; sel.open = !!b.dataset.o; try { localStorage.setItem("kr-mode", sel.mode); localStorage.setItem("kr-open", sel.open ? "1" : ""); } catch (e) {} showMenu(); });
-    m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { sel.team = +b.dataset.v; Music.play(sel.team); sel.hero = (ROSTER[V[sel.team].id].find(h => Ryo.ownsHero(h.id)) || ROSTER[V[sel.team].id][0]).id; showMenu(); });
+    m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { sel.team = +b.dataset.v; Music.play(sel.team); try { Sfx.menu650(sel.team); } catch (e) {} /* p652 */ sel.hero = (ROSTER[V[sel.team].id].find(h => Ryo.ownsHero(h.id)) || ROSTER[V[sel.team].id][0]).id; showMenu(); });
   } else if (sel.mode === "aram") aramMenu(m);
   else if (sel.mode === "arena") arenaMenu(m);
   else if (sel.mode === "kura") kuraMenu(m);
@@ -15004,10 +15054,10 @@ function codex() {
     ["Brush", "Tall grass", "Hides whoever stands in it from enemies outside it, and minions never see into it. Lane brush hugs the sides of each lane; jungle brush lines the edges of the river and the jungle paths."],
     ["Damage types", "Chakra natures", "Fire beats Wind beats Lightning beats Earth beats Water beats Fire: +20% damage with the advantage, −12% against it."],
     ["Dragons and Dragon Soul", "Summoning contracts and Sage Mode", "Five boss summons, one in the river arena of each stretch of jungle where two villages meet, each grant a stacking village buff. Holding three different contracts unlocks Sage Mode."],
-    ["Baron Nashor", "Ten-Tails Husk", "Center boss. Killing it empowers your champions and minions for 150 seconds."],
+    ["Baron Nashor", "Ten-Tails Husk", "Center boss. Killing it empowers your ninjas and minions for 150 seconds."],
     ["ARAM (Howling Abyss)", "Arame (一本道)", "Two villages on one walled lane, 5v5, with an outer tower, a base tower, a seal stone and two guards each. Everyone is dealt three random ninjas from all five villages, owned or not, keeps one and sends the others to the team bench, where teammates can swap for them. Level 3 and 1,400 gold to start, 5 gold a second, experience over time, shorter death timers. The fountain doesn't heal; ration pills on the lane heal 90 + 12 per level + 8% max health and restore chakra, back 40s after being eaten."],
     ["ARAM balance changes", "Arame tuning", aramBalText()],
-    ["Turret plates, Crystalline Overgrowth", "Tower plates, Seal Break", "Towers pay gold each 20% of health lost. A tower's seal charges over a minute, and three quick hits from a champion break it for bonus true damage."],
+    ["Turret plates, Crystalline Overgrowth", "Tower plates, Seal Break", "Towers pay gold each 20% of health lost. A tower's seal charges over a minute, and three quick hits from a ninja break it for bonus true damage."],
     ["Mana, AP", "Chakra, Jutsu Power", "Ninjutsu users scale with Jutsu Power, taijutsu and weapon users with attack."],
     ["Bounties, death timers", "Same", "Kill streaks raise your bounty, and respawn time grows with level."]
   ];
@@ -15179,7 +15229,7 @@ const DEV_ROSTER = {
       DA("Crescent Moon: Hidden Mist Execution", 75, 100, [{ t: "dash", dist: 600, d: [260, 60, 1.4], tru: 1 }], "Blinks to a wounded enemy and cuts. If it kills, the cooldown is mostly refunded.")] },
     { id: "hiashi", name: "Hiashi Hyuga", ini: "HI", role: "top", cls: "fighter", nat: "none", sc: "atk", dev: 1, lol: "Fiora: parries and strikes vital points",
       bio: "Head of the Hyuga clan, whose Gentle Fist is the purest in the Leaf.",
-      pas: "Vital Points: his Byakugan shows a weak point on each enemy champion. Hitting it deals 3% max health true damage and heals him.", ab: [
+      pas: "Vital Points: his Byakugan shows a weak point on each enemy ninja. Hitting it deals 3% max health true damage and heals him.", ab: [
       DA("Gentle Fist Lunge", 7, 30, [{ t: "dash", dist: 320, d: [70, 22, .9] }], "Steps in and palms a chakra point."),
       DA("Eight Trigrams Palm Rotation", 16, 50, [{ t: "aoe", self: 1, r: 220, d: [80, 25, .8], knock: 160 }], "Spins chakra out of every point: blocks attacks for 0.75s and throws back nearby enemies."),
       DA("Eight Trigrams Air Palm", 10, 40, [{ t: "proj", spd: 1500, rng: 650, w: 60, d: [60, 18, .7], cc: { slow: [.3, 1] } }], "A ranged palm of air pressure."),
@@ -15333,7 +15383,7 @@ const DEV_ROSTER = {
       DA("Dance of the Seedling Fern", 90, 100, [{ t: "zone", rng: 700, r: 340, dur: 3, dps: [110, 25, .7], slow: .5 }], "A forest of bone spikes erupts across a huge area.")] },
     { id: "jirobo", name: "Jirobo", ini: "JB", role: "support", cls: "tank", nat: "earth", sc: "atk", dev: 1, lol: "Alistar / Zac: a heavy who slams in and soaks up chakra",
       bio: "The Sound Four's strongman from Otogakure, who traps prey in earth domes and drinks their chakra.",
-      pas: "Chakra Drain: enemy champions near him lose chakra and he gains health from it.", ab: [
+      pas: "Chakra Drain: enemy ninjas near him lose chakra and he gains health from it.", ab: [
       DA("Earth Release: Earth Shore Return", 12, 45, [{ t: "aoe", rng: 400, r: 220, delay: .5, d: [70, 20, .6], knock: 160 }], "Lifts a slab of earth and flips it onto enemies."),
       DA("Arhat Fist", 10, 40, [{ t: "dash", dist: 380, d: [65, 18, .5], cc: { stun: .7 } }], "Charges into an enemy with a sumo strike."),
       DA("Curse Mark Stage One", 18, 40, [{ t: "buff", dur: 5, armor: 50, shield: [90, 25, .6] }], "The curse mark spreads, toughening his body."),
@@ -16478,11 +16528,11 @@ function codexMechanics() {
     <li><b>Support:</b> stays with the bot laner, heals them and starts fights near them.</li></ul><p>The top laner usually faces the neighbor's bot laner and support, so solo tops play safe under their tower when outnumbered.</p>`)}
   ${sec("Structures", `<ul><li><b>Outer towers</b> (3000 health) and <b>inner towers</b> (3600) guard each outer lane, and a <b>mid tower</b> (4000) guards the mid lane. Every tower is built into a lane wall (the jungle side on outer lanes), so the lane beside it stays open to walk past. Lane towers are tall timber shinobi watchtowers: a super minion of the tower's village stands on the lookout deck, turns to face the tower's target and fires its shots down from the top.</li>
     <li>The <b>Kage Tower</b> (7000 health) is shielded until that village loses an inner tower or its mid tower.</li>
-    <li>Towers shoot minions first, and switch to a champion who attacks an allied champion in range. Towers reach ${TW_RNG} units, the Kage Tower 520, and fire every 1.2 seconds like League's turrets.</li>
+    <li>Towers shoot minions first, and switch to a ninja who attacks an allied ninja in range. Towers reach ${TW_RNG} units, the Kage Tower 520, and fire every 1.2 seconds like League's turrets.</li>
     <li><b>Wave momentum:</b> when a wave spawns, a village whose ninjas average a level or more above their rivals sends pushing minions: +5% damage to enemy minions and 5% less taken from them per level of lead, up to 15%, as in League.</li>
     <li><b>Vision score:</b> the blue number on the scoreboard. You score 1 for each ward placed, 1 for each enemy ward destroyed and 1 for every minute a ward of yours stays up; it counts toward Ninja of the Match.</li>
     <li><b>Fortification:</b> for the first 5:00 (3:30 on Quick) outer towers take 40% less damage, shown by a pale blue frame on their health bar, as in League.</li>
-    <li><b>Tower plates:</b> champions nearby split 110 gold each time a tower loses 20% of its health. The gold coins over a tower's health bar show the plates it has left. As in League, the plates fall off at 14:00 (9:00 in five-village matches) and plate gold ends. Destroying a tower pays every ninja of the village that destroyed it 200 gold, plus 150 for the first tower of the game.</li>
+    <li><b>Tower plates:</b> ninjas nearby split 110 gold each time a tower loses 20% of its health. The gold coins over a tower's health bar show the plates it has left. As in League, the plates fall off at 14:00 (9:00 in five-village matches) and plate gold ends. Destroying a tower pays every ninja of the village that destroyed it 200 gold, plus 150 for the first tower of the game.</li>
     <li><b>Objective bounties:</b> as in League, from 14:00 (9:00 in five-village matches) a village that trails the leader by a wide gold gap (10% of the leader's gold, at least 300 per ninja) for a full minute gets objective bounties: towers and epic monsters pay it bonus gold, split across the whole village. Outer towers 250, inner and guard towers 400, summoning beasts, the awakened beast and the tailed-beast statue 500, the Ten-Tails Husk 300, plus 10% of the gold gap, up to 1000. They end the moment the village takes the lead. Not in Arame.</li>
     <li><b>Feats of Strength:</b> as in League, the first village to claim two of three feats (first to 3 takedowns, first tower, first to 3 epic monsters, where a brood of Ten-Tails clones counts as one) upgrades its ninjas' boots for the rest of the match: +15 move speed and half again their other stats. Not in Arame.</li>
     <li><b>Role quests:</b> as in League (patch 26.1), every ninja has a quest for their role; the 任 chip above your health bar shows how far along you are. Top, mid and bot score from 1:05 by staying in their own lane (a trickle that grows until 14:00, 9:00 with five villages), last hits (2 each, 3 for bot), takedowns (15, 25 for mid), plates (40), towers (50) and nearby epic monsters (30); mid also scores 3% of the damage it deals to enemy ninjas (1.5% for ranged ninjas). Away from your lane those points drop to a quarter, but every 2 minutes in lane banks 1 minute of free roaming, and recalling pauses the trickle for 12 seconds. The jungler scores 1 per camp cleared, 2 per epic monster and 1 per takedown (35 to finish); the support scores its support item's tribute (18 a charge, 21 once upgraded) plus a trickle while holding it (800). Rewards: <b>top</b> (1100 points) 600 XP, +11% experience, 80 XP per takedown and level 20 (skill points stop at 18), and a Reverse Summon 30 seconds faster that shields 35% of your health for 10 seconds on arrival; <b>jungle</b> the pet evolves to its final form, a Hunting Kunai 25% stronger, 10 more gold and XP per camp and 4% move speed in the jungle and river (8% out of combat); <b>mid</b> (1350) +8% attack and jutsu power, boots upgraded like Feats of Strength (the two don't stack) and a 4-second recall; <b>bot</b> (1350) 300 gold, 2 more gold per minion and 40 per takedown, and boots move to their own slot so a seventh item fits; <b>support</b> the support item jumps to its final form and Barrier Team Seals cost 40 gold. Not in Arame.</li>
@@ -16496,14 +16546,14 @@ function codexMechanics() {
     <li><b>Surrender and remakes:</b> as in League, from 15:00 (10:30 on Quick) open the menu (Esc, or the Menu button) and pick Surrender to call a vote for your village. Until 20:00 every player must agree, after that 70% of them; a player who left counts as a yes and AI ninjas follow their players, so with only bots beside you your call decides. A vote lasts 60 seconds, and after a failed one your village waits 3 minutes. Surrendering brings down your Kage Tower: with two villages the match ends, with five your village falls. Online, if a player never loads or leaves before 3:00, their village can call a remake until 5:00 (70%, the missing player counting as yes): the match ends for everyone with no result, so no ranked change and no rewards.</li>
     <li><b>Weekend Cup (杯):</b> on Saturdays and Sundays your first three Chūnin Exams (against bots or online, three bouts or more) score cup points by place: 1st 10, 2nd 6, 3rd 3, 4th 1. After the third you win a Gold cup at 24 points or more (1,500 Ryō), Silver at 14 or more (800) or Bronze (300). Progress and your cup shelf are under Store, Missions.</li>
     <li><b>Chūnin Exam Arena (中忍試験):</b> four two-person cells fight in bouts on one stadium. Each bout ends when one cell stands, or at 1:25 on health; the Proctor's Barrier holds until 0:28, closes by 0:52 and then burns harder every 4 s. Losers lose Exam Score (from 100; more for a worse place and in later bouts); at 0 a cell is disqualified. Fallen ninjas sit out until the next bout. Levels rise by bout, gold comes between bouts, and Forbidden Scrolls open on bouts 1, 3, 6 and 9 with ten exam-only techniques; each ninja is saved from death at most once a bout. From bout 3 an Exam Rule changes each bout. The exam-only techniques: Heaven Scroll and Earth Scroll (a pair across the cell), Opening Gambit, Proctor's Favour, Two-Man Cell, Barrier Walker, Forest of Death, Last One Standing, Sudden Death and Field Medic. Stages (picked in the arena menu, the same layout in replays): the Final Stadium (default), Hidden Sand Plaza, Cloud Village Sands, Cloud Village Terrace, Ninja Academy and Grassy Waves, or Random; the Classic stadium needs no download. Once the barrier has closed, Proctor's Pressure burns every ninja inside it too and cuts healing more each second.</li>
-    <li><b>Seal Break:</b> a tower's seal charges over 60 seconds. Three champion hits in quick succession break it for bonus true damage.</li></ul>`)}
+    <li><b>Seal Break:</b> a tower's seal charges over 60 seconds. Three ninja hits in quick succession break it for bonus true damage.</li></ul>`)}
   ${sec("Minions", `<p>Waves spawn at 1:05 (0:50 on Quick) and every 25 seconds after; everyone shops in the fountain for the first 20 seconds, down both outer lanes and the mid lane: three melee and two ranged minions, plus a melee siege minion (Akamaru) every third wave, and after 15 minutes one in every wave (two in every third). They grow stronger every minute and deal 80% damage to structures. They march past destroyed villages to the next one. The last hit on a minion gives gold and creep score, and bigger minions pay more: ranged 14 gold, melee 22, siege 60 rising by 3 every 90 seconds to 90. In the two-village rift a broken seal stone sends a super minion (45 gold) in place of the siege minion.</p>`)}
   ${sec("Jungle", `<ul><li><b>Packs:</b> four farm camps per jungle sector, two in each half, drawn from five kinds: ${PACKS.map(p => p.n).join(", ")}. Each creep pays gold and creep score to the last hit, and hitting one creep pulls the whole pack. Camps, red and blue buffs included, first spawn at 0:45 (0:36 on Quick), about when junglers reach them, and respawn 60 seconds after being cleared.</li>
     <li><b>Camp monsters:</b> Deidara's Clay brings four different clay creations each time it spawns (birds, an owl, a griffin, a spider, dragons, C3 and more) and Chiyo's Puppets three different puppets from her collection of twelve; the Samurai buff is a white samurai, plain or heavy.</li>
     <li><b>Jungle experience:</b> every small pack gives 115 experience in all (a lead counts double) and a buff camp 155, so a solo clear of your six camps (770 experience) gets you to level 3 (660); Tonton is worth 200. Ninjas below their team's average level get 25% more experience per level behind (up to 75%), and ninjas above it 10% less per level ahead (down to 30% less), so every role arrives at teamfights near the same level. Idle camps stand facing out of their alcove, toward the path.</li>
     <li><b>Summoning bosses:</b> one per sector, first at 2:30 (2:00 on Quick) and respawning every 150 seconds. Each kill gives the whole village a stacking contract and every ally 60 gold:<ul>${CONTRACTS.map(c => `<li><b style="color:${c.col}">${c.k} ${c.n}</b> (${c.beast}): ${c.d} per stack</li>`).join("")}</ul></li>
     <li><b>Sage Mode:</b> holding three different contracts gives your village +12% damage and +5 health regen for the rest of the game.</li>
-    <li><b>Ten-Tails Husk:</b> the crater wakes at 8:00 (6:00 on Quick) and again 300 seconds after each kill. The first two times a random tailed beast rises instead: felling it gives its village the beast\'s buff for 3 minutes and a seal that summons it against a tower. From the third rise on it is the Ten-Tails Husk. Its tail slam telegraphs a large circle. Killing it gives every ally 250 gold, and for 150 seconds your champions get +25% damage and +8 regen and your minions are stronger.</li>
+    <li><b>Ten-Tails Husk:</b> the crater wakes at 8:00 (6:00 on Quick) and again 300 seconds after each kill. The first two times a random tailed beast rises instead: felling it gives its village the beast\'s buff for 3 minutes and a seal that summons it against a tower. From the third rise on it is the Ten-Tails Husk. Its tail slam telegraphs a large circle. Killing it gives every ally 250 gold, and for 150 seconds your ninjas get +25% damage and +8 regen and your minions are stronger.</li>
     <li><b>Buff camps:</b> every village has a <b style="color:${CRESTS.red.col}">${CRESTS.red.n}</b> in the jungle on one side and a <b style="color:${CRESTS.blue.col}">${CRESTS.blue.n}</b> on the other. The last hit grants ${CRESTS.red.buff} (+8 health regen, +0.8 per level) or ${CRESTS.blue.buff} (+8 chakra regen, +0.8 per level) for 2 minutes. They first spawn at 0:25 along with the packs, so a clear can open on one, and return 5 minutes after dying, and killing a buffed ninja steals what is left of the buff.</li>
     <li><b>Minions</b> stay near their lane: they chase up to ${MINION_LEASH} units from their lane path, then give up and walk back to it before pushing on.</li>
     <li><b>Jungle items:</b> Ninken Contract (attack), Toad Contract (health) and ANBU Contract (attack and move speed), 450 gold, one per ninja, sold only to jungle ninjas. Their pets are vaulted until they have models. Against camps each gives +30% damage, 20% lifesteal and a heal on every creep kill. Each upgrades the Hunting Kunai like League's smite: from level 6 it strikes enemy ninjas for 60 + 14 per level true damage, and from level 11 it recharges in 45s and deals 20% more to monsters. On a ninja, the Ninken kunai reveals them for 4s, the Toad kunai slows them 30% for 2s and shields you, and the ANBU kunai gives you a burst of speed.</li></ul>`)}
@@ -16513,7 +16563,7 @@ function codexMechanics() {
     <li><b>Critical strikes</b> deal 175% damage. Base chance depends on class and rises 0.6% per level.</li>
     <li><b>Jutsu Weave:</b> casting a jutsu empowers your next basic attack within 4 seconds for +25% damage.</li>
     ${Object.entries(STYLE).map(([k, v]) => `<li><b>${CLS[k].n}, ${v.n}</b> (${Math.round(v.crit * 100)}% base crit): ${v.d}</li>`).join("")}</ul>`)}
-  ${sec("Vision", `<ul><li>Your champions see 1000 units, clones 520, minions 600, towers 950, Kage Towers 1100 and your fountain 1200.</li>
+  ${sec("Vision", `<ul><li>Your ninjas see 1000 units, clones 520, minions 600, towers 950, Kage Towers 1100 and your fountain 1200.</li>
     <li><b>Brush:</b> patches of tall grass beside the lanes and in grassy jungle clearings. Anyone standing in brush is hidden from enemies outside it: only a ninja or ward of theirs inside the same patch can see in. Minions never see into brush, so minions chasing you give up the moment you step in. Attacking or casting from brush reveals you for 1.2s; standing still in it, you don't auto-attack enemies who can't see you. Brush turns see-through while one of your ninjas is inside. Towers, minions and bots can't target what they can't see.</li>
     <li><b>Bots play by the same fog of war:</b> they only chase, target and gank what their own village can see, and walk to where they last saw you when you slip into brush.</li>
     <li>Walls, boulders and jungle terrain block line of sight. Enemies behind them stay hidden in the fog even when they are close.</li>
@@ -16527,16 +16577,16 @@ function codexMechanics() {
     <li><b>Armor and jutsu resist:</b> armor reduces basic attacks, on-hit item passives and other hits that are not jutsu (towers, minions, monsters); jutsu resist reduces jutsu, kit passives, burns, zones and the other item passives. Damage taken = damage × 100 ÷ (100 + armor or jutsu resist). Every class starts with as much jutsu resist as armor; armor buffs and shreds (village perk, contracts, tailed beasts, augments, jutsu, bonds) change both, while most items give one or the other (Earth Style Greaves gives both).</li>
     <li><b>Penetration:</b> armor pen works against armor and jutsu pen against jutsu resist. The % part comes off first, then the flat part, and the defense never drops below 0. Sword of Kusanagi gives 30% armor pen, Kubikiribōchō 15 armor pen, Truth-Seeking Orbs 30% jutsu pen and Chakra Flow Zori 10 jutsu pen. True damage ignores armor, jutsu resist and pen.</li>
     <li><b>Lifesteal</b> heals its full amount from basic attacks and a third of it from jutsu. Attack speed tops out at 2.5 attacks a second.</li>
-    <li><b>Natures:</b> champion vs champion damage, jutsu and basic attacks alike, is ×1.2 when your nature beats theirs and ×0.88 when theirs beats yours.</li>
+    <li><b>Natures:</b> ninja vs ninja damage, jutsu and basic attacks alike, is ×1.2 when your nature beats theirs and ×0.88 when theirs beats yours.</li>
     <li><b>Ryō:</b> every match pays Ryō: 200 for a win or 75 for a loss, plus 10 per kill, 5 per assist and 5 per 20 creeps (at most 600 a match). New players start with ${RYO_START.toLocaleString("en-US")}. Ryō buys ninjas (${HERO_PRICE.toLocaleString("en-US")} each, or in bundles), skins and the premium battle pass in the Store.</li>
     <li><b>Chakra Shards:</b> ranked online games pay ${SHARD_WIN} shards for a win and ${SHARD_LOSS} for a loss. Each shard converts into ${SHARD_RYO} Ryō in the Store.</li>
     <li><b>Nindō:</b> before a match every ninja takes a page of one keystone and two small bonuses (the Nindō button next to the ninja tools; bots take their class's recommended page). Every mode with ninjas, not Kami Kura; the Nindō tab has the numbers.</li>
     <li><b>Ranked seasons:</b> ranked runs in seasons of 13 weeks (Season 1 from 3 November 2026). When a season ends your rating is pulled halfway back to 1000 and you play ${RK_PLACE} placements again, placing at most Chūnin, so every rank above has to be earned again. You keep that season's seal for the highest rank you reached and get Ryō for it (${RK_SRYO.map((v, i) => `${RK_TIERS[i].n} ${v.toLocaleString("en-US")}`).join(", ")}); a Kage finish also earns the title "Season N Kage" ("Preseason Kage" for the Preseason).</li>
     <li><b>Your save:</b> Ryō, Chakra Shards, the ninjas and skins you own, your skin picks, battle pass, ranked standing and ninja tools are kept through every patch. The game keeps a backup copy that restores anything lost, and playing signed in on claude.ai keeps a private save that follows you to other browsers and computers. Purchases and rewards from every copy are merged, so nothing you own is ever dropped.</li>
     <li><b>Death recap:</b> when you fall, a panel lists everything that hit you in the last 15 seconds.</li></ul>`)}
-  ${sec("Chakra natures", `<p>Fire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, and Water beats Fire. A ninja's jutsu and basic attacks deal +20% damage to a champion of a nature they beat and −12% to one that beats them. Taijutsu is neutral.</p>`)}
-  ${sec("Champions and growth", `<ul><li>Classes: ${Object.values(CLS).map(c => c.n).join(", ")}. Ninjutsu users scale with Jutsu Power, and taijutsu and weapon users scale with attack.</li>
-    <li>You learn one jutsu at level 1 (Q, W or E, your choice) and spend a point each level after; the ultimate R can be learned from level 6. The maximum level is 18. Experience follows League: 280 to reach level 2, then 100 more for each level after (180 + 100 × level). A champion kill is worth League's experience for the victim's level (42 at level 1 up to 990 at 18); lane minions give 60 (melee), 30 (caster), 93 (siege) and 97 (super), and two or more champions nearby split 130% of it.</li>
+  ${sec("Chakra natures", `<p>Fire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, and Water beats Fire. A ninja's jutsu and basic attacks deal +20% damage to a ninja of a nature they beat and −12% to one that beats them. Taijutsu is neutral.</p>`)}
+  ${sec("Ninjas and growth", `<ul><li>Classes: ${Object.values(CLS).map(c => c.n).join(", ")}. Ninjutsu users scale with Jutsu Power, and taijutsu and weapon users scale with attack.</li>
+    <li>You learn one jutsu at level 1 (Q, W or E, your choice) and spend a point each level after; the ultimate R can be learned from level 6. The maximum level is 18. Experience follows League: 280 to reach level 2, then 100 more for each level after (180 + 100 × level). A ninja kill is worth League's experience for the victim's level (42 at level 1 up to 990 at 18); lane minions give 60 (melee), 30 (caster), 93 (siege) and 97 (super), and two or more ninjas nearby split 130% of it.</li>
     <li>Class health, attack, armor (and the same jutsu resist) and attack speed, their growth per level, and health and chakra regen are set from League's class averages. Full items give stats worth about what League charges for them, before their passive, and every item passive has its own animation.</li>
     <li>Everyone starts with 500 gold and earns 2.6 gold per second after 1:05.</li>
     <li><b>Kill calls:</b> like League, kills that involve your village get a banner and sound with both faces: enemy slain, ally slain, Double, Triple, Quadra and Penta Kill (10 seconds between kills, 30 for the fifth), sprees from Killing Spree to Legendary, Shut Down when a spree ends, Ace when a whole village is down, and objectives with their own good or bad sound.</li>
@@ -16648,7 +16698,8 @@ const TITLE_MEL = [
   [[0, 12, 4], [4, 15, 4], [8, 14, 2], [10, 12, 2], [12, 10, 4]], [[0, 12, 6], [6, 10, 2], [8, 7, 8]], [[0, 5, 4], [4, 7, 4], [8, 10, 4], [12, 14, 4]], [[0, 14, 8], [8, 11, 4], [12, 7, 4]]];
 // settings: music and sound effect volumes (0 to 1), kept in this browser
 const VOL_DEF = { mus: .5, sfx: 1, amb: .35 }; // p240 (Jay 2026-10-31): ambience very low by default // the music starts at half on its slider (Jay, 9.5)
-function vol(k) { const d = VOL_DEF[k] ?? 1; try { const v = localStorage.getItem("kr-vol-" + k); return v === null ? d : clamp(+v, 0, 1); } catch (e) { return d; } }
+function vol(k) { const d = VOL_DEF[k] ?? 1; try { const v = localStorage.getItem("kr-vol-" + k); if (v === null || (SAVE605.on && (v.trim() === "" || !Number.isFinite(+v)))) return d;   /* p605 */
+  return clamp(+v, 0, 1); } catch (e) { return d; } }
 function volM(k) { return vol(k) * vol("all"); }   // p369: with the master volume
 const Music = (() => {
   let ac = null, master, rev, noise, buses = [], cur = -1, nextT = 0, step = 0, muted = false, pend = -1, pendT = 0, pl = null, pi = 0, plMe = -1, plFor = false; // pl: a match's playlist, plMe: the player's village
@@ -17584,8 +17635,8 @@ const Sfx = (() => {
   }
   function nz(o, type, f0, f1, q, t, dur, gain, a = .003) {
     const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.buffer = noise; s.loop = true; f.type = type; f.Q.value = q; f.frequency.value = f0; f.frequency.setValueAtTime(f0, t); if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.value = 0; g.gain.setValueAtTime(.0001, t);   /* p650: start the filter at f0 and the gain at 0 */ g.gain.exponentialRampToValueAtTime(gain, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(o); s.start(t, rnd() * .6); s.stop(t + dur + .03);
   }
   // p353: the synthesized battle pieces (P_) are gone; battle sounds are the imported samples below
@@ -17739,6 +17790,140 @@ const Sfx = (() => {
     return u.range > 250 ? "bolt" : "fist";
   }
   const play = (fn) => { if (!on || !ac || ac.state !== "running" || (NET && NET.quiet)) return; try { fn(ac.currentTime + .01); } catch (e) {} };
+  /* p650 (Audio thread): village calls, village grounds and action sounds (most had none). All synthesized here.
+     VS650.on = 0 turns everything off; .start (match-start call), .base (village grounds), .tower (tower and core falls),
+     .acts (buy, sell, jutsu point, food and drink, shield break) one part each. VS650.n counts the triggers. */
+  const VS650 = window.VS650 = { on: 1, start: 1, base: 1, tower: 1, acts: 1, n: {}, err: "" };
+  const on650 = k => VS650.on && VS650[k] && (VS650.vil !== 0 || !VG652[k]) /* p652 */, cnt650 = k => { VS650.n[k] = (VS650.n[k] || 0) + 1; };
+  const UI650 = { click: "pageSlct", levelup: "gaugeUp" };   // asked for by Kami Kura and the battle pass, never in the pack
+  const p650 = (fn) => play(t => { try { fn(t); } catch (e) { VS650.err = String(e && e.message || e); } });
+  const mf650 = m => 440 * Math.pow(2, (m - 69) / 12);
+  // a tone through a lowpass (warmer than tone())
+  function ft650(o, type, f0, f1, t, dur, g, cut, a = .004, cut1) {
+    const s = ac.createOscillator(), f = ac.createBiquadFilter(), e = ac.createGain();
+    s.type = type; s.frequency.setValueAtTime(f0, t); if (f1 !== f0) s.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    f.type = "lowpass"; f.frequency.setValueAtTime(cut, t); if (cut1) f.frequency.exponentialRampToValueAtTime(cut1, t + dur);
+    e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(g, t + a); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(e); e.connect(o); s.start(t); s.stop(t + dur + .05);
+  }
+  // a breathy bamboo flute note that bends up into its pitch
+  function fl650(o, f, t, dur, g) {
+    const s = ac.createOscillator(), e = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+    s.type = "sine"; s.frequency.setValueAtTime(f * .95, t); s.frequency.exponentialRampToValueAtTime(f, t + .08);
+    l.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .012, t + dur); l.connect(lg); lg.connect(s.frequency);
+    e.gain.setValueAtTime(.0001, t); e.gain.linearRampToValueAtTime(g, t + .05); e.gain.setValueAtTime(g * .85, t + dur * .7); e.gain.exponentialRampToValueAtTime(.0001, t + dur + .15);
+    s.connect(e); e.connect(o); s.start(t); l.start(t); s.stop(t + dur + .2); l.stop(t + dur + .2);
+    nz(o, "bandpass", f * 2, f * 2, 3, t, Math.min(.25, dur), g * .25, .02);
+  }
+  // a struck bell or chime: inharmonic partials, the high ones fading first
+  function bell650(o, f, t, dur, g, parts) { (parts || [1, 2.76, 5.4, 8.93]).forEach((p, i) => tone(o, "sine", f * p, f * p * .998, t, dur / (1 + i * .7), g / (1 + i * 1.3), .003)); }
+  // a plucked string (koto, oud): a bright twang that closes fast
+  function pl650(o, f, t, g, len = .9) { ft650(o, "sawtooth", f * 1.01, f, t, len, g, Math.min(7000, f * 8), .003, f * 1.3); tone(o, "sine", f * 2, f * 2, t, len * .4, g * .25, .002); }
+  function dr650(o, f0, f1, t, dur, g) { tone(o, "sine", f0, f1, t, dur, g, .003); nz(o, "lowpass", 600, 200, .7, t, Math.min(.15, dur), g * .45, .002); }
+  function th650(o, t, g) { nz(o, "highpass", 2500, 1200, .6, t, .18, g * .8, .002); nz(o, "lowpass", 900, 90, .7, t + .05, 1.6, g, .03); nz(o, "lowpass", 160, 60, .8, t + .35, 1.8, g * .7, .2); }
+  function gong650(o, t, g, f = 98) { [1, 1.56, 2.12, 2.83, 3.79].forEach((p, i) => tone(o, "sine", f * p, f * p * .985, t, 3.2 / (1 + i * .4), g / (1 + i * .5), .008)); nz(o, "lowpass", 400, 120, .6, t, .3, g * .5, .003); }
+  // ---- each village's call: big = the full call (match start, the village falls), else the short tail of a tower falling
+  const S650 = {
+    call(id, o, t, big) { const k = big ? 1 : .6;
+      if (id === "leaf") { [74, 76, 81, 79].slice(0, big ? 4 : 2).forEach((m, i) => fl650(o, mf650(m + 12), t + i * .17, i === 3 ? .7 : .2, .09 * k));
+        tone(o, "triangle", 1250, 1150, t, .05, .15 * k); tone(o, "triangle", 1650, 1500, t + .34, .05, .12 * k); nz(o, "bandpass", 3800, 2600, .9, t + .05, .5, .03 * k, .1); }
+      else if (id === "cloud") { th650(o, t, .2 * k); ft650(o, "sawtooth", 260, 2600, t, .14, .05 * k, 6000); dr650(o, 150, 48, t + .25, .45, .4 * k);
+        if (big) { dr650(o, 150, 48, t + .5, .45, .32); dr650(o, 160, 50, t + .62, .5, .42); } }
+      else if (id === "mist") { [67, 70, 62, 63].slice(0, big ? 4 : 2).forEach((m, i) => pl650(o, mf650(m), t + i * .2, .11 * k)); tone(o, "sine", 800, 1900, t + .1, .06, .05 * k, .002);
+        ft650(o, "sawtooth", 55, 52, t, big ? 2 : 1, .06 * k, 240, .5); nz(o, "lowpass", 700, 300, .5, t, big ? 1.8 : .9, .03 * k, .5); }
+      else if (id === "sand") { nz(o, "bandpass", 300, 2200, 1.6, t, .9, .07 * k, .36); dr650(o, 110, 62, t + .1, .3, .35 * k);
+        nz(o, "bandpass", 3600, 3600, 1.5, t + .32, .06, .12 * k); nz(o, "bandpass", 3600, 3600, 1.5, t + .41, .06, .09 * k);
+        if (big) [62, 63, 66, 67, 69].forEach((m, i) => pl650(o, mf650(m), t + .5 + i * .12, .045, .5)); }
+      else if (id === "stone") { dr650(o, 72, 34, t, 1.2, .5 * k); nz(o, "lowpass", 220, 70, .8, t, 1.6, .12 * k, .05); gong650(o, t + (big ? .35 : .1), .05 * k); if (big) dr650(o, 72, 34, t + .7, 1, .4); }
+    },
+    // the village grounds: one sparse event (o is already panned and set to the Ambience volume)
+    base(id, o, t, r) {
+      if (id === "leaf") { if (r < .65) { const n = 3 + (rnd() * 3 | 0), sc = [2093, 2349, 2637, 3136, 3520]; for (let i = 0; i < n; i++) bell650(o, sc[rnd() * 5 | 0], t + i * (.12 + rnd() * .2), 2.4, .018, [1, 2.4, 4.1]); }
+        else { bell650(o, 196, t, 5.5, .03, [1, 2, 2.98, 4.2]); nz(o, "bandpass", 4200, 3000, .7, t, 2, .012, .7); } }
+      else if (id === "cloud") { nz(o, "bandpass", 500, 900, .8, t, 3, .03, 1.2); if (r < .35) nz(o, "lowpass", 140, 60, .7, t + .8, 3, .06, .3); else if (r < .7) bell650(o, 1318, t + .5, 2.6, .014); }
+      else if (id === "mist") { nz(o, "lowpass", 500, 250, .7, t, 1.2, .03, .4); nz(o, "lowpass", 450, 230, .7, t + .9, 1.3, .025, .45);
+        for (let i = 0; i < 2; i++) { const f = 900 + rnd() * 600; tone(o, "sine", f, f * 2.2, t + .4 + i * (.5 + rnd() * .8), .05, .025, .002); }
+        if (r < .25) ft650(o, "sawtooth", 73, 72, t + 1, 3, .025, 300, 1); }
+      else if (id === "sand") { nz(o, "bandpass", 900, 1400, 9, t, 3.5, .02, 1.4); nz(o, "highpass", 5000, 4000, .7, t + .5, 2, .01, .8); if (r < .4) bell650(o, 1760, t + 1, 2.5, .012); }
+      else if (id === "stone") { nz(o, "lowpass", 300, 180, .7, t, 3.5, .04, 1.2); for (let i = 0; i < 2; i++) nz(o, "bandpass", 1800, 1600, 4, t + 1 + i * .35, .04, .05, .002); if (r < .25) gong650(o, t + 1.6, .018, 87); }
+    },
+    buy(o, t) { tone(o, "sine", 2600, 2600, t, .12, .035); tone(o, "sine", 3900, 3900, t + .05, .16, .03); tone(o, "sine", 3300, 3300, t + .1, .22, .025); nz(o, "lowpass", 420, 220, .8, t, .09, .05, .003); },
+    sell(o, t) { tone(o, "sine", 3100, 3100, t, .12, .035); tone(o, "sine", 2300, 2300, t + .07, .18, .03); nz(o, "lowpass", 420, 220, .8, t + .02, .09, .05, .003); },
+    learn(o, t, ult) { ft650(o, "triangle", 520, 1040, t, .28, .05, 4000); tone(o, "sine", 1560, 1560, t + .12, .35, .025); tone(o, "sine", 2080, 2080, t + .18, .3, .018);
+      nz(o, "bandpass", 1500, 6000, 2, t, .3, .025, .08); if (ult) { dr650(o, 110, 45, t, .6, .3); bell650(o, 523, t + .2, 1.4, .03); } },
+    eat(o, t) { for (let i = 0; i < 3; i++) nz(o, "bandpass", 1300 + rnd() * 600, 900, 1.4, t + i * .13, .08, .06, .004); nz(o, "bandpass", 700, 2500, 1, t + .45, .35, .03, .1); },   // three bites, then a slurp
+    drink(o, t) { for (let i = 0; i < 3; i++) { tone(o, "sine", 300 + i * 40, 520 + i * 60, t + i * .16, .09, .05, .01); nz(o, "lowpass", 900, 500, 1, t + i * .16, .1, .02, .01); } },
+    shield(o, t) { nz(o, "highpass", 3500, 2500, .8, t, .14, .09, .002); tone(o, "triangle", 2600, 900, t, .12, .04); for (let i = 0; i < 4; i++) tone(o, "sine", 3000 + rnd() * 3000, 2500, t + .03 + i * .03, .05, .02, .002); }
+  };
+  const vid650 = i => (V[i] && V[i].id) || "";
+  function fall650(u, w, t) { if (!on650("tower")) return; const id = vid650(u.team); if (!id) return; cnt650(u.kind === "core" ? "core" : "tower");
+    if (w) S650.call(id, bus(w), t + .35, u.kind === "core"); else if (u.kind === "core") S650.call(id, bus({ g: .7, pan: 0 }), t + .2, true); }
+  let g650 = null, vb650 = null, vbN650 = 0, vbId650 = "";
+  function vil650(live) { try {
+    if (!live || !G || !P || G.mode === "kura") return;
+    if (G !== g650 && G.t > .8 && G.t < 8) { g650 = G; const id = vid650(P.team); if (on650("start") && id) { cnt650("start"); p650(t => S650.call(id, bus({ g: .9, pan: 0 }), t, true)); } }
+    if (!on650("base") || ambV <= 0) { if (vb650) vb650.gain.setTargetAtTime(0, ac.currentTime, .3); return; }
+    let best = null, bd = 2600; for (const u of G.units) if (u.kind === "core" && u.alive !== false) { const d = Math.hypot(u.x - cam.x, u.y - cam.y); if (d < bd) { bd = d; best = u; } }
+    if (!vb650) { vb650 = ac.createGain(); vb650.gain.value = 0; vb650.connect(out); }
+    const now = ac.currentTime, id = best ? vid650(best.team) : ""; vb650.gain.setTargetAtTime(id ? ambV * Math.min(1, (2600 - bd) / 1000) : 0, now, .5);
+    if (!id) return; if (id !== vbId650) { vbId650 = id; vbN650 = now + .6; }
+    if (vbN650 > now + .4) return;
+    const t = Math.max(now, vbN650) + .02, g = ac.createGain(); g.gain.value = 1;
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = (rnd() * 2 - 1) * .6; g.connect(p); p.connect(vb650); } else g.connect(vb650);
+    S650.base(id, g, t, rnd()); cnt650("base"); vbN650 = t + 4 + rnd() * 6;
+  } catch (e) { VS650.err = String(e && e.message || e); } }
+  const SH650 = new WeakMap();
+  function shb650() { if (!on650("acts")) return; try { for (const h of G.units) if (h.kind === "hero") { const s = h.shield || 0, was = SH650.get(h) || 0; SH650.set(h, s);
+      if (was > 25 && s <= 0 && h.alive && h.shieldU > G.t) { cnt650("shield"); p650(t => { const w = where(h, 1); if (w && gate("shb650", 2, .2)) S650.shield(bus(w), t); }); } } } catch (e) {} }
+  /* p652 (Audio thread): second round. Dance music per village, win and defeat cues, a call on the menu's village pick,
+     quiet cues (others' emotes, stuns, tower aim, a jutsu that is not ready) and the Village sounds box in Settings.
+     VS650.vil = 0 (the box) turns the village parts off: start, base, tower, menu, end, dance. VS650.cues = 0 the cues. */
+  const VG652 = { start: 1, base: 1, tower: 1, menu: 1, end: 1, dance: 1 };
+  Object.assign(VS650, { vil: 1, menu: 1, end: 1, dance: 1, cues: 1, dancers: 0 });
+  try { if (localStorage.getItem("kr-snd-village") === "0") VS650.vil = 0; } catch (e) {}
+  // dance tunes: 4 bars of 16ths at 120 bpm. m = "step pitch len" per bar (pitch in semitones above root), p = drum bars
+  const DN652 = {
+    leaf: { root: 74, p: ["D.c.d.k.D.c.d.kk"], ld: (o, f, t, d) => fl650(o, f, t, d * .8, .06),
+      m: "0 9 2,2 7 2,4 9 2,6 12 2,8 9 4,12 7 2,14 5 2|0 7 2,2 5 2,4 2 2,6 5 2,8 7 6,14 9 2|0 12 2,2 9 2,4 12 2,6 14 2,8 12 2,10 9 2,12 7 2,14 9 2|0 7 2,2 5 2,4 2 2,6 0 2,8 2 4,12 0 4",
+      hit: (o, c, t) => { if (c === "D") dr650(o, 120, 55, t, .3, .22); else if (c === "d") dr650(o, 120, 55, t, .22, .12); else if (c === "k") tone(o, "triangle", 1250, 1150, t, .04, .07); else bell650(o, 2637, t, .25, .02, [1, 2.4]); } },
+    cloud: { root: 52, p: ["K.h.C.K.h.K.C.h."], ld: (o, f, t, d) => ft650(o, "sawtooth", f, f, t, d * .9, .06, 2400, .005, 900),
+      m: "0 0 2,3 0 1,4 3 2,6 5 2,8 0 2,11 0 1,12 7 2,14 5 2|0 0 2,3 0 1,4 3 2,6 5 2,8 10 3,11 7 1,12 5 2,14 3 2|0 0 2,3 0 1,4 3 2,6 5 2,8 0 2,11 0 1,12 7 2,14 5 2|0 0 2,3 0 1,4 3 2,6 5 2,8 7 2,10 10 2,12 12 4",
+      hit: (o, c, t) => { if (c === "K") dr650(o, 140, 45, t, .22, .3); else if (c === "C") { nz(o, "bandpass", 1500, 1200, 1.2, t, .09, .12, .002); nz(o, "bandpass", 1500, 1200, 1.2, t + .012, .07, .08, .002); } else nz(o, "highpass", 7000, 7000, .7, t, .03, .03, .001); } },
+    mist: { root: 62, p: ["s.....w.s...b.w."], ld: (o, f, t, d) => pl650(o, f, t, .08, Math.max(.5, d * 1.6)),
+      m: "0 7 2,2 8 2,4 7 2,6 5 2,8 1 2,10 0 2,12 1 4|0 5 2,2 7 2,4 8 2,6 12 2,8 8 2,10 7 2,12 5 4|0 7 2,2 8 2,4 12 2,6 13 2,8 12 2,10 8 2,12 7 4|0 5 2,2 1 2,4 0 2,6 -4 2,8 0 8",
+      hit: (o, c, t) => { if (c === "s") { tone(o, "triangle", 420, 330, t, .07, .06); nz(o, "bandpass", 2500, 2500, 2, t, .02, .03, .001); } else if (c === "w") tone(o, "sine", 900, 1900, t, .05, .03, .002); else dr650(o, 95, 60, t, .3, .12); } },
+    sand: { root: 62, p: ["D.T...T.D...T.t."], ld: (o, f, t, d) => { pl650(o, f, t, .07, Math.max(.35, d * 1.3)); tone(o, "triangle", f / 2, f / 2, t, d, .03, .004); },
+      m: "0 0 2,2 1 2,4 4 2,6 5 2,8 4 2,10 1 2,12 0 4|0 4 2,2 5 2,4 7 2,6 8 2,8 7 2,10 5 2,12 4 4|0 7 1,1 8 1,2 7 2,4 5 2,6 4 2,8 5 1,9 7 1,10 5 2,12 4 2,14 1 2|0 4 2,2 1 2,4 0 2,6 -2 2,8 0 8",
+      hit: (o, c, t) => { if (c === "D") dr650(o, 105, 60, t, .25, .25); else nz(o, "bandpass", 3600, 3600, 1.5, t, .05, c === "T" ? .1 : .05); } },
+    stone: { root: 50, p: ["S...c...S...c.c.", "S...c...S...c.c.", "S...c...S...c.c.", "S...c...G...c..."], ld: (o, f, t, d) => ft650(o, "sawtooth", f, f, t, d * .95, .07, 700, .04, 500),
+      m: "0 0 4,4 0 2,6 3 2,8 5 4,12 3 4|0 0 4,4 0 2,6 3 2,8 7 4,12 5 4|0 0 4,4 0 2,6 3 2,8 5 4,12 8 2,14 7 2|0 5 4,4 3 4,8 0 8",
+      hit: (o, c, t) => { if (c === "c") nz(o, "bandpass", 1800, 1600, 4, t, .04, .09, .002); else { dr650(o, 70, 36, t, .4, .35); nz(o, "lowpass", 200, 80, .8, t, .3, .08, .01); if (c === "G") gong650(o, t, .03); } } }
+  };
+  Object.assign(S650, {
+    dance(id, o, t) { const D = DN652[id]; if (!D) return; const sd = .125;
+      D.m.split("|").forEach((bar, b) => bar.split(",").forEach(n => { const q = n.trim().split(" ").map(Number); if (q.length === 3) D.ld(o, mf650(D.root + q[1]), t + (b * 16 + q[0]) * sd, q[2] * sd); }));
+      for (let b = 0; b < 4; b++) { const p = D.p[b % D.p.length]; for (let i = 0; i < 16; i++) if (p[i] !== ".") D.hit(o, p[i], t + (b * 16 + i) * sd); } },
+    lose(o, t) { dr650(o, 70, 32, t, 1.6, .45); ft650(o, "sawtooth", 55, 52, t, 3.2, .07, 260, .4); [81, 79, 76, 74].forEach((m, i) => fl650(o, mf650(m), t + .3 + i * .42, i === 3 ? 1.3 : .36, .075)); },
+    pop(o, t) { tone(o, "sine", 520, 880, t, .07, .05, .003); tone(o, "sine", 1320, 1320, t + .05, .08, .02, .002); },
+    stun(o, t) { tone(o, "sine", 1500, 760, t, .09, .04, .003); tone(o, "sine", 1300, 640, t + .1, .1, .035, .003); },
+    aggro(o, t) { for (let i = 0; i < 2; i++) { tone(o, "triangle", 980, 840, t + i * .13, .05, .16, .002); nz(o, "bandpass", 2400, 2000, 3, t + i * .13, .04, .07, .001); } },
+    nope(o, t, dry) { if (dry) { tone(o, "sine", 240, 150, t, .14, .09, .004); nz(o, "lowpass", 500, 250, .8, t, .08, .03, .003); } else { tone(o, "triangle", 300, 260, t, .06, .07, .003); nz(o, "bandpass", 900, 700, 2, t, .04, .03, .002); } }
+  });
+  const DC652 = new Map(), ST652 = new WeakMap(); let ag652 = 0, agT652 = -9;
+  // every frame: dancers' music follows them and stops with the dance; then shield breaks (p650), stuns and tower aim
+  function fr652(live) { try {
+    if (DC652.size) { const now = ac.currentTime; for (const [h, d] of DC652) { const go = d.G === G && h.alive && h.anim && h.anim.k === "dance" && h.anim.until > G.t && now < d.end && on650("dance"), w = go && live ? where(h, 1) : null;
+        d.g.gain.setTargetAtTime(w ? w.g * .7 : 0, now, .08); if (w && d.p) d.p.pan.setTargetAtTime(w.pan, now, .08);
+        if (!go) { DC652.delete(h); setTimeout(() => { try { d.g.disconnect(); } catch (e) {} }, 1500); } } }
+    VS650.dancers = DC652.size;
+    if (!live) return; shb650();
+    if (!on650("cues") || G.mode === "kura") return;
+    for (const h of G.units) if (h.kind === "hero") { const st = h.alive && h.stunU > G.t ? 1 : 0, was = ST652.get(h) || 0; ST652.set(h, st);
+      if (st && !was && h !== P && G.t > 5 && h.stunU - G.t < 6) { cnt650("stun"); p650(t => { const w = where(h, .8); if (w && gate("stn652", 2, .25)) S650.stun(bus(w), t); }); } }
+    let ag = 0; if (P.alive) for (const u of G.units) if ((u.kind === "tower" || u.kind === "core") && u.team !== P.team && u.target === P) { ag = 1; break; }
+    if (ag && !ag652 && ac.currentTime - agT652 > 2.5) { agT652 = ac.currentTime; cnt650("aggro"); p650(t => S650.aggro(bus({ g: .8, pan: 0 }), t)); }
+    ag652 = ag;
+  } catch (e) { VS650.err = String(e && e.message || e); } }
   return {
     get on() { return on; },
     toggle() { on = !on; try { localStorage.setItem("kr-sfx", on ? "on" : "off"); } catch (e) {} if (on) unlock(); return on; },
@@ -17747,6 +17932,21 @@ const Sfx = (() => {
     setAmb(v) { ambV = v; if (ambBus) ambBus.gain.setTargetAtTime(v, ac.currentTime, .05); },
     get beds() { return beds ? beds.level : null; },
     unlock,
+    // p652: menu call, cues, dance music, match end
+    menu650(i) { if (!on650("menu")) return; const id = vid650(i); if (!id) return; cnt650("menu"); p650(t => { if (gate("menu652", 1, .4)) S650.call(id, bus({ g: .7, pan: 0 }), t, false); }); },
+    cue650(k, h, x) { if (!on650("cues")) return; cnt650(k); p650(t => { const w = h ? where(h, .8) : { g: .8, pan: 0 }; if (!w || !gate("c652" + k, 1, k === "nope" ? .5 : .15)) return; S650[k](bus(w), t, x); }); },
+    dance650(h) { if (!on650("dance") || !h || DC652.has(h) || DC652.size >= 2) return; cnt650("dance");
+      p650(t => { const w = where(h, 1); let v = h.team; try { if (h.def) v = heroVil(h.def); } catch (e) {} const id = DN652[vid650(v)] ? vid650(v) : vid650(h.team); if (!w || !DN652[id]) return;
+        const g = ac.createGain(), p = ac.createStereoPanner ? ac.createStereoPanner() : null; g.gain.value = w.g * .7; if (p) { p.pan.value = w.pan; g.connect(p); p.connect(out); } else g.connect(out);
+        DC652.set(h, { g, p, G, end: t + 8.6 }); VS650.dancers = DC652.size; S650.dance(id, g, t + .05); }); },
+    end650(win) { if (!on650("end") || !P) return; cnt650(win ? "win" : "lose"); p650(t => { if (win) { const id = vid650(P.team); if (id) S650.call(id, bus({ g: .9, pan: 0 }), t + 2.2, true); } else S650.lose(bus({ g: .9, pan: 0 }), t + 1.2); }); },
+    // p650: village calls and action sounds (the hooks after this module call act650)
+    vcall(id, big) { p650(t => S650.call(id, bus({ g: .9, pan: 0 }), t, big !== false)); },
+    act650(k, h, x) { if (!on650("acts")) return; cnt650(k); p650(t => { const w = h && h !== P ? where(h, .8) : { g: .85, pan: 0 }; if (!w || !gate("a650" + k, k === "buy" || k === "sell" ? 2 : 1, .12)) return; S650[k](bus(w), t, x); }); },
+    // render any p650 sound into a context of your own (the sound preview page uses it): fn(S650, out, t)
+    r650(ctx, fn) { const keep = [ac, out, noise]; ac = ctx; out = ctx.createGain(); out.gain.value = 1.6; out.connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1;
+      try { fn(S650, out, .05); } finally { [ac, out, noise] = keep; } },
     // a basic attack leaving the attacker: melee swings land at once, ranged ones sound again when they hit
     attack(u, tg, ranged) { play(t => {   /* p353: samples only */
       const mn = u.kind === "minion", w = where(u, mn ? .3 : u.kind === "tower" || u.kind === "core" ? .4 : u.kind === "monster" ? .55 : 1); if (!w) return;
@@ -17792,7 +17992,7 @@ const Sfx = (() => {
     coin(u) { play(t => { const w = where(u, 1); if (w && gate("coin", 2, .1)) smp(bus(w), "item_get", t, .3, 1.2 * vr()); }); },
     gold() { play(t => { if (gate("gold", 2, .08)) smp(bus({ g: .55, pan: 0 }), "item_get", t, .3, 1.2 * vr()); }); },
     level() { play(t => { smp(bus({ g: .8, pan: 0 }), "gaugeUp", t, .55); }); },
-    crumble(u) { play(t => { const w = where(u, 1.2); if (w) { const o = bus(w); smp(o, "brk_rock", t, .45, .85); smp(o, "brk_wood2", t, .5); smp(o, "exp2", t + .05, .4); } }); },
+    crumble(u) { play(t => { const w = where(u, 1.2); if (w) { const o = bus(w); smp(o, "brk_rock", t, .45, .85); smp(o, "brk_wood2", t, .5); smp(o, "exp2", t + .05, .4); } fall650(u, w, t); }); },   /* p650 */
     // 5.74: a sample at a unit's spot, and one straight to the ear (menus, announcements)
     at(u, n, k = 1, g = .45) { play(t => { const w = where(u, k); if (w && gate("@" + n, 2, .15)) smp(bus(w), n, t, g, vr()); }); },
     // p248: the arena's cues. k = fight | close | press | ko | win | lose | done | dq | promo | over (p353: samples)
@@ -17813,7 +18013,7 @@ const Sfx = (() => {
       if (!AR.press && el >= rg.tc1 && el < rg.tc1 + 2) { AR.press = 1; this.arena("press"); }
       if (P && P.alive && P.arOut && !G.replay) { const now = performance.now(); if (now - AR.crk > 450) { AR.crk = now;
         play(t => smp(bus({ g: 1, pan: 0 }), "chakHit", t, .14, 1.4 * vr())); } } },
-    ui(n, g = .5) { play(t => { if (gate("ui" + n, 1, .2)) smp(bus({ g: 1, pan: 0 }), n, t, g); }); },
+    ui(n, g = .5) { n = (VS650.on && UI650[n]) || n; play(t => { if (gate("ui" + n, 1, .2)) smp(bus({ g: 1, pan: 0 }), n, t, g); }); },
     hit(kill, nat) { play(t => { if (!gate("hit463", 1, .09)) return; const o = bus({ g: 1, pan: 0 });
       const H = { fire: ["fireHit", .3, 1.15], blast: ["exp1", .26, 1.25], lightning: ["raikiriHit", .22, 1.2], water: ["dive_water", .3, 1.5], wind: ["kunai_swing", .4, 1.05], earth: ["brk_rock", .3, 1.2], sand: ["gar_sandHit", .3, 1.15], poison: ["dokuBomb", .26, 1.3], none: ["kick_hit2", .38, 1.05] }[nat];
       if (!H || !smp(o, H[0], t, H[1] * (kill ? 1.3 : 1), H[2] * (kill ? .85 : vr()))) smp(o, "kunai_hit2", t, kill ? .5 : .34, kill ? .8 : 1.18 * vr());   // the sample is still loading: the old clack
@@ -17836,7 +18036,7 @@ const Sfx = (() => {
       else if (k === "towerBad") { S("brk_kawara", 0, .4); S("exp2", .07, .35); S("powerDw", .18, .4); } }); },
     call(a, o) { if (!ac) return; const k = a === "First Blood" ? "fb" : o.snd === "multi" ? "k" + Math.min(5, Math.max(2, o.n || 2)) : o.snd === "shut" ? "shut" : o.snd === "ace" ? "ace" : null; if (k) annVoice(k); },
     // an announcement's stinger: kills, deaths, towers, objectives
-    stinger(a) { const s = String(a || "");
+    stinger(a) { const s = String(a || ""); if (s === "Defeat" && on650("end") && !ARENA && G && G.mode !== "kura") return;   /* p652 */
       const n = /^You were slain/.test(s) ? "lifeLost" : /First Blood|Enemy slain|Rampage|Shutdown|Ace/.test(s) ? "ko" : /Ultimate ready/.test(s) ? "maxGauge"
         : /tower|seal stone|First Tower|exposed|fallen|broke/i.test(s) ? "brk_kawara" : "jingle3";
       if (/answers the summons|rises in the crater|Husk stirs|^Awakened .* rises|Ten-Tails clones crawl|More Ten-Tails clones stir/.test(s)) { this.ann("objSpawn"); return; }   // 14.6 (Jay): his objective spawn sound // p243: an epic monster appears
@@ -17846,12 +18046,34 @@ const Sfx = (() => {
       const now = ac.currentTime;
       if (now - ambT > .3) { ambT = now; if (live) { riverD = 1e9; for (const pa of JPATHS) if (pa.kind === "river") for (let i = 0; i < pa.pts.length; i += 2) { const q = pa.pts[i]; riverD = Math.min(riverD, Math.hypot(q.x - cam.x, q.y - cam.y) - (pa.hw || 0)); } }
         const f = live ? fountPos(P.team) : null, fd = f ? Math.hypot(f.x - cam.x, f.y - cam.y) : 1e9;
-        loopGain("fountainLP", 0); bedTick(live); if (live) bushTick(); recallTick(); } // 5.97: no world ambience; p240: river and jungle beds; p245: bush rustle
-      if (!live) { stepX = null; return; }
+        loopGain("fountainLP", 0); bedTick(live); if (live) bushTick(); recallTick(); vil650(live); } // 5.97: no world ambience; p240: river and jungle beds; p245: bush rustle
+      fr652(live); /* p652 */ if (!live) { stepX = null; return; }
       if (!P.alive) { stepX = null; } else if (stepX === null) { stepX = P.x; stepY = P.y; } else if (Math.hypot(P.x - stepX, P.y - stepY) > 95) { stepX = P.x; stepY = P.y; stepN++; const wet = wetAt(P.x, P.y); play(t => { const o = bus({ g: .9, pan: 0 }); if (wet) splash(o, t); else smp(o, "foot_geta", t, .0094, vr()); }); }
       if (false) { pawT = now; // 5.97: no paws let best = null, bd = SFX_NEAR; for (const u of G.units) if (u.alive && u.kind === "minion" && u.mk === "s") { const d = Math.hypot(u.x - cam.x, u.y - cam.y); if (d < bd) { bd = d; best = u; } }
         if (best) play(t => { const w = where(best, .6); if (w) smp(bus(w), "foot_dog", t, .075, vr()); }); } }
   };
+})();
+// p650 (Audio thread): the action sounds listen to the simulation's own calls. They only make a sound (the result is
+// returned unchanged); online they sound when the turn is applied, not when the order is sent. VS650.acts = 0 silences them.
+(() => { const hook = (name, fn) => { const f = window[name]; if (typeof f === "function") window[name] = fn(f); };
+  const mine = h => h === P && (!NET || NET.applying);
+  const kind650 = it => it && (/tea|oil|pill/i.test(it.n || "") ? "drink" : "eat");
+  hook("buyItem", f => function (h, id) { const r = f.apply(this, arguments); try { if (r && mine(h)) { Sfx.act650("buy"); const it = ITEM[id]; if (it && it.elix) Sfx.act650(kind650(it)); } } catch (e) {} return r; });
+  hook("sellItem", f => function (h) { const r = f.apply(this, arguments); try { if (r && mine(h)) Sfx.act650("sell"); } catch (e) {} return r; });
+  hook("undoShop", f => function (h) { const r = f.apply(this, arguments); try { if (r && mine(h)) Sfx.act650("sell"); } catch (e) {} return r; });
+  hook("learnAb", f => function (h, i) { const r = f.apply(this, arguments); try { if (r && mine(h)) Sfx.act650("learn", null, i === 3); } catch (e) {} return r; });
+  hook("useItem", f => function (h, k) { let it = null; try { it = ITEM[k === WARD_K ? h.ward : h.items[k]]; } catch (e) {} const r = f.apply(this, arguments);
+    try { if (r && it && it.cons && /ramen|tea/.test(it.id) && (mine(h) || (h.team === (P && P.team) && !h.isPlayer))) Sfx.act650(kind650(it), h); } catch (e) {} return r; });
+})();
+// p652 (Audio thread): more listeners on the simulation's own calls. They only make a sound; each result is returned unchanged.
+(() => { const hook = (name, fn) => { const f = window[name]; if (typeof f === "function") window[name] = fn(f); };
+  hook("addEmote", f => function (h) { const r = f.apply(this, arguments); try { if (h && h !== P && h.alive && G && !G.over) Sfx.cue650("pop", h); } catch (e) {} return r; });
+  hook("addAnim", f => function (h) { const r = f.apply(this, arguments); try { if (h && h.anim && G && h.anim.t0 === G.t) { if (h.anim.k === "dance") Sfx.dance650(h); else if (h !== P) Sfx.cue650("pop", h); } } catch (e) {} return r; });
+  hook("cast", f => function (h, i) { const r = f.apply(this, arguments);
+    try { if (!r && h === P && G && !G.over && h.isPlayer && h.alive && !(NET && NET.applying) && !(h.stunU > G.t) && h.def && h.def.ab[i] && (h.rank ? h.rank[i] > 0 : h.lvl >= UNLOCK[i])) {
+      const cd = h.cds[KEYS[i]] > 0, dry = !cd && h.chakra < h.def.ab[i].cost; if (cd || dry) Sfx.cue650("nope", null, dry); } } catch (e) {} return r; });
+  hook("endGame", f => function (win) { const was = !!(G && G.over); const r = f.apply(this, arguments); try { if (!was && G && G.over && !ARENA && G.mode !== "kura" && !(NET && NET.spec)) Sfx.end650(!!win); } catch (e) {} return r; });
+  { const c = document.getElementById("setVil650"); if (c) { c.checked = !!VS650.vil; c.onchange = () => { VS650.vil = c.checked ? 1 : 0; try { localStorage.setItem("kr-snd-village", c.checked ? "1" : "0"); } catch (_) {} }; } }
 })();
 
 netMath(false);
@@ -19216,6 +19438,7 @@ const Pad = (() => {
 
 // test hook: fast-forward the simulation
 Cust.init();
+/* p541: the prose says ninja where it said champion */
 window.__kr = { sim(sec, step = 1 / 30) { KKGate.skip(); for (let t = 0; t < sec; t += step) update(step); }, get G() { return G; }, get P() { return P; }, net: () => NET, hash: () => simHash(), netTicks(n) { for (let i = 0; i < n && NET; i++) netTick(); }, start(o) { const { beast, side, ...r } = o || {}; Object.assign(sel, r); sel.beast = beast; sel.side = side; start(); sel.beast = sel.side = undefined; } };
 </script>
 <script>
@@ -20650,20 +20873,23 @@ const VSTAGE = (() => {
   // cooler and greener under its rain
   const TINT = { stone: "#b4aac4", mist: "#c4d8d2" };
   const SCALE = .45;   // the arena stages are built around a 150-unit floor; this brings their houses near the village models' size
-  const api = { list: [], world: null, next: 0, on: true, tm: new Map(), };
+  const api = { list: [], world: null, next: 0, on: true, tm: new Map(), PICK, INFO };   /* p670 */
   try { if (localStorage.getItem("kr-gfx-vstage") === "off") api.on = false; } catch (e) {}
   const AS = () => (typeof ArenaStage !== "undefined" ? ArenaStage : null);
   api.reset = w => { api.world = w; api.list = []; api.next = performance.now() + 500; const a = AS(); if (a) a.pin = new Set(); };
   // vi: village, f: its fountain (game units), bd: its procedural backdrop group, toG: village frame -> game units
   api.add = (vi, f, bd, toG) => {
     const id = PICK[VIL[vi].id], a = AS(), inf = INFO[id]; if (!api.on || !id || !inf || !a || !a.get || typeof ARENA_STAGES === "undefined" || !ARENA_STAGES[id]) return;
-    const s = window.__vsS || SCALE;
+    const z5 = typeof VO670 !== "undefined" ? VO670.zoneOf(vi) : null;   /* p670: five villages, the stage stands whole behind the base */
+    if (!z5 && typeof VO670 !== "undefined" && VO670.home(vi)) return;   /* p670: a district built in code stands there instead */
+    const s = z5 ? z5.s : window.__vsS || SCALE;
     let ux = f.x - W / 2, uy = f.y - W / 2; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
     // two villages: the bases sit in the map's corners, whose open ground runs to the edge, so the stage starts at the edge;
     // five villages: out past the outer lanes, onto the land behind the base
     let t = 0; if (DUEL) { const tx = ux > 1e-3 ? (W - f.x) / ux : ux < -1e-3 ? -f.x / ux : 1e9, ty = uy > 1e-3 ? (W - f.y) / uy : uy < -1e-3 ? -f.y / uy : 1e9; t = Math.min(tx, ty); }
     else while (t < 6000 && rimOut(f.x + ux * t, f.y + uy * t) < 800) t += 100;
     const d = t + inf[2] * s * 10 + (window.__vsD || 0), x = f.x + ux * d, y = f.y + uy * d;
+    if (z5) { api.list.push({ vi, id, x: z5.x, y: z5.y, s, yaw: z5.yaw, g: null, busy: false, fail: false, zone: z5 }); return; }   /* p670 */
     api.list.push({ vi, id, x, y, s, yaw: Math.atan2(-ux, -uy), g: null, busy: false, fail: false });
     // the procedural scenery where the stage stands goes (past the map edge only: nothing there is a collider)
     const r = inf[3] * s * 10;
@@ -20681,6 +20907,10 @@ const VSTAGE = (() => {
     const tri = new Int32Array(ix.length / 3); for (let t = 0; t < tri.length; t++) tri[t] = id[f(ix[t * 3])];
     return geo.userData.vsP = { box, tri }; };
   const v3 = new T.Vector3();
+  // p670: a zone's stage may be washed toward its land's stone: its texture keeps gy[0] of its colour, the rest turns to grey times gy[1..3]
+  const matGray = (m0, gy) => { const key = m0.uuid + "g" + gy.join(); let m = api.tm.get(key); if (m) return m; m = m0.clone(); const old = m0.onBeforeCompile;
+    m.onBeforeCompile = (sh, r) => { if (old) old(sh, r); sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n{ float l670 = dot(diffuseColor.rgb, vec3(.3, .59, .11)); diffuseColor.rgb = mix(vec3(l670) * vec3(" + gy.slice(1).map(v => v.toFixed(3)).join(", ") + "), diffuseColor.rgb, " + gy[0].toFixed(3) + "); }"); };
+    m.customProgramCacheKey = () => "vo670g" + gy.join() + (old ? old.toString().length : 0); api.tm.set(key, m); return m; };
   const matFor = (m0, vid) => { const t = TINT[vid]; if (!t) return m0; const key = m0.uuid + vid; let m = api.tm.get(key); if (m) return m;
     m = m0.clone(); if (m0.onBeforeCompile) m.onBeforeCompile = m0.onBeforeCompile; m.color.multiply(new T.Color(t)); api.tm.set(key, m); return m; };
   // ground a ninja can stand on (the nav grid's open cells): no stage piece may cover it, or lean over it in the camera's view
@@ -20698,15 +20928,28 @@ const VSTAGE = (() => {
     const src = k.geo.index.array, out = [];
     for (let t = 0; t < tri.length; t++) if (ok[tri[t]]) out.push(src[t * 3], src[t * 3 + 1], src[t * 3 + 2]);
     return out.length ? new src.constructor(out) : null; };
+  // p670, five villages: the whole stage stands behind the base. A piece goes only when it stands on, or its top leans
+  // over, ground the stage leaves alone (zone.prot: the lanes and their shoulders, the fountain plaza, the village model)
+  const keep5 = (k, M, st) => {
+    const { box, tri } = pieces(k.geo), ok = new Uint8Array(box.length), lean = 1 / Math.tan(PITCH), z = st.zone;
+    for (let q = 0; q < box.length; q++) { const b = box[q]; if (b[4] <= 0) continue;
+      const up = b[4] * st.s * lean / SC; let bad = false;
+      for (let a = 0; a < 3 && !bad; a++) for (let c = 0; c < 3; c++) { v3.set(b[0] + (b[3] - b[0]) * a / 2, 0, b[2] + (b[5] - b[2]) * c / 2).applyMatrix4(M);
+        const px = v3.x / SC + C.x, py = v3.z / SC + C.y; if (z.prot(px, py) || z.prot(px, py - up)) { bad = true; break; } }
+      if (!bad) ok[q] = 1; }
+    const src = k.geo.index.array, out = [];
+    for (let t = 0; t < tri.length; t++) if (ok[tri[t]]) out.push(src[t * 3], src[t * 3 + 1], src[t * 3 + 2]);
+    return out.length ? new src.constructor(out) : null; };
   const make = (r, st) => {
     const inf = INFO[st.id], g = new T.Group(), s = st.s, c = Math.cos(st.yaw), sn = Math.sin(st.yaw);
     g.name = "vstage:" + st.id; g.rotation.y = st.yaw; g.scale.setScalar(s);
     g.position.set(mx(st.x) - (inf[0] * c + inf[1] * sn) * s, .05, mz(st.y) - (-inf[0] * sn + inf[1] * c) * s); g.updateMatrix();
     let tris = 0;
-    for (const k of r.meshes) { if (k.sky || k.floor || !k.geo.index) continue; const ix = keepIx(k, g.matrix, s); if (!ix) continue;
+    for (const k of r.meshes) { if (k.sky || (k.floor && !(st.zone && st.zone.floor)) || !k.geo.index || (st.zone && k.geo.index.count < 90)) continue;   /* p670 */
+      const ix = st.zone ? keep5(k, g.matrix, st) : keepIx(k, g.matrix, s); if (!ix) continue;
       const geo = new T.BufferGeometry(); for (const a in k.geo.attributes) geo.setAttribute(a, k.geo.attributes[a]);
       geo.setIndex(new T.BufferAttribute(ix, 1)); geo.computeBoundingSphere(); tris += ix.length / 3;
-      const me = new T.Mesh(geo, matFor(k.mat, VIL[st.vi].id)); me.renderOrder = k.order; me.receiveShadow = true; me.matrixAutoUpdate = false; g.add(me); }
+      const me = new T.Mesh(geo, st.zone && st.zone.gray ? matGray(k.mat, st.zone.gray) : matFor(k.mat, VIL[st.vi].id));   /* p670 */ me.renderOrder = k.order; me.receiveShadow = true; me.matrixAutoUpdate = false; g.add(me); }
     st.tris = tris; g.updateMatrixWorld(true); return g; };
   const drop = st => { if (st.g && st.g.parent) st.g.parent.remove(st.g); if (st.g) st.g.traverse(m => m.isMesh && m.geometry.dispose());
     st.g = null; const a = AS(); if (a && a.pin) a.pin.delete(st.id); };
@@ -20726,6 +20969,408 @@ const VSTAGE = (() => {
 })();
 window.VSTAGE = VSTAGE;
 // ==== p332 end ====
+// ==== p670 village outskirts (visuals) ====
+// Five Villages only (the two-village rift, the arena and Kami Kura are untouched).
+// 1. Jay's imported stage for each village (p332) now stands whole behind its base, at about half its old size, instead of the
+//    few scraps that fitted on blocked cells. It keeps off the lanes and their shoulders, the fountain plaza and the village
+//    model (zone.prot), the old scenery it would stand in goes, and its walls block like any other scenery (FOOT circles).
+// 2. Each village's landmarks stand on its two flanks along the outer lanes, a border post where two villages' lands meet,
+//    hamlets in each village's style, and each land's own cover (groves, dunes, crags, sea stacks) over the empty ground,
+//    drawn as instances: one draw call per shape and map chunk.
+// Nothing stands nearer than 620 to an outer lane's centre line (the lane wall is at 385 to 425), and no top leans over a
+// lane in the camera's view. Lanes, jungle, camps and bases are untouched.
+// Switches (set in the code, the same for every player of a build): VO670.on = 0: no landmarks, posts, hamlets or cover;
+// VO670.stage = 0: the stages go back to p332's way; both 0: the map is exactly as before p670. VO670.solid = 0: the new
+// scenery is drawn but blocks nothing.
+const VO670 = { on: 1, solid: 1, stage: 1, n: 0, sets: [], zones: [], seats: [], old: [], cl: [], fill: 0, inst: 0, parts: 0, cols: 0, ms: 0,
+  // the stage behind each base: s scale, d how far behind the fountain its content centre stands, side: shift along the rim
+  // (game units, to the left seen from the map centre), floor: draw the stage's own floor too, gray: [how much of its own colour stays, r, g, b of the stone it turns to] so it sits in its land.
+  // Mist has none: its stage is a forest arena, so a Kiri district built in code stands behind its base instead (VO_.HOME)
+  ST: { leaf: { s: .22, d: 1385, side: 700 }, sand: { s: .22, d: 1775, side: 0 }, cloud: { s: .22, d: 1960, side: 0, floor: 1, gray: [.3, .9, .9, 1.12] }, stone: { s: .22, d: 1290, side: 0 } },
+  // per stage, from its triangles between 6 and 80 units above its floor (studio/handoffs/backdrops-thread/wip/probe:
+  // stagedump.js, stagecol.py): bounds [x0, z0, x1, z1] and blocking circles x, z, r, ... in stage units at scale 1
+  FOOT: {
+    academy: { box: [-540, -460, 340, 520], c: [-30,50,221,-90,-210,158,90,-150,97,110,230,97,-150,250,86,-210,-330,69,190,-110,69,190,150,60,-290,-230,37,-270,10,37,-230,310,37,-30,-370,37,10,-350,37,130,-250,37,230,210,37,250,430,37,-290,-350,25,-70,310,25,190,-10,25,-490,-270,17,-450,-270,17,-430,-410,17,-430,-370,17,-430,-290,17,-410,-350,17,-410,-310,17,-410,-270,17,-330,-210,17,-290,50,17,-270,-390,17,-270,-270,17,-270,330,17,-250,350,17,-230,-110,17,-230,170,17,-210,-90,17,-210,350,17,-170,350,17,-150,-390,17,-150,370,17,-130,390,17,-110,-390,17,-70,-390,17,-50,350,17,-50,390,17,-30,290,17,30,-410,17,70,330,17,90,-270,17,90,350,17,130,350,17,210,30,17,210,70,17,230,10,17,230,90,17,250,-190,17,250,-10,17,250,250,17] },
+    sand1: { box: [-780, -480, 460, 580], c: [-330,-10,162,150,-270,153,-550,-30,143,270,150,125,-230,-150,123,-350,390,97,-250,-330,97,-130,350,97,290,290,97,-70,250,82,-230,130,77,-230,390,77,-670,70,69,210,30,57,-490,110,42,-150,190,42,-90,-170,42,-10,-210,42,130,-110,42,-650,-170,37,-430,130,37,-430,290,37,10,210,37,90,170,37,130,150,37,290,10,37,330,30,37,-710,-10,25,-470,370,25,-270,470,25,50,190,25,390,210,25,-710,-50,17,-670,-130,17,-610,-190,17,-610,130,17,-570,-190,17,-570,130,17,-470,250,17,-450,-150,17,-450,330,17,-450,430,17,-390,150,17,-330,-410,17,-330,-250,17,-330,170,17,-310,490,17,-270,310,17,-250,230,17,-170,-410,17,-170,50,17,-170,450,17,-170,510,17,-150,530,17,-130,510,17,-110,530,17,-90,510,17,-70,530,17,-50,430,17,-50,510,17,-30,170,17,-30,390,17,-10,-330,17,-10,-290,17,10,-350,17,70,-410,17,130,-430,17,150,70,17,150,230,17,150,430,17,170,-430,17,170,250,17,230,-410,17,290,-350,17,290,-190,17,310,-250,17,310,-210,17,350,-10,17,370,370,17,390,250,17,390,330,17,410,130,17,410,170,17] },
+    cloud2: { box: [-360, -820, 480, 520], c: [-150,-590,86,-50,-590,77,90,-390,60,-210,-510,57,-210,-50,57,170,-90,57,-130,-330,54,-110,-150,54,130,-330,54,150,-10,54,190,-290,54,-190,-430,42,-150,-90,42,10,-510,42,50,-450,42,130,50,42,150,-430,42,190,-490,42,230,-530,42,270,-570,42,-110,-270,37,-110,190,37,-90,-230,37,30,-650,37,30,350,37,50,250,37,50,410,37,130,110,37,170,-230,37,190,-190,37,210,-150,37,270,-290,37,-230,-670,25,-150,-390,25,-150,-10,25,-150,370,25,-110,310,25,-110,430,25,30,290,25,70,-670,25,70,190,25,110,-690,25,150,-730,25,310,-310,25,-310,-710,17,-290,-690,17,-290,-70,17,-270,-670,17,-270,-10,17,-250,-590,17,-190,-370,17,-150,-470,17,-130,-490,17,-130,-210,17,-130,230,17,-110,10,17,-110,90,17,-110,250,17,-110,370,17,-90,-510,17,-90,30,17,-90,110,17,-90,230,17,-70,-290,17,-70,210,17,-50,-70,17,-10,370,17,10,-410,17,10,-70,17,10,390,17,30,450,17,50,-610,17,50,-330,17,70,-310,17,90,150,17,150,-690,17,170,90,17,190,-770,17,190,-730,17,210,-30,17,270,-630,17,310,-610,17,350,-350,17,370,-330,17,390,-370,17,410,-410,17,430,-510,17,430,-470,17,430,-430,17] },
+    waterfall: { box: [-820, -240, 820, 860], c: [310,150,298,-30,130,288,-270,-50,157,610,70,141,330,530,105,530,-70,97,-190,590,82,-150,450,79,-130,670,77,610,270,69,-430,-130,60,-330,110,60,150,-110,57,-530,-30,54,290,650,54,410,450,54,-470,-70,42,-390,70,42,-270,310,42,250,450,42,-590,-10,37,-290,570,37,90,590,37,290,730,37,290,790,37,510,390,37,-650,210,25,-610,210,25,-590,250,25,-570,170,25,-550,290,25,-510,330,25,-470,370,25,-450,410,25,-410,450,25,-310,250,25,-310,610,25,-250,430,25,-110,550,25,-90,750,25,210,550,25,210,650,25,370,650,25,470,410,25,630,-110,25,670,-70,25,-770,-70,17,-750,-50,17,-730,-70,17,-730,170,17,-730,210,17,-710,-90,17,-710,190,17,-690,-70,17,-690,210,17,-670,-90,17,-630,-110,17,-630,10,17,-610,-90,17,-590,-130,17,-570,-150,17,-530,-150,17,-510,-170,17,-470,-10,17,-450,70,17,-450,110,17,-450,230,17,-430,-10,17,-430,250,17,-410,390,17,-390,-190,17,-390,490,17,-370,170,17,-370,510,17,-350,530,17,-330,550,17,-310,530,17,-270,370,17,-270,630,17,-230,350,17,-210,370,17,-190,730,17,-170,750,17,-150,-170,17,-130,-150,17,-90,590,17,-50,430,17,-50,550,17,-30,510,17,-10,530,17,10,430,17,10,550,17,50,430,17,70,-150,17,70,410,17,130,730,17,170,730,17,190,450,17,210,-150,17,250,-150,17,370,-150,17,410,-150,17,410,630,17,450,-150,17,550,350,17,590,350,17,610,370,17,670,210,17,730,170,17,750,10,17,770,50,17] },
+    cloud1: { box: [-460, -760, 460, 40], c: [-110,-290,114,150,-290,110,-150,-470,97,-130,-630,86,10,-330,69,190,-170,54,-70,-170,42,30,-510,42,-350,-290,37,-330,-350,37,150,-410,37,150,-90,37,270,-290,37,-390,-270,25,-350,-390,25,-210,-210,25,-10,-170,25,110,-510,25,250,-210,25,290,-430,25,370,-430,25,-310,-310,17,-250,-430,17,-230,-390,17,-230,-310,17,-230,-270,17,-210,-370,17,-190,-170,17,-150,-170,17,-30,-490,17,-10,-470,17,10,-250,17,50,-450,17,70,-470,17,130,-570,17,130,-50,17,150,-590,17,150,-550,17,150,-30,17,170,-450,17,170,-50,17,170,-10,17,190,-70,17,250,-370,17,250,-150,17,270,-470,17,270,-350,17,270,-130,17,290,-250,17,290,-50,17,330,-410,17,350,-70,17,390,-490,17,410,-470,17] }
+  } };
+window.VO670 = VO670;
+VO670.zone = (i, vc) => {
+  const vid = VIL[i].id, st = VO670.ST[vid], id = VSTAGE.PICK[vid], inf = VSTAGE.INFO[id], ft = VO670.FOOT[id]; if (!st || !inf || !ft) return null;
+  const f = fountPos(i); let ux = f.x - W / 2, uy = f.y - W / 2; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
+  const s = st.s, k = s * 10, x = f.x + ux * st.d - uy * st.side, y = f.y + uy * st.d + ux * st.side, yaw = Math.atan2(-ux, -uy), c = Math.cos(yaw), sn = Math.sin(yaw), b = ft.box, cc = ft.c, vr = VIL_R[i] + 60;
+  const z = { i, vid, id, s, x, y, yaw, f, vc, floor: !!st.floor, gray: st.gray || null };
+  // stage units <-> game units (the same placement VSTAGE gives the meshes)
+  z.toG = (lx, lz) => [x + k * ((lx - inf[0]) * c + (lz - inf[1]) * sn), y + k * (-(lx - inf[0]) * sn + (lz - inf[1]) * c)];
+  z.toL = (gx, gy) => { const dx = (gx - x) / k, dy = (gy - y) / k; return [inf[0] + dx * c - dy * sn, inf[1] + dx * sn + dy * c]; };
+  z.in = (gx, gy, m = 0) => { const p = z.toL(gx, gy); return p[0] > b[0] - m && p[1] > b[1] - m && p[0] < b[2] + m && p[1] < b[3] + m; };
+  // ground the stage leaves alone: the lanes and their shoulders, the fountain plaza, the village model
+  z.prot = (gx, gy) => rimOut(gx, gy) < 620 || HYP(gx - f.x, gy - f.y) < 560 || (!!vc && HYP(gx - vc.x, gy - vc.y) < vr);
+  // does a point come within m game units of the stage's walls
+  z.hit = (gx, gy, m) => { const p = z.toL(gx, gy), mm = m / k; for (let q = 0; q < cc.length; q += 3) if (HYP(cc[q] - p[0], cc[q + 1] - p[1]) < cc[q + 2] + mm) return true; return false; };
+  // its walls as colliders in game units, without those on ground it leaves alone
+  z.cols = () => { const out = []; for (let q = 0; q < cc.length; q += 3) { const g = z.toG(cc[q], cc[q + 1]), r = cc[q + 2] * k;
+    if (z.prot(g[0], g[1]) || rimOut(g[0], g[1]) < 620 + r * .6 || HYP(g[0] - f.x, g[1] - f.y) < 560 + r * .6) continue; out.push({ x: g[0], y: g[1], r }); } return out; };
+  return z; };
+VO670.zoneOf = i => VO670.zones.find(z => z.i === i) || null;
+// true when a village's own district stands behind its base: its stage is then left out
+VO670.home = i => (VO670.seats || []).some(s => s.home === i);
+// called once per new world, before the villages are dressed: where the stages and the set pieces will stand
+VO670.begin = VCS => { VO670.zones = []; VO670.seats = []; VO670.old = []; VO670.sets = []; VO670.cl = []; VO670.n = VO670.fill = VO670.inst = VO670.parts = VO670.cols = VO670.ms = 0;
+  if (DUEL || ARENA || ACT.length < 3) return;
+  if (VO670.stage && typeof VSTAGE !== "undefined" && VSTAGE.PICK) ACT.forEach((i, j) => { const z = VO670.zone(i, VCS[j]); if (z) VO670.zones.push(z); });
+  if (VO670.on) VO670.plan(VCS); };
+// a seat for every set piece: on its village's flank toward a neighbour, t along the outer lane from its own core (.5 is the
+// border), then out from the lane until it fits. Own random numbers, so the old scenery's are not disturbed.
+VO670.plan = VCS => { let sd_ = 67011; const rnd = () => (sd_ = (sd_ * 16807) % 2147483647) / 2147483647;
+  const lean = 1 / Math.tan(PITCH), XMIN = -EDGE * .45, XMAX = W + EDGE * .45, w5 = new Float32Array(5), zones = VO670.zones, seats = VO670.seats;
+  const fp = ACT.map(i => fountPos(i)), sea = (x, y) => seaAt(x, y, landW(x, y, w5)) > .4;
+  const fits = (x, y, r, h) => {
+    if (x - r < XMIN || y - r < XMIN || x + r > XMAX || y + r > XMAX || rimOut(x, y) < 700 + r) return false;
+    if (rimOut(x, y - h * lean) < 640 + r * .5) return false;   // its top, leaning north in the camera's view, stays off the lane
+    for (let j = 0; j < fp.length; j++) if (HYP(x - fp[j].x, y - fp[j].y) < 900 + r) return false;
+    for (let j = 0; j < ACT.length && j < VCS.length; j++) if (HYP(x - VCS[j].x, y - VCS[j].y) < VIL_R[ACT[j]] + 200 + r) return false;
+    for (const z of zones) if (z.in(x, y, r / (z.s * 10) + 20)) return false;
+    for (const s of seats) if (HYP(s.x - x, s.y - y) < s.r + r + 60) return false;
+    return true; };
+  const ord = ACT.map((i, j) => j).sort((a, b) => ANG(ACT[a]) - ANG(ACT[b])), nb = (j, sd) => ord[(ord.indexOf(j) + sd + ord.length) % ord.length];
+  const seat = (j, sd, t, r, h, wet, out0) => { const A = VPOS[ACT[j]], B = VPOS[ACT[nb(j, sd)]], ex = B.x - A.x, ey = B.y - A.y, l = HYP(ex, ey) || 1, px = A.x + ex * t, py = A.y + ey * t; let nx = -ey / l, ny = ex / l;
+    if (HYP(px + nx * 100 - C.x, py + ny * 100 - C.y) < HYP(px - C.x, py - C.y)) { nx = -nx; ny = -ny; }
+    for (let pass = 0; pass < 2; pass++) for (let out = out0 + 700 + r; out < 5600; out += 90) for (const sl of [0, 180, -180, 360, -360, 540, -540]) { const x = px + nx * out + ex / l * sl, y = py + ny * out + ey / l * sl;
+      if ((pass || wet || !sea(x, y)) && fits(x, y, r, h)) return { x, y }; }
+    return null; };
+  // a village without a stage gets its own district straight behind its base
+  ACT.forEach((i, j) => { const vid = VIL[i].id, h = VO_.HOME[vid]; if (!h || VO670.zoneOf(i)) return; const f = fp[j]; let ux = f.x - W / 2, uy = f.y - W / 2; const l = HYP(ux, uy) || 1, r = h[2] * h[1] * 10; ux /= l; uy /= l;
+    // as near as its front wall may come: clear of the fountain plaza, the village model and the lanes' shoulders (rn: its radius toward the base)
+    const rn = h[4] * h[1] * 10, hh = h[3] * h[1] * 10;
+    for (let d = 580 + rn; d < 3400; d += 30) { const x = f.x + ux * d, y = f.y + uy * d; if (x + r > XMAX || y + r > XMAX || x - r < XMIN || y - r < XMIN) break;
+      if (rimOut(x, y) < 760 + rn || rimOut(x, y - hh * lean) < 640 + rn || HYP(x - VCS[j].x, y - VCS[j].y) < VIL_R[i] + 80 + rn) continue;
+      seats.push({ kind: "set", home: i, vid, name: h[0], k: h[1], x, y, r }); break; } });
+  ACT.forEach((i, j) => { const vid = VIL[i].id; (VO_.BY[vid] || []).forEach(([name, k, br, bh, wet], q) => { const r = br * k * 10, c = seat(j, q % 2 ? 1 : -1, .16 + Math.floor(q / 2) * .13, r, bh * k * 10, !!wet, 0);
+    if (c) seats.push({ kind: "set", vid, name, k, x: c.x, y: c.y, r }); }); });
+  for (const ja of ord) { const jb = nb(ja, 1), c = seat(ja, 1, .5, 250, 140, true, 0); if (c) seats.push({ kind: "border", vid: "border", name: VIL[ACT[ja]].id + "-" + VIL[ACT[jb]].id, a: ACT[ja], b: ACT[jb], k: 1.8, x: c.x, y: c.y, r: 250 }); }
+  ACT.forEach((i, j) => { const vid = VIL[i].id; if (!VO_.HAMLET[vid]) return;
+    for (let n = 0; n < 3; n++) { const c = seat(j, n % 2 ? 1 : -1, .08 + rnd() * .38, 170, 150, false, 300 + rnd() * 1100); if (c) seats.push({ kind: "hamlet", vid, name: "hamlet", k: 1.7, x: c.x, y: c.y, r: 170 }); } }); };
+// the old scenery where a stage's walls or a set piece will stand goes, with its footprints (bd: a village's backdrop group);
+// what stays is noted, on the map or past its edge, so the new cover keeps off it
+VO670.clear = (i, bd, toG) => { const z = VO670.zoneOf(i), seats = VO670.seats || []; if (!z && !seats.length) return;
+  const gone = (gx, gy, m) => (!!z && z.in(gx, gy, 60) && (z.hit(gx, gy, 60 + m) || (z.floor && z.in(gx, gy, -40)))) || seats.some(s => HYP(s.x - gx, s.y - gy) < s.r + m);
+  for (let k = bd.children.length - 1; k >= 0; k--) { const c = bd.children[k], g = toG(c.position.x, c.position.z); if (gone(g[0], g[1], c.isMesh ? 30 + Math.max(c.scale.x, c.scale.z) * 11 : 120)) bd.remove(c); }
+  bd.userData.foot = bd.userData.foot.filter(ft => { const g = toG(ft[0], ft[1]); return !gone(g[0], g[1], ft[2] * 14 * .8); });
+  for (const ft of bd.userData.foot) { const g = toG(ft[0], ft[1]); VO670.old.push([g[0], g[1], ft[2] * 14 * .8]); } };
+const VO_ = (() => {
+  const P = (g, ...ms) => { for (const m of ms) g.add(m); };
+  // --- shared bits (scene units: 1 = 10 game units)
+  const roofHouse = (g, x, z, w, d, h, wall, roof, ry = 0) => { P(g, part("box", wall, w, h, d, x, h / 2, z, 0, ry, 0), part("cone4", roof, Math.max(w, d) * .78, h * .7, Math.max(w, d) * .78, x, h + h * .35, z, 0, ry + Math.PI / 4, 0), part("box", "#2a2420", w * .22, h * .5, .1, x + Math.sin(ry) * d * .5, h * .25, z + Math.cos(ry) * d * .5, 0, ry, 0)); };
+  const lantern = (g, x, z, s = 1) => P(g, part("box", "#7a746a", .5 * s, 1.6 * s, .5 * s, x, .8 * s, z), part("box", mat("#f4d48a", { e: "#d8a040", ei: .55 }), .7 * s, .6 * s, .7 * s, x, 1.9 * s, z), part("cone4", "#3c404a", 1 * s, .6 * s, 1 * s, x, 2.5 * s, z, 0, Math.PI / 4, 0));
+  const water = c => mat(c || "#4a86a8", { r: .25, m: .1 });
+  const fence = (g, r, n, gapA = null, gapW = .25, col = "#5a4030") => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; if (gapA !== null && Math.abs(((a - gapA + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < gapW) continue;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r, a2 = (k + 1) / n * Math.PI * 2, x2 = Math.cos(a2) * r, z2 = Math.sin(a2) * r, len = Math.hypot(x2 - x, z2 - z);
+    P(g, part("box", col, .35, 3, .35, x, 1.5, z), part("box", col, len, .18, .12, (x + x2) / 2, 2.4, (z + z2) / 2, 0, -Math.atan2(z2 - z, x2 - x), 0), part("box", col, len, .18, .12, (x + x2) / 2, 1.2, (z + z2) / 2, 0, -Math.atan2(z2 - z, x2 - x), 0)); } };
+  const bigTree = (g, x, z, h, s, cols = ["#2f4f2a", "#36592f", "#2a4526"]) => { P(g, part("cyl8", "#4a3424", s * .22, h, s * .26, x, h / 2, z), part("cyl8", "#3e2c1e", s * .4, 1.2, s * .45, x, .6, z));
+    for (let k = 0; k < 4; k++) { const a = R() * 6.28, d = s * (.2 + R() * .35); g.add(sp(BG_.canopy, pk(cols), s * (.7 + R() * .3), s * (.45 + R() * .2), s * (.7 + R() * .3), x + Math.cos(a) * d, h - s * .1 + R() * s * .4, z + Math.sin(a) * d)); }
+    for (let k = 0; k < 3; k++) { const a = k * 2.1 + R(); g.add(part("box", "#3e2c1e", s * .5, .3, .3, x + Math.cos(a) * s * .25, h * (.5 + k * .12), z + Math.sin(a) * s * .25, 0, -a, .4)); } };
+  const deadTree = (g, x, z, h) => { const c = pk(["#5a5248", "#4e463e", "#625a50"]); P(g, part("cyl6", c, .25, h, .32, x, h / 2, z, (R() - .5) * .15, 0, (R() - .5) * .15));
+    for (let k = 0; k < 4; k++) { const a = R() * 6.28, y = h * (.45 + R() * .45), l = 1 + R() * 1.6; P(g, part("box", c, l, .16, .16, x + Math.cos(a) * l * .45, y + l * .25, z + Math.sin(a) * l * .45, 0, -a, .55)); } };
+  const banner = (g, x, z, h, col, ry = 0) => P(g, part("cyl6", "#2a2a30", .14, h, .14, x, h / 2, z), part("box", col, .06, h * .38, 1.2, x + Math.cos(ry) * .62, h * .74, z - Math.sin(ry) * .62, 0, ry + Math.PI / 2, 0));
+  const dome = (g, x, z, r, h, wall, cap) => { P(g, part("cyl", wall, r, h, r, x, h / 2, z), part("hemi", cap, r * 1.02, r * .8, r * 1.02, x, h, z), part("box", "#3a2a1c", r * .45, h * .55, .1, x, h * .28, z + r * .99)); };
+  const kiriTower = (g, x, z, r, h) => { P(g, part("cyl", "#8aa2ac", r, h, r, x, h / 2, z), part("cyl", "#6e8a94", r * 1.06, .3, r * 1.06, x, h * .5, z), part("hemi", "#3e6a5a", r * 1.05, r * .7, r * 1.05, x, h, z), part("cyl6", "#5a6a70", r * .15, r * .9, r * .15, x + r * .5, h + r * .4, z));
+    for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28; P(g, part("box", "#2e3e46", r * .22, r * .35, .08, x + Math.cos(a) * r * .99, h * .72, z + Math.sin(a) * r * .99, 0, -a + Math.PI / 2, 0)); } };
+  const kumoHut = (g, x, y, z, r) => P(g, part("cyl", "#f0eef4", r, r * .9, r, x, y + r * .45, z), part("hemi", "#e2deea", r, r * .62, r, x, y + r * .9, z), part("box", "#3e5a8a", r * .3, r * .4, .05, x, y + r * .35, z + r * .98));
+  const rockHome = (g, x, z, w, h) => { g.add(sp(BG_.spire, pk(["#7a5a46", "#8a6a52", "#6a4c3c"]), w, h * .72, w, x, h * .4, z, 0, R() * 3, 0));
+    for (let f = 0; f < 3; f++) { const y = h * (.2 + f * .2), k = 1 - f * .12; P(g, part("box", "#5a4234", w * .9 * k, .7, .3, x, y, z + w * .85 - f * .5), part("box", "#2a2018", .5, .8, .05, x, y - .2, z + w * .85 - f * .5 + .16)); }
+    P(g, part("box", "#9a4a32", .06, h * .2, w * .4, x + w * .6, h * .85, z, 0, 0, 0), part("cyl6", "#3a3028", .08, h * .3, .08, x + w * .6, h * .85, z - w * .2)); };
+  // --- the set pieces: each takes a group (local +z faces the map centre) and returns colliders [x, z, r] in its own units
+  const SETS = {
+    // Leaf
+    valleyEnd(g) { // the Valley of the End: a river gorge between Hashirama and Madara, a waterfall between them
+      const cols = [];
+      P(g, part("box", water("#4f8fb4"), 9, .1, 60, 0, .08, 0), part("box", water("#d8eef6"), 8, 18, .6, 0, 9, -24));
+      for (const sd of [-1, 1]) { g.add(sp(BG_.blob2, pk(["#7a7468", "#868074"]), 14, 16, 30, sd * 14, 2, -6, 0, sd * .2, 0), sp(BG_.blob, "#5f7a42", 12, 3, 26, sd * 15, 15, -8));
+        cols.push([sd * 13, -16, 9], [sd * 13, 0, 9]); }
+      g.add(sp(BG_.blob2, "#7a7468", 22, 18, 10, 0, 0, -30)); cols.push([0, -30, 10]);
+      for (const sd of [-1, 1]) { const x = sd * 7.5, st = new T.Group(); st.position.set(x, 0, 6); st.rotation.y = -sd * Math.PI / 2; g.add(st);
+        const C1 = "#8e887c", C2 = "#a19a8c", C3 = "#6f6a60";
+        P(st, part("box", C3, 7, 3, 7, 0, 1.5, 0), part("box", C1, 2, 9, 2.4, -1.4, 7.5, 0), part("box", C1, 2, 9, 2.4, 1.4, 7.5, 0), part("cyl8", C2, 3.6, 8, 2.6, 0, 15, 0), part("box", C1, 6.6, 1.6, 3.4, 0, 19, 0));
+        P(st, part("box", C2, 1.5, 6.5, 1.5, -3.6, 15.6, 0, 0, 0, .12), part("box", C2, 1.4, 5, 1.4, 2.4, 17, 1.5, -1.1, 0, -.5), part("box", C2, .9, 2.2, .7, .9, 21.2, 2.4));
+        P(st, part("sph", C2, 1.9, 2.3, 2, 0, 22, 0), part(sd < 0 ? "box" : "cone6", C3, sd < 0 ? 3.4 : 2.8, sd < 0 ? 6 : 8, sd < 0 ? 1.2 : 2.4, 0, sd < 0 ? 19.5 : 18.5, -1.6, sd < 0 ? 0 : Math.PI, 0, 0));
+        cols.push([x, 6, 5]); }
+      for (let k = 0; k < 10; k++) bTree(g, (k % 2 ? 1 : -1) * (20 + R() * 8), -30 + k * 6, 3 + R() * 1.5);
+      return cols; },
+    forestDeath(g) { // Training Ground 44: a fence ring round giant dark trees, the tower in the middle
+      fence(g, 36, 44, Math.PI / 2, .14, "#4a3424");
+      for (let k = 0; k < 16; k++) { const a = k / 16 * 6.28 + R() * .2, r = 14 + R() * 18; bigTree(g, Math.cos(a) * r, Math.sin(a) * r, 18 + R() * 9, 6 + R() * 3); }
+      P(g, part("cyl8", "#8a8478", 6, 12, 6, 0, 6, 0), part("cyl8", "#6a645a", 6.6, .6, 6.6, 0, 12.3, 0), part("cone", "#4a3a2e", 7.4, 4.5, 7.4, 0, 14.8, 0), part("box", "#2a2018", 2, 3, .2, 0, 1.5, 6));
+      const s = sign("死", "#c8432e", 1.6, "#1d1d22"); s.position.set(0, 8, 6.1); g.add(s);
+      return [[0, 0, 34]]; },
+    aunGate(g) { // the A-Un gate and a stretch of the great wall
+      P(g, part("box", "#3f7a3a", 2, 16, 2, -9, 8, 0), part("box", "#3f7a3a", 2, 16, 2, 9, 8, 0), part("box", "#3a6a34", 24, 2.2, 3.4, 0, 16.4, 0), part("box", "#2e5a2a", 25, .5, 4, 0, 17.8, 0),
+        part("box", "#3a6a34", 7.6, 13, .4, -4.3, 6.5, -.6, 0, .9, 0), part("box", "#3a6a34", 7.6, 13, .4, 4.3, 6.5, -.6, 0, -.9, 0));
+      const a = sign("あ", "#c8432e", 2.4, "#f4ecd8"); a.position.set(-5.6, 8, 1.6); a.rotation.y = .9; g.add(a);
+      const n = sign("ん", "#c8432e", 2.4, "#f4ecd8"); n.position.set(5.6, 8, 1.6); n.rotation.y = -.9; g.add(n);
+      const f = sign("火", "#c8432e", 1.6, "#f4ecd8"); f.position.set(0, 16.4, 1.75); g.add(f);
+      for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const x = sd * (13 + k * 8); P(g, part("box", "#d8ccb0", 8.2, 9, 2.6, x, 4.5, -2 - k * k * .35, 0, sd * k * .05, 0), part("box", "#4f5e52", 8.6, .7, 3.6, x, 9.3, -2 - k * k * .35, 0, sd * k * .05, 0)); }
+      for (let k = 0; k < 7; k++) g.add(part("box", "#a8946e", 6, .06, 3, 0, .05, 8 + k * 3.4));
+      lantern(g, -5, 9); lantern(g, 5, 9); for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) bTree(g, sd * (14 + k * 7), -9 - R() * 3, 4 + R() * 1.5);
+      const c = [[-9, 0, 2], [9, 0, 2]]; for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) c.push([sd * (13 + k * 8), -2 - k * k * .35, 4.4]); return c; },
+    training(g) { // Training Ground 3: three posts, the memorial stone and a creek
+      for (const x of [-3, 0, 3]) P(g, part("cyl6", "#7a5a3a", .45, 3.6, .45, x, 1.8, -2), part("cyl6", "#5a4030", .5, .2, .5, x, 2.6, -2));
+      P(g, part("box", "#3a3c40", 1.6, 4.2, .7, 6, 2.1, 2, 0, .3, 0), part("box", "#4a4c50", 2.4, .6, 1.2, 6, .3, 2, 0, .3, 0), part("box", water(), 3, .1, 26, -8, .07, 0, 0, .15, 0));
+      for (let k = 0; k < 6; k++) bTree(g, -14 + R() * 4, -10 + k * 4, 3.4 + R());
+      return [[0, -2, 4], [6, 2, 2]]; },
+    paddies(g) { // terraced rice paddies and a thatched farmhouse
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const x = -15 + i * 8.6, z = -8 + j * 8.6, y = .05 + j * .5;
+        P(g, part("box", "#7a6a4a", 8.4, y + .4, 8.4, x, (y + .4) / 2 - .2, z), part("box", water("#6aa0a8"), 7.4, .1, 7.4, x, y + .22, z));
+        for (let r = 0; r < 4; r++) g.add(part("box", "#6a9a3a", 6.6, .5, .4, x, y + .4, z - 2.6 + r * 1.75)); }
+      P(g, part("box", "#c8b48a", 7, 4, 5, 12, 2, -4), part("cone4", "#a08850", 6.6, 4, 5.4, 12, 5.6, -4, 0, Math.PI / 4, 0), part("box", "#2a2018", 1.2, 2.2, .1, 12, 1.1, -1.45));
+      return [[-2, 0, 16], [12, -4, 4]]; },
+    uchiha(g) { // the old Uchiha district: white walls, dark roofs, the fan crest on the walls and the water tower
+      const fan = (x, y, z, s, ry) => { const d = new T.Group(); d.position.set(x, y, z); d.rotation.y = ry; d.add(part("cyl", "#c83a2e", s, .08, s, 0, 0, 0, Math.PI / 2, 0, 0), part("box", "#f2efe6", s * 2, s, .1, 0, -s * .5, .05), part("cyl6", "#e8e2d4", s * .25, s * 1.2, s * .25, 0, -s * 1.1, .05)); g.add(d); };
+      for (let k = 0; k < 7; k++) { const a = -1.2 + k * .4, r = 12 + (k % 2) * 6, x = Math.sin(a) * r, z = -Math.cos(a) * r + 6; roofHouse(g, x, z, 5.5, 4.5, 3.6, "#ece6d8", "#2e323a", -a); fan(x, 2.6, z + 2.3, .9, -a); }
+      P(g, part("cyl", "#5a5048", .4, 9, .4, -3, 4.5, -6), part("cyl", "#5a5048", .4, 9, .4, 3, 4.5, -6), part("cyl", "#e6e0d2", 3.4, 4, 3.4, 0, 10.5, -6), part("cone", "#3a3e46", 3.8, 2, 3.8, 0, 13.5, -6)); fan(0, 10.6, -2.55, 1.2, 0);
+      P(g, part("box", "#d8d0c0", 34, 3, .8, 0, 1.5, 17), part("box", "#2e323a", 34.6, .4, 1.4, 0, 3.1, 17));
+      return [[0, -2, 13], [0, -6, 4], [-10, 17, 4], [0, 17, 4], [10, 17, 4]]; },
+    // Sand
+    roran(g) { // ruins of an old desert city half under the dunes
+      for (let k = 0; k < 14; k++) { const a = R() * 6.28, r = 4 + R() * 22, h = 2 + R() * 12, x = Math.cos(a) * r, z = Math.sin(a) * r;
+        P(g, part("cyl8", pk(["#c9a26c", "#bd955f", "#d0ad7a"]), 1.2, h, 1.2, x, h / 2, z, (R() - .5) * .2, 0, (R() - .5) * .2), part("box", "#b08858", 2.8, .6, 2.8, x, .3, z)); if (R() < .4) P(g, part("box", "#c49a66", 3.4, .9, 1.4, x, h + .2, z, 0, R() * 3, 0)); }
+      for (let k = 0; k < 4; k++) { const a = k * 1.6 + R(), r = 10 + R() * 12; g.add(part("hemi", pk(["#c79e68", "#bb915c"]), 5 + R() * 3, 4 + R() * 2, 5 + R() * 3, Math.cos(a) * r, -1, Math.sin(a) * r)); }
+      g.add(sp(BG_.arch, "#b8905e", 8, 9, 8, -6, 6.5, -12)); P(g, part("box", "#b08a5e", 2.4, 9, 2.4, -14, 4.5, -12), part("box", "#b08a5e", 2.4, 9, 2.4, 2, 4.5, -12));
+      for (let k = 0; k < 6; k++) g.add(sp(BG_.dune, pk(["#d2b07a", "#dcbb88"]), 10 + R() * 8, 1.5 + R(), 4 + R() * 2, (R() - .5) * 46, -.4, (R() - .5) * 46, 0, .6 + (R() - .5) * .4, 0));
+      return [[0, 0, 22]]; },
+    domeTown(g) { // a Suna outpost: domed houses, water tanks on stilts, a low wall with one gate
+      for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28 + R() * .3, r = 8 + R() * 8; dome(g, Math.cos(a) * r, Math.sin(a) * r, 2.2 + R() * 1.4, 2.6 + R() * 2, pk(["#c9a26c", "#bd955f", "#d0ad7a"]), pk(["#c79e68", "#bb915c", "#cfa774"])); }
+      for (const [x, z] of [[-3, -3], [4, 2]]) { P(g, part("cyl", "#9a8a70", 2, 2.2, 2, x, 6.6, z), part("cone", "#7a6a50", 2.2, 1, 2.2, x, 8.2, z)); for (const [dx, dz] of [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]]) g.add(part("box", "#5a4030", .25, 5.5, .25, x + dx, 2.75, z + dz)); }
+      for (let a = 0; a < 6.28; a += .2) { if (Math.abs(a - Math.PI / 2) < .3) continue; const x = Math.cos(a) * 20, z = Math.sin(a) * 20; g.add(part("box", "#c2a072", 4.3, 2.4, 1.2, x, 1.2, z, 0, -a + Math.PI / 2, 0)); }
+      const s = sign("風", "#2a2018", 1.5, "#d8c08a"); s.position.set(0, 9.6, 2.2); g.add(part("box", "#5a4030", .3, 9, .3, 0, 4.5, 2), s);
+      return [[0, 0, 20]]; },
+    oasis(g) { // a caravan stop: a spring, palms and striped tents
+      P(g, part("cyl", water("#3f8aa8"), 9, .12, 6, 0, .07, 0), part("cyl", "#7a8a4a", 11, .08, 8, 0, .03, 0));
+      for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, x = Math.cos(a) * 10.5, z = Math.sin(a) * 7.6, h = 7 + R() * 4, l = (R() - .5) * .3; g.add(part("cyl6", "#8a6a44", .3, h, .3, x, h / 2, z, l, 0, l));
+        for (let f = 0; f < 6; f++) { const fa = f / 6 * 6.28; g.add(part("box", "#5a8a3a", 3.4, .1, .8, x + Math.cos(fa) * 1.5 + l * h * .5, h, z + Math.sin(fa) * 1.5 - l * h * .5, 0, -fa, -.35)); } }
+      for (let k = 0; k < 3; k++) { const x = -14 + k * 6, z = 11; P(g, part("cone6", pk(["#d8c8a8", "#c84a3a", "#e0d8c0"]), 3, 3.6, 3, x, 1.8, z), part("cone6", "#a83a2e", 3.05, .5, 3.05, x, 1.2, z)); }
+      return [[0, 0, 11], [-8, 11, 9]]; },
+    windArch(g) { g.add(sp(BG_.arch, "#b88a58", 18, 20, 16, 0, 13, 0), sp(BG_.rock, "#a87e52", 6, 15, 6, -17, 5, 0), sp(BG_.rock, "#a87e52", 6, 15, 6, 17, 5, 0)); for (let k = 0; k < 6; k++) g.add(sp(BG_.rock, "#b08a5e", 2 + R() * 2, 1.4, 2, (R() - .5) * 40, 0, (R() - .5) * 14, R(), R() * 3, 0)); return [[-17, 0, 6], [17, 0, 6]]; },
+    bones(g) { // the ribs and skull of a great beast, half buried in the dunes
+      for (let k = 0; k < 7; k++) { const z = -14 + k * 4.4, s = 7 - Math.abs(k - 3) * .9; g.add(sp(BG_.arch, "#e6dcc4", s, s * 1.25, s * .5, 0, .2, z)); }
+      P(g, part("box", "#d8ceb4", 1.4, 1.2, 34, 0, .5, 0)); g.add(sp(BG_.rock, "#e6dcc4", 4.2, 3.4, 5.2, 0, 2.2, 20, .2, 0, 0), part("cone6", "#d8ceb4", .8, 4, .8, -2.6, 4.6, 21, .5, 0, .5), part("cone6", "#d8ceb4", .8, 4, .8, 2.6, 4.6, 21, .5, 0, -.5));
+      for (let k = 0; k < 5; k++) g.add(sp(BG_.dune, pk(["#d2b07a", "#dcbb88"]), 9 + R() * 6, 1.4 + R(), 4 + R() * 2, (R() - .5) * 30, -.4, (R() - .5) * 40, 0, .6 + (R() - .5) * .4, 0));
+      return [[0, -8, 7], [0, 4, 7], [0, 19, 5]]; },
+    // Mist
+    zabuza(g) { // Zabuza's grave: the great cleaver standing in a mound, Haku's marker beside it
+      g.add(sp(BG_.blob, "#5a6a58", 6, 1.6, 5, 0, -.3, 0));
+      const s = new T.Group(); s.position.set(0, 0, 0); s.rotation.set(-.12, .3, .05); g.add(s);
+      P(s, part("box", "#c8ccd0", 3.2, 10, .35, 0, 6, 0), part("cyl", "#1a1c20", .9, .4, .9, .4, 10.1, 0, Math.PI / 2, 0, 0), part("cyl6", "#3a2a20", .32, 3.4, .32, 0, 12.6, 0), part("box", "#8a9098", 3.3, .5, .45, 0, 11, 0));
+      P(g, part("box", "#3a5a8a", 1.2, 3, .1, .9, 8.4, .3, 0, .3, .2), part("box", "#7a5a3a", .4, 3.6, .4, 4.2, 1.8, 1), part("box", "#7a5a3a", 2.2, .35, .35, 4.2, 2.6, 1), part("box", "#5a6a58", 2.8, .4, 2, 4.2, .2, 1));
+      for (let k = 0; k < 8; k++) g.add(sp(BG_.rock, "#6a7270", .6 + R() * .5, .4, .5, (R() - .5) * 12, 0, (R() - .5) * 10, R(), R() * 3, 0));
+      return [[0, 0, 5]]; },
+    stilts(g) { // a fishing hamlet on stilts over a still pond
+      P(g, part("cyl", water("#3f6e7a"), 20, .1, 15, 0, .07, 0), part("cyl", "#4f6e58", 22, .06, 17, 0, .03, 0));
+      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + R() * .3, r = 9 + R() * 5, x = Math.cos(a) * r, z = Math.sin(a) * r * .75;
+        for (const [dx, dz] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) g.add(part("cyl6", "#4a3828", .15, 2.4, .15, x + dx, 1.2, z + dz));
+        P(g, part("box", "#6a5440", 3.2, .3, 3.2, x, 2.4, z)); kiriHouse(g, x, z, 1.6, 2.55);
+        const px = x * .45, pz = z * .45; g.add(part("box", "#7a5a3a", Math.hypot(x - px, z - pz), .2, 1.1, (x + px) / 2, 1.2, (z + pz) / 2, 0, -Math.atan2(z - pz, x - px), 0)); }
+      P(g, part("box", "#7a5a3a", 6, .2, 1.4, 0, 1.2, 0), part("box", "#6a5440", 1.4, .6, 3, 0, .55, 2));
+      return [[0, 0, 18]]; },
+    kiriVillage(g) { // Kirigakure: round towers of every size with gardens on their roofs inside a ring wall, the Mizukage's hall in the middle, grey peaks behind
+      P(g, part("cyl", "#587472", 34, .5, 34, 0, .25, 0), part("cyl", "#6f8a86", 30.5, .3, 30.5, 0, .62, 0), part("box", "#9fb0b4", 3.2, .12, 30, 0, .82, 16), part("box", "#9fb0b4", 3.2, .12, 9, 0, .3, 36));
+      const N = 26, wall = (am, len) => { const x = Math.cos(am) * 30, z = Math.sin(am) * 30; P(g, part("box", "#8497a0", len, 3.4, 1.2, x, 2.3, z, 0, -am + Math.PI / 2, 0), part("box", "#5e737c", len, .5, 1.7, x, 4.2, z, 0, -am + Math.PI / 2, 0)); };
+      for (let k = 0; k < N; k++) { const am = (k + .5) / N * 6.2832, d = Math.abs(am - Math.PI / 2); if (d < .16 || (am > Math.PI + .45 && am < 2 * Math.PI - .45)) continue; wall(am, 2 * 30 * Math.sin(Math.PI / N) + .4); }
+      for (const sd of [-1, 1]) kiriTower(g, sd * 4.6, 29.6, 2, 6.5);
+      P(g, part("box", "#5e737c", 7.4, .7, 1.6, 0, 5.6, 29.6), part("cone4", "#3c5a52", 6, 1.6, 2.6, 0, 6.7, 29.6, 0, Math.PI / 4, 0));
+      // the Mizukage's hall
+      const hz = -6; P(g, part("cyl", "#8aa2ac", 8, 13, 8, 0, 7.1, hz), part("cyl", "#6e8a94", 8.6, .5, 8.6, 0, 7.4, hz), part("cyl", "#6e8a94", 8.5, .6, 8.5, 0, 13.6, hz), part("cyl", "#94aab2", 5.6, 8, 5.6, 0, 17.6, hz), part("cyl", "#6e8a94", 6, .4, 6, 0, 21.6, hz),
+        part("hemi", "#3e6a5a", 5.9, 4, 5.9, 0, 21.7, hz), part("cyl6", "#5a6a70", .3, 5, .3, 2, 26, hz), part("cyl6", "#5a6a70", .2, 3, .2, -1.6, 25.4, hz - 1), part("box", "#2e3e46", 2.6, 4, .2, 0, 2.7, hz + 7.95));
+      for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832 + .26; P(g, part("box", "#2e3e46", .9, 1.5, .1, Math.cos(a) * 7.97, 10.4, hz + Math.sin(a) * 7.97, 0, -a + Math.PI / 2, 0)); if (k % 2) P(g, part("box", "#2e3e46", .8, 1.3, .1, Math.cos(a) * 5.58, 18, hz + Math.sin(a) * 5.58, 0, -a + Math.PI / 2, 0)); }
+      for (let k = 0; k < 7; k++) { const a = k / 7 * 6.2832; g.add(sp(BG_.canopy, pk(["#3e6a5a", "#4a7a62", "#356052"]), 1.6, 1.2, 1.6, Math.cos(a) * 6.9, 14.3, hz + Math.sin(a) * 6.9)); }
+      const s = sign("水", "#2a4a6a", 2.1, "#e6eef2"); s.position.set(0, 17.6, hz + 5.75); g.add(s);
+      const t = [[-12, 8, 3.2, 9], [12, 9, 3.6, 11], [-18, -2, 4, 13], [18, -3, 3.4, 10], [-11, -17, 3.6, 12], [11, -18, 4.2, 15], [0, -21, 3, 9], [-21, 12, 2.6, 7], [21, 13, 2.8, 8], [-22, -13, 2.8, 8], [22, -13, 3, 9], [-7.5, 20, 2.4, 6], [7.5, 21, 2.4, 6.5], [-6.5, 7, 2.1, 5], [6.6, 6, 2, 5.4], [-15, 19, 2.2, 5], [15.5, 20, 2, 4.6]];
+      for (const [x, z, r, h] of t) { kiriTower(g, x, z, r, h); if (r > 2.5) g.add(sp(BG_.canopy, pk(["#356052", "#4a7a62"]), r * .5, r * .5, r * .5, x - r * .3, h + r * .62, z + r * .2)); }
+      const br = (x1, z1, x2, z2, y) => P(g, part("box", "#7a8a8e", Math.hypot(x2 - x1, z2 - z1), .35, 1, (x1 + x2) / 2, y, (z1 + z2) / 2, 0, -Math.atan2(z2 - z1, x2 - x1), 0));
+      br(-7, -5, -15, -2.5, 8.2); br(7, -9, 9, -15, 8.6); br(6.5, -4, 15.5, -3, 7.2); br(-14, 5, -16.5, 0, 6.5); br(-9, -14, -4.5, -11, 7.6);
+      for (const [x, z, a, b] of [[-14, -9, 5, 3], [13, 0, 4, 3], [-3, 12, 2.6, 2], [16, -10, 3, 2.2]]) g.add(part("cyl", water("#3f6e7a"), a, .1, b, x, .82, z));
+      for (let k = 0; k < 16; k++) { const a = R() * 6.2832, d = 6 + R() * 21, x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(x) < 3 && z > 0) continue; if (HYP(x, z - hz) < 10 || t.some(q => HYP(q[0] - x, q[1] - z) < q[2] + 1.4)) continue; const q = 1 + R() * .8;
+        P(g, part("cyl6", "#4a3828", .2 * q, 1.6 * q, .25 * q, x, .8 + .8 * q, z)); g.add(sp(BG_.canopy, pk(["#3e6a5a", "#4a7a62", "#356052"]), 1.5 * q, 1.2 * q, 1.5 * q, x, .8 + 2 * q, z)); }
+      const cols = [[0, 0, 31]];
+      for (const [a, r, h] of [[3.75, 8, 10], [4.2, 9.5, 13], [4.72, 8.5, 11], [5.25, 10, 14], [5.7, 7.5, 9]]) { const x = Math.cos(a) * 30.5, z = Math.sin(a) * 30.5; g.add(sp(BG_.peak, pk(["#6c7c84", "#5e6e78", "#75858c"]), r, h, r, x, .4, z, 0, R() * 6, 0)); g.add(sp(BG_.blob, "#dfe8ea", r * .2, h * .13, r * .2, x, .4 + h * 1.6, z)); cols.push([x, z, r * .8]); }
+      // piers and fishing boats on both shores
+      for (const sd of [-1, 1]) { P(g, part("box", "#7a5a3a", 9, .25, 1.6, sd * 37.5, .9, 6), part("box", "#7a5a3a", 1.4, .25, 6, sd * 41, .9, 8.5));
+        for (const pz of [4.6, 7.4]) for (const px of [34.5, 37.5, 40.5]) g.add(part("cyl6", "#4a3828", .18, 1.6, .18, sd * px, .3, pz));
+        for (const [bx, bz, ry] of [[39, 2.4, .2], [43.4, 9.5, 1.3]]) P(g, part("box", "#5a4030", 3.4, .7, 1.3, sd * bx, .35, bz, 0, ry, 0), part("cyl6", "#3e2c1e", .1, 3, .1, sd * bx, 1.8, bz), part("box", "#d8dcd4", .06, 1.9, 1.5, sd * bx, 2.2, bz, 0, ry, 0)); }
+      return cols; },
+    kiriTowers(g) { // Kiri's round towers with green domes, the Mizukage's the tallest
+      const t = [[-7, 0, 3.4, 12], [0, -5, 4.2, 17], [7, 1, 3, 10], [1, 6, 2.6, 8]]; for (const [x, z, r, h] of t) kiriTower(g, x, z, r, h);
+      P(g, part("box", "#7a8a8e", 8, .4, 1, -3.5, 9, -2.5, 0, -.6, 0), part("cyl", "#6a7a7e", 1.6, 2, 1.6, 0, 18.4, -5));
+      const s = sign("水", "#2a4a6a", 1.5, "#e6eef2"); s.position.set(0, 11, -5 + 4.3); g.add(s);
+      return t.map(([x, z, r]) => [x, z, r + .5]); },
+    swamp(g) { // a misty swamp of dead trees and black pools
+      for (let k = 0; k < 5; k++) { const x = (R() - .5) * 30, z = (R() - .5) * 26; g.add(part("cyl", water("#2f4a48"), 4 + R() * 4, .1, 3 + R() * 3, x, .07, z)); }
+      const c = []; for (let k = 0; k < 14; k++) { const x = (R() - .5) * 34, z = (R() - .5) * 30; deadTree(g, x, z, 5 + R() * 6); c.push([x, z, 1]); }
+      for (let k = 0; k < 30; k++) g.add(part("cone", "#5a7a5a", .12, 1.4 + R(), .12, (R() - .5) * 34, .6, (R() - .5) * 30));
+      return c; },
+    sevenSwords(g) { // the Seven Swordsmen's blades standing in a ring of stones
+      g.add(sp(BG_.blob, "#56666a", 11, 1.6, 10, 0, -.4, 0));
+      const cols = ["#c8ccd0", "#b8c4cc", "#d0d4d8", "#a8b4bc"];
+      for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28, x = Math.cos(a) * 6.5, z = Math.sin(a) * 6.5, h = 6 + (k % 3) * 1.6, w = k % 2 ? 1.1 : 2, s = new T.Group(); s.position.set(x, 0, z); s.rotation.set((R() - .5) * .3, -a, (R() - .5) * .3); g.add(s);
+        P(s, part("box", cols[k % 4], w, h, .3, 0, h / 2 + .6, 0), part("box", "#3a2a20", w * 1.5, .4, .5, 0, h + .7, 0), part("cyl6", "#2a2a30", .22, 2.2, .22, 0, h + 1.9, 0)); if (k % 3 === 0) P(s, part("cone4", cols[k % 4], w * .7, 1.6, .3, 0, .2, 0, Math.PI, 0, 0)); }
+      for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28 + .3; g.add(sp(BG_.rock, "#5b6c70", 1.4 + R(), 1.6 + R() * 1.4, 1.3, Math.cos(a) * 10.5, .3, Math.sin(a) * 10.5, R(), R() * 3, 0)); }
+      return [[0, 0, 8]]; },
+    // Cloud
+    fallsTruth(g) { // the Falls of Truth: a sheer cliff, the fall, the pool and the meditation ledge
+      g.add(sp(BG_.blob2, pk(["#6d6680", "#7a7490"]), 22, 22, 10, 0, 3, -10), sp(BG_.spire, "#6d6680", 6, 18, 6, -14, 9, -8, 0, 1, 0), sp(BG_.spire, "#7a7490", 5, 16, 5, 13, 8, -9, 0, 2, 0));
+      P(g, part("box", water("#d6ecf6"), 6, 22, .8, 0, 11, -1), part("cyl", water("#4a86a8"), 10, .12, 7, 0, .07, 5), part("box", "#8a85a0", 7, .8, 3.4, 0, .4, 13));
+      cloudPuff(g, 0, 1.2, 1, 4); cloudPuff(g, -12, 16, -6, 5); cloudPuff(g, 12, 13, -6, 4);
+      return [[0, -9, 14], [-14, -8, 5], [13, -9, 5]]; },
+    spires(g) { // spires crowned with Kumo's white round houses, linked by rope bridges, cloud round their waists
+      const s = [[-10, -4, 22, 4], [2, -10, 30, 5], [12, 0, 19, 3.6], [-2, 8, 16, 3.4]], tops = [];
+      for (const [x, z, h, w] of s) { g.add(sp(BG_.spire, pk(["#6d6680", "#7a7490", "#5e5872"]), w, h * .72, w * 1.1, x, h * .4, z, 0, R() * 3, 0)); const top = h * .4 + h * .72 * 1.4 * .7;
+        g.add(sp(BG_.blob, "#7a7490", w * .8, w * .25, w * .8, x, top - .4, z)); kumoHut(g, x, top - .2, z, w * .6); cloudPuff(g, x, h * .35, z, w * 1.2); tops.push([x, z, top]); }
+      for (let k = 0; k + 1 < tops.length; k++) { const a = tops[k], b = tops[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz); g.add(part("box", "#8a7a6a", len, .2, .7, (a[0] + b[0]) / 2, Math.min(a[2], b[2]) - 1, (a[1] + b[1]) / 2, 0, -Math.atan2(dz, dx), 0)); }
+      return s.map(([x, z, , w]) => [x, z, w * 1.1]); },
+    stormRock(g) { // a boulder split by lightning, the scorch still glowing
+      g.add(sp(BG_.rock, "#6d6680", 7, 6, 6, -3.2, 2, 0, .2, .4, .3), sp(BG_.rock, "#7a7490", 6.4, 5.6, 6, 3.4, 2, .5, -.2, 2, -.3));
+      for (let k = 0; k < 6; k++) g.add(part("box", mat("#ffe680", { e: "#ffd040", ei: .9 }), .35, 2.2, .35, (k % 2 ? .4 : -.4), 1 + k * 1.6, 0, 0, 0, k % 2 ? .6 : -.6));
+      for (let k = 0; k < 7; k++) g.add(sp(BG_.rock, "#5e5872", 1 + R(), .7, 1, (R() - .5) * 18, 0, (R() - .5) * 14, R(), R() * 3, 0));
+      return [[0, 0, 7]]; },
+    turtle(g) { // the island turtle of the Land of Lightning: a shell of rock and forest, spines along its back, the head raised
+      g.add(sp(BG_.mesa, "#6d6680", 20, 11, 15, 0, 1, 0), sp(BG_.blob, "#4f6e58", 15, 3, 11, 0, 8.4, 0), sp(BG_.blob2, "#7a7490", 5.5, 4.5, 6, 0, 5.5, 17.5, -.2, 0, 0), sp(BG_.rock, "#8a85a0", 2.2, 1.6, 2.6, 0, 8.6, 20.5));
+      for (let k = 0; k < 7; k++) { const a = -1.2 + k * .4; g.add(sp(BG_.cone, "#5e5872", 1.6, 5 + (k % 2) * 2, 1.6, Math.sin(a) * 9, 11.5, -Math.cos(a) * 6 + 2)); }
+      for (const [x, z] of [[-17, 9], [17, 9], [-17, -9], [17, -9]]) g.add(sp(BG_.blob2, "#6d6680", 5, 2.2, 6.5, x, .4, z, 0, x * z > 0 ? .6 : -.6, 0));
+      for (let k = 0; k < 9; k++) bPine(g, (R() - .5) * 20, (R() - .5) * 13, 2 + R(), 9.6, "#3a5a4e");
+      P(g, part("sph", "#f4e680", .5, .5, .3, -1.6, 6.8, 21.8), part("sph", "#f4e680", .5, .5, .3, 1.6, 6.8, 21.8)); cloudPuff(g, -14, 3, 12, 5); cloudPuff(g, 15, 2.6, -10, 5);
+      return [[0, 0, 15], [-9, 0, 8], [9, 0, 8], [0, 17, 6]]; },
+    // Stone
+    rockTowers(g) { // rock towers hollowed into homes, linked by plank bridges
+      const t = [[-9, -2, 4, 18], [1, -8, 4.8, 24], [10, 1, 3.6, 15], [0, 7, 3.2, 12]], tops = [];
+      for (const [x, z, w, h] of t) { rockHome(g, x, z, w, h); tops.push([x, z, h * .55]); }
+      for (let k = 0; k + 1 < tops.length; k++) { const a = tops[k], b = tops[k + 1], dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz); g.add(part("box", "#8a6a3a", len, .2, .8, (a[0] + b[0]) / 2, Math.min(a[2], b[2]), (a[1] + b[1]) / 2, 0, -Math.atan2(dz, dx), 0)); }
+      return t.map(([x, z, w]) => [x, z, w * 1.1]); },
+    quarry(g) { // a stepped quarry face with ledges, ladders and a cart track
+      for (let k = 0; k < 4; k++) g.add(sp(BG_.mesa, pk(["#7a5a46", "#8a6a52", "#93775f"]), 22 - k * 4, 5 + k * 3, 12 - k * 2, 0, 0, -4 - k * 2.5));
+      for (let k = 0; k < 4; k++) P(g, part("box", "#6a4a2a", .2, 4.5, .2, -6 + k * 4, 4 + k * 2.6, 1 - k * 2.5, -.25, 0, 0), part("box", "#6a4a2a", .2, 4.5, .2, -5.2 + k * 4, 4 + k * 2.6, 1 - k * 2.5, -.25, 0, 0));
+      for (let k = 0; k < 12; k++) g.add(part("box", "#5a4030", 2, .15, .4, 10, .1, 12 - k * 1.2)); P(g, part("box", "#3a3028", .15, .15, 14, 9.4, .2, 5.4), part("box", "#3a3028", .15, .15, 14, 10.6, .2, 5.4), part("box", "#6a4a2a", 2.4, 1.4, 1.8, 10, .9, 9));
+      for (let k = 0; k < 8; k++) g.add(sp(BG_.rock, "#8a6a52", 1.2 + R(), .9, 1.1, (R() - .5) * 26, 0, 6 + R() * 8, R(), R() * 3, 0));
+      return [[0, -8, 13], [-12, -6, 8], [12, -6, 8]]; },
+    canyonBridge(g) { // two crags across a dry ravine and the long rope bridge between them
+      g.add(sp(BG_.mesa, "#7a5a46", 10, 12, 12, -16, 0, 0), sp(BG_.mesa, "#8a6a52", 10, 12, 12, 16, 0, 0)); const y = 7.6;
+      for (let k = 0; k < 18; k++) { const x = -9 + k * 1.06, sag = Math.sin(k / 17 * Math.PI) * 1.4; g.add(part("box", "#8a6a3a", .9, .16, 2.4, x, y - sag, 0)); }
+      for (const z of [-1.2, 1.2]) g.add(part("box", "#c8b48a", 19, .08, .08, 0, y + .5 - .7, z));
+      for (const x of [-9.5, 9.5]) for (const z of [-1.3, 1.3]) g.add(part("box", "#5a4030", .3, 2, .3, x, y + .6, z));
+      return [[-16, 0, 11], [16, 0, 11]]; },
+    banners(g) { // crags flying the Stone's banners
+      const c = []; for (let k = 0; k < 4; k++) { const a = k / 4 * 6.28 + R(), r = 6 + R() * 4, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 8 + R() * 6;
+        g.add(sp(BG_.spire, pk(["#7a5a46", "#8a6a52"]), 2.4, h * .7, 2.4, x, h * .4, z, 0, R() * 3, 0)); banner(g, x, z + 1.8, h * .9, "#9a4a32", R()); c.push([x, z, 2.6]); }
+      const s = sign("土", "#2a2018", 2, "#c8a06a"); s.position.set(0, 3.2, .7); g.add(part("box", "#6a4c3c", 1.2, 6, 1.2, 0, 3, 0), s); return c; },
+    golem(g) { // a stone golem raised by the Tsuchikage, left standing guard, half grown over
+      const C1 = "#7a5a46", C2 = "#8a6a52", C3 = "#6a4c3c";
+      g.add(sp(BG_.rock, C1, 4, 7, 3.6, -3.4, 4.5, 0), sp(BG_.rock, C1, 4, 7, 3.6, 3.4, 4.5, 0), sp(BG_.blob2, C2, 8, 7.5, 5.4, 0, 15, 0), sp(BG_.rock, C3, 3.2, 3, 3, 0, 23.5, .6));
+      g.add(sp(BG_.rock, C2, 3.2, 7, 3, -9.5, 14, 1, 0, 0, .35), sp(BG_.rock, C2, 3.2, 7, 3, 9.5, 14, 1, 0, 0, -.35), sp(BG_.rock, C3, 3.6, 3.4, 3.6, -11.5, 6.5, 2), sp(BG_.rock, C3, 3.6, 3.4, 3.6, 11.5, 6.5, 2));
+      P(g, part("box", mat("#ffd870", { e: "#ffb030", ei: .8 }), .9, .5, .2, -1.2, 24, 3.4), part("box", mat("#ffd870", { e: "#ffb030", ei: .8 }), .9, .5, .2, 1.2, 24, 3.4));
+      g.add(sp(BG_.canopy, "#4a5a36", 3, 1.2, 2.6, -3, 21.6, -1), sp(BG_.canopy, "#4a5a36", 2.2, 1, 2, 6, 19, -1.5));
+      for (let k = 0; k < 9; k++) g.add(sp(BG_.rock, pk([C1, C2, "#93775f"]), 1.4 + R() * 1.6, 1 + R(), 1.4 + R(), (R() - .5) * 30, 0, 5 + R() * 9, R(), R() * 3, 0));
+      return [[-3.4, 0, 4.4], [3.4, 0, 4.4], [-11.5, 2, 3], [11.5, 2, 3]]; },
+  };
+  // each village's set pieces, in the order they take their seats (alternating flanks, nearest the base first):
+  // [name, scale, radius and height in its own units, may stand in water]
+  const BY = {
+    leaf: [["valleyEnd", 1.8, 38, 26], ["forestDeath", 1.5, 38, 32], ["uchiha", 1.9, 24, 15], ["aunGate", 1.8, 34, 19], ["paddies", 1.8, 22, 8], ["training", 2, 17, 9]],
+    sand: [["roran", 1.9, 28, 15], ["domeTown", 2, 22, 10], ["windArch", 1.5, 24, 38], ["bones", 1.9, 24, 10], ["oasis", 2, 19, 12]],
+    mist: [["kiriTowers", 2.3, 13, 22], ["stilts", 1.9, 23, 8, 1], ["sevenSwords", 2, 13, 11], ["swamp", 1.8, 19, 12, 1], ["zabuza", 2.2, 9, 15, 1]],
+    cloud: [["fallsTruth", 1.8, 25, 34], ["spires", 1.6, 19, 46], ["turtle", 1.7, 26, 19], ["stormRock", 2.2, 11, 11], ["spires", 1.3, 19, 46]],
+    stone: [["rockTowers", 1.9, 17, 34], ["golem", 1.8, 17, 27], ["quarry", 1.9, 25, 15], ["canyonBridge", 1.7, 28, 10], ["banners", 2, 13, 19]],
+  };
+  // the district that stands behind a base whose village has no stage: [name, scale, radius, height, radius toward the base]
+  const HOME = { mist: ["kiriVillage", 2, 44, 27, 35] };
+  // a hamlet in a village's own style; returns its radius
+  const HAMLET = {
+    leaf: g => { for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + R() * .4, r = 4 + R() * 5; roofHouse(g, Math.cos(a) * r, Math.sin(a) * r, 3.4 + R() * 1.6, 3 + R(), 2.6 + R(), "#ece2c8", R() < .5 ? "#d9682e" : "#8a4a2e", -a); } lantern(g, 0, 0, .9); return 9; },
+    sand: g => { for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + R() * .4, r = 4 + R() * 5; dome(g, Math.cos(a) * r, Math.sin(a) * r, 1.8 + R(), 2.2 + R() * 1.5, pk(["#c9a26c", "#bd955f", "#d0ad7a"]), pk(["#c79e68", "#bb915c"])); } return 9; },
+    mist: g => { for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28 + R() * .4, r = 4 + R() * 4; kiriTower(g, Math.cos(a) * r, Math.sin(a) * r, 1.6 + R() * .8, 3 + R() * 3); } return 8; },
+    cloud: g => { for (let k = 0; k < 5; k++) { const a = k / 5 * 6.28 + R() * .4, r = 4 + R() * 4, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 2 + R() * 5; g.add(sp(BG_.blob, "#6d6680", 2.6, h, 2.6, x, h * .3, z)); kumoHut(g, x, h * .9, z, 1.6 + R() * .6); } return 8; },
+    stone: g => { for (let k = 0; k < 4; k++) { const a = k / 4 * 6.28 + R() * .4, r = 4 + R() * 4; rockHome(g, Math.cos(a) * r, Math.sin(a) * r, 2.2 + R(), 6 + R() * 5); } return 8; },
+  };
+  // the border post where two villages' lands meet: a roofed gate over the old road, a guard hut and both villages' flags
+  const checkpoint = (g, va, vb) => {
+    P(g, part("box", "#4a3324", .9, 7, .9, -4, 3.5, 0), part("box", "#4a3324", .9, 7, .9, 4, 3.5, 0), part("box", "#3c404a", 10.5, .6, 2.2, 0, 7.2, 0), part("box", "#4a3324", 9, .4, .6, 0, 6, 0));
+    roofHouse(g, 7.5, -3, 3.4, 3, 2.6, "#d8ccb0", "#3c404a", 0); banner(g, -6, 2, 7, dullCol(VIL[va].col), 0); banner(g, 6, 2, 7, dullCol(VIL[vb].col), Math.PI);
+    for (let k = -4; k <= 4; k++) g.add(part("cyl8", "#9a9284", 1.1, .12, .8, (R() - .5) * .8, .06, k * 3.2)); lantern(g, -2.6, 4); lantern(g, 2.6, -4);
+    return [[-4, 0, 1.2], [4, 0, 1.2], [7.5, -3, 2.6]]; };
+  // every plain part under root becomes an instance of its base shape: one InstancedMesh per shape and map chunk (CH scene
+  // units), culled by a sphere that holds all its instances. Textured and see-through parts are left out.
+  const M = { sm: null, fl: null };
+  const instance = (root, world, CH) => {
+    root.updateMatrixWorld(true);
+    if (!M.sm) { const sm = w494(detailed(new T.MeshStandardMaterial({ vertexColors: true, roughness: .9, metalness: 0 }), 110 * MAPK, null, 1 / WS), "s670"), pv = sm.onBeforeCompile;
+      sm.onBeforeCompile = (sh, r) => { pv.call(sm, sh, r); sh.vertexShader = sh.vertexShader.replace("vDW = (modelMatrix * vec4(transformed, 1.0)).xyz;", "#ifdef USE_INSTANCING\n  vDW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n  vDW = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif"); };
+      sm.customProgramCacheKey = () => "vo670s"; M.sm = sm; M.fl = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .82, metalness: 0 }); }
+    const by = new Map(), v = new T.Vector3(), m4 = new T.Matrix4(), sph = new T.Sphere(), c3 = new T.Color();
+    root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (m.map || m.transparent) return;
+      const smooth = m.flatShading === false; v.setFromMatrixPosition(o.matrixWorld); const ix = Math.floor((v.x + WS) / CH), iz = Math.floor((v.z + WS) / CH), key = o.geometry.uuid + (smooth ? "~" : "") + "|" + ix + "," + iz;
+      let e = by.get(key); if (!e) by.set(key, e = { geo: o.geometry, smooth, cx: (ix + .5) * CH - WS, cz: (iz + .5) * CH - WS, list: [] });
+      const ei = (m.emissiveIntensity || 0) * .7, em = m.emissive;
+      e.list.push([o.matrixWorld.clone(), Math.min(1, m.color.r + (em ? em.r * ei : 0)), Math.min(1, m.color.g + (em ? em.g * ei : 0)), Math.min(1, m.color.b + (em ? em.b * ei : 0))]); });
+    let n = 0, cnt = 0;
+    for (const e of by.values()) {
+      const g = e.geo.clone(); for (const k of Object.keys(g.attributes)) if (k !== "position" && k !== "normal") g.deleteAttribute(k);
+      g.setAttribute("color", new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3));
+      if (!e.geo.boundingSphere) e.geo.computeBoundingSphere();
+      const im = new T.InstancedMesh(g, e.smooth ? M.sm : M.fl, e.list.length), box = new T.Box3(); im.position.set(e.cx, 0, e.cz);
+      e.list.forEach((it, i) => { m4.copy(it[0]); m4.elements[12] -= e.cx; m4.elements[14] -= e.cz; im.setMatrixAt(i, m4); im.setColorAt(i, c3.setRGB(it[1], it[2], it[3]));
+        sph.copy(e.geo.boundingSphere).applyMatrix4(m4); box.expandByPoint(v.copy(sph.center).addScalar(sph.radius)); box.expandByPoint(v.copy(sph.center).addScalar(-sph.radius)); });
+      g.boundingSphere = box.getBoundingSphere(new T.Sphere()); g.boundingBox = null;
+      im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.castShadow = im.receiveShadow = true; im.frustumCulled = true; im.name = "vo670"; world.add(im); n++; cnt += e.list.length; }
+    return { n, cnt }; };
+  return { SETS, BY, HOME, HAMLET, checkpoint, instance };
+})();
+function vOut670(stat, props, VCS, world) {
+  const zones = VO670.zones, seats = VO670.seats || []; if (DUEL || ARENA || ACT.length < 3 || (!zones.length && !VO670.on)) return;
+  const t0 = performance.now(), w5 = new Float32Array(5), solid = !!VO670.solid;
+  rndSeed(67011);
+  const XMIN = -EDGE * .45, XMAX = W + EDGE * .45, inMap = (x, y) => x > 40 && y > 40 && x < W - 40 && y < W - 40;
+  // what already stands, hashed on a 500-unit grid (big footprints apart)
+  const HC = 500, hash = new Map(), bigs = [];
+  const occAdd = (x, y, r) => { if (r > 240) { bigs.push([x, y, r]); return; } const k = Math.floor(x / HC) * 1000 + Math.floor(y / HC); let b = hash.get(k); if (!b) hash.set(k, b = []); b.push([x, y, r]); };
+  const occHit = (x, y, r) => { for (const o of bigs) if (HYP(o[0] - x, o[1] - y) < o[2] + r) return true; const n = Math.ceil((r + 240) / HC), cx = Math.floor(x / HC), cy = Math.floor(y / HC);
+    for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) { const b = hash.get(i * 1000 + j); if (b) for (const o of b) if (HYP(o[0] - x, o[1] - y) < o[2] + r) return true; } return false; };
+  for (const p of props) occAdd(p.x, p.y, p.r * .7); for (const o of VO670.old || []) occAdd(o[0], o[1], o[2] * .7);
+  // every collider p670 adds is also listed in VO670.cl (x, y, r, ...) for the tests
+  const col = (x, y, r) => { props.push({ x, y, r, big: 1 }); VO670.cols++; VO670.cl.push(Math.round(x), Math.round(y), Math.round(r)); };
+  // 0. the stage villages' walls block like any scenery
+  for (const z of zones) for (const c of z.cols()) { occAdd(c.x, c.y, c.r); if (solid && inMap(c.x, c.y)) col(c.x, c.y, c.r); }
+  if (!VO670.on) { VO670.ms = Math.round(performance.now() - t0); return; }
+  const fp = ACT.map(i => fountPos(i)), sea = (x, y) => seaAt(x, y, landW(x, y, w5)) > .4;
+  const fits = (x, y, r, ro0, loose) => {
+    if (x - r < XMIN || y - r < XMIN || x + r > XMAX || y + r > XMAX || rimOut(x, y) < ro0 + r) return false;
+    for (let j = 0; j < fp.length; j++) if (HYP(x - fp[j].x, y - fp[j].y) < 900 + r) return false;
+    for (let j = 0; j < ACT.length && j < VCS.length; j++) if (HYP(x - VCS[j].x, y - VCS[j].y) < VIL_R[ACT[j]] + 200 + r) return false;
+    for (const z of zones) if (z.in(x, y, r / (z.s * 10) + 20)) return false;
+    for (const s of seats) if (HYP(s.x - x, s.y - y) < s.r + r) return false;
+    return !!loose || !occHit(x, y, r); };
+  // 1. the set pieces, border posts and hamlets on the seats planned for them
+  const v = new T.Vector3();
+  for (const s of seats) { const g = new T.Group(); g.position.set(mx(s.x), 0, mz(s.y)); g.rotation.y = Math.atan2(C.x - s.x, C.y - s.y); g.scale.setScalar(s.k);
+    let cols; try { cols = s.kind === "set" ? VO_.SETS[s.name](g) : s.kind === "border" ? VO_.checkpoint(g, s.a, s.b) : [[0, 0, VO_.HAMLET[s.vid](g)]]; } catch (e) { console.warn("p670", s.name, e); continue; }
+    stat.add(g); g.updateMatrix(); VO670.sets.push([s.vid, s.name, Math.round(s.x), Math.round(s.y)]);
+    for (const [cx, cz, cr] of cols || []) { v.set(cx, 0, cz).applyMatrix4(g.matrix); const gx = v.x / SC + C.x, gy = v.z / SC + C.y, r = cr * s.k * 10; occAdd(gx, gy, r);
+      if (solid && inMap(gx, gy)) col(gx, gy, r * .9); } }
+  // 2. each land's own cover over what is still empty, thick in patches and thin between: big pieces everywhere, a band of
+  //    smaller ones along the lanes, pebbles and bushes nearest the lane walls
+  { const fg = new T.Group(); fg.scale.setScalar(1.4); const o = { sea: (bx, bz) => sea(bx * 1.4 / SC + C.x, bz * 1.4 / SC + C.y) };
+    const nz = (x, y, a) => .5 + .27 * Math.sin(x * .0017 + 1.3 + a) * Math.cos(y * .0019 + .7 - a) + .23 * Math.sin(x * .00063 - y * .00081 + 2.9 + a * 2);
+    const put = (x, y, kind, s) => { const fr = BD[pickLand(x, y, R())][kind](fg, mx(x) / 1.4, mz(y) / 1.4, s, o) || 0; VO670.fill++;
+      if (fr) { const rr = fr * 14 * .8; occAdd(x, y, rr); if (solid && inMap(x, y)) col(x, y, rr); } };
+    for (let x = XMIN; x <= XMAX; x += 480) for (let y = XMIN; y <= XMAX; y += 480) { const px = x + (R() - .5) * 430, py = y + (R() - .5) * 430, ro = rimOut(px, py), u = R(), w = R(); if (ro < 900 || u > .3 + .7 * nz(px, py, 0)) continue;
+      const s = 15 * Math.min(2.2, 1 + Math.max(0, ro - 1400) * .00035) * (.8 + w * .4); if (fits(px, py, s * 5, 760)) put(px, py, "big", s); }
+    for (let x = XMIN; x <= XMAX; x += 200) for (let y = XMIN; y <= XMAX; y += 200) { const px = x + (R() - .5) * 180, py = y + (R() - .5) * 180, ro = rimOut(px, py), u = R(), w = R(); if (ro < 780 || ro > 2100 || u > .2 + .55 * nz(px, py, 1.7)) continue;
+      const s = 5 * (.8 + w * .5); if (fits(px, py, s * 4, 760)) put(px, py, "mid", s); }
+    for (let x = XMIN; x <= XMAX; x += 120) for (let y = XMIN; y <= XMAX; y += 120) { const px = x + (R() - .5) * 110, py = y + (R() - .5) * 110, ro = rimOut(px, py), u = R(), w = R(); if (ro < 700 || ro > 1500 || u > .3) continue;
+      if (fits(px, py, 20, 680, true)) put(px, py, "small", 2.2 * (.8 + w * .6)); }
+    const r = VO_.instance(fg, world, 320); VO670.inst = r.n; VO670.parts = r.cnt; }
+  VO670.n = VO670.sets.length; VO670.ms = Math.round(performance.now() - t0);
+}
+// ==== p670 end ====
 function backdrop(vi, o) {
   const g = new T.Group(), foot = []; rndSeed(o.seed ?? vi * 7919 + 13);
   if (o.marks !== false) landmarks(g, vi, o.ok, foot);
@@ -23649,6 +24294,7 @@ function buildWorld() {
   const ANCH = DUEL ? DUEL.dress.concat(DUEL.dress.map(flipP)) : []; VCS.push(...ANCH);
   const inBase = (x, y, r) => DUEL && ACT.some(j => D({ x, y }, corePos(j)) < DUEL.BASE_R + 60 + r); // the rift's walled bases stay clear of scenery
   try { VSTAGE.reset(world); } catch (e) {}   // p332
+  try { VO670.begin(VCS); } catch (e) { console.warn("p670", e); }   // p670: where each village's stage will stand
   for (const i of ACT) {
     const f = fountPos(i), dx = f.x - C.x, dy = f.y - C.y, l = Math.hypot(dx, dy);
     const vm = villageModel(i); vm.scale.setScalar(vSc(i)); const vq = vCen(i); vm.position.set(mx(vq.x), 0, mz(vq.y)); vm.rotation.y = Math.atan2(C.x - vq.x, C.y - vq.y);
@@ -23666,6 +24312,7 @@ function buildWorld() {
       return true; };
     const bd = backdrop(i, { ok, land: (x, z) => { const [gx, gy] = toG(x, z); return pickLand(gx, gy, lr()); }, sea: (x, z) => { const [gx, gy] = toG(x, z); return seaAt(gx, gy, landW(gx, gy, w5)) > .4; }, far: 330 });
     bd.position.copy(vm.position); bd.rotation.copy(vm.rotation); bd.scale.copy(vm.scale); stat.add(bd);
+    try { VO670.clear(i, bd, toG); } catch (e) { console.warn("p670", e); }   // p670: the old scenery under the stage's walls goes
     try { VSTAGE.add(i, f, bd, toG); } catch (e) { console.warn(e); }   // p332: Jay's stage out past the edge behind the village
     for (const [x, z, r] of bd.userData.foot) { const [gx, gy] = toG(x, z); if (gx > 40 && gy > 40 && gx < W - 40 && gy < W - 40) props.push({ x: gx, y: gy, r: r * 14 * .8, big: 1 }); }
     if (DUEL && vOff(i) > 210) { const q = leafPlaza(i); vm.position.set(mx(q.x), 0, mz(q.y)); vm.rotation.y = Math.atan2(f.x - q.x, f.y - q.y); vm.updateMatrix(); vmM.copy(vm.matrix); } // 8.9
@@ -23700,6 +24347,7 @@ function buildWorld() {
     bd.position.copy(fr.position); bd.rotation.copy(fr.rotation); bd.scale.copy(fr.scale); stat.add(bd);
     for (const [x, z, r] of bd.userData.foot) { const [gx, gy] = toG(x, z); if (gx > 40 && gy > 40 && gx < W - 40 && gy < W - 40) props.push({ x: gx, y: gy, r: r * 14 * .8, big: 1 }); }
   });
+  try { vOut670(stat, props, VCS, world); } catch (e) { console.warn("p670", e); }   // p670: landmarks and land cover on the outskirts
   { const merged = []; for (const p of props) if (p.big || !merged.some(q => !q.big && Math.hypot(q.x - p.x, q.y - p.y) < Math.max(8, Math.min(q.r, p.r) * .5) && (q.r = Math.max(q.r, p.r)))) merged.push(p);
     window.addPropColliders && addPropColliders(merged); }
   // merge everything static into a grid of chunks so off-screen chunks are culled
