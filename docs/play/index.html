@@ -1133,11 +1133,11 @@ body.pnl #bottom { z-index: 10; }
   <div class="overlay" id="menu">
     <div class="sheet" id="menuSheet"></div>
     <button id="evChip" hidden></button>
-    <div id="krRel">Kage Kami 32.3</div>
+    <div id="krRel">Kage Kami 33.5</div>
   </div>
   <div class="overlay" id="shop" hidden><div class="sheet"><div class="shop-top"><h2>Village Armory</h2><p id="shopNote"></p><input id="shopQ" type="search" placeholder="Search items (Ctrl+F)" aria-label="Search items" autocomplete="off" spellcheck="false"><button id="shopUndo" title="Undo your last buy or sell (full refund while you stay in the shop)">↶ Undo</button><button id="shopClose">Close</button></div><div id="shopList"></div></div></div>
   <div class="overlay" id="score" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2 id="scoreTitle">Scoreboard</h2><div class="row" id="scoreBtns"><button id="scoreClose">Close</button></div></div><div id="scoreBody"></div></div></div>
-  <div class="overlay" id="codexO" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2>Kage Kami Codex <small class="rel">32.3</small></h2><button id="codexClose">Close</button></div><div class="cx-tabs" id="cxTabs"></div><div id="cxBody"></div></div></div>
+  <div class="overlay" id="codexO" hidden><div class="sheet"><div class="row" style="justify-content:space-between"><h2>Kage Kami Codex <small class="rel">33.5</small></h2><button id="codexClose">Close</button></div><div class="cx-tabs" id="cxTabs"></div><div id="cxBody"></div></div></div>
   <div class="overlay" id="storeO" hidden><div class="sheet"><div class="store-top"><h2>Store<small>商店</small></h2><div class="row"><span class="ryo ryo-amt"></span><button id="storeClose">Close <kbd class="hk">Esc</kbd></button></div></div>
     <p class="store-note">Each village starts with one ninja per role; the rest unlock for 1,500 Ryō each. Every ninja's first skin is free. Win or lose, each match pays Ryō: 200 for a win or 75 for a loss, plus 10 per kill, 5 per assist and 5 per 20 creeps. Pick a ninja or a skin to see it on the stage, then buy it with the button under the stage. Ranked games also pay Chakra Shards (晶): 5 for a win, 2 for a loss. Turn them into Ryō in the Convert Ryō tab, 100 Ryō a shard. What you buy is saved in this browser.</p>
     <div class="store-seg" id="storeSeg"><button data-sv="shinobi">Shinobi &amp; Skins</button><button data-sv="bundles">Bundles</button><button data-sv="pass">巻 Battle Pass</button><button data-sv="missions">任 Missions</button><button data-sv="ryo" class="seg-ryo">晶 Convert Ryō</button><button data-sv="dev" id="storeDevB" hidden>Dev tool</button></div><div class="store-vil" id="storeVil"></div><div class="store-ninjas" id="storeNinjas"></div><div id="storeSkins"></div></div></div>
@@ -3209,8 +3209,16 @@ const DUEL_VIL = { cloud: 1.013, mist: 1.024, leaf: 0.987, stone: 0.992, sand: 0
 const OPEN_VIL = { cloud: 1.006, leaf: 0.987, mist: 1.02, sand: 0.997, stone: 0.995 };   /* p521: open roster, step by the base a team plays from (its village perk), never by a ninja's home village */
 const duelVil = (id, h) => { if (G && G.cfg && G.cfg.open) { const tv = h && V[h.team]; return (tv && OPEN_VIL[tv.id]) || 1; }
   const d = typeof heroDef === "function" && heroDef(id); const v = d && V[heroVil(d)]; return (v && DUEL_VIL[v.id]) || 1; };
-const FFA_VIL = { cloud: .96, stone: 1.04, sand: 1.02 };   /* p412: Five Villages village steps */
-const ffaVil = id => { const d = typeof heroDef === "function" && heroDef(id); const v = d && V[heroVil(d)]; return (v && FFA_VIL[v.id]) || 1; };
+const FFA_VIL = { cloud: .97, stone: 1.03, sand: 1.02 }; /* p540: Cloud and Stone half steps, Sand top and mid up */
+window.FFA540 = { old: { vil: { cloud: .96, stone: 1.04, sand: 1.02 }, nin: { baki: BAL_F.baki, temari: BAL_F.temari, rasa: BAL_F.rasa } }, now: { vil: { cloud: .97, stone: 1.03, sand: 1.02 }, nin: { baki: .986, temari: 1.067, rasa: .999 } }, _on: 1, get on() { return this._on; }, set on(v) { this._on = v ? 1 : 0; const w = v ? this.now : this.old; Object.assign(FFA_VIL, w.vil); Object.assign(BAL_F, w.nin); } }; Object.assign(BAL_F, FFA540.now.nin);   /* p540: FFA540.on = 0 puts the old Five Villages values back (set it before a match starts) */   /* p412: Five Villages village steps */
+/* p608: village power in the Five Villages final */
+const FIN608 = { on: 1, v: { sand: 1.22, mist: .95, leaf: 1.1 }, g: null, t: -1, two: 0 };
+/* p609: Leaf joins the final step */
+const FIN609 = { on: 1, undo() { FIN608.v = { sand: 1.18, mist: .95 }; FIN609.on = 0; } };
+const fin608 = vid => { if (!FIN608.on || !G || !G.vil || (G.cfg && G.cfg.open)) return 1;
+  if (FIN608.g !== G || FIN608.t !== G.t) { FIN608.g = G; FIN608.t = G.t; let n = 0; for (const v of G.vil) if (v.alive && !v.absent) n++; FIN608.two = n === 2 ? 1 : 0; }
+  return FIN608.two ? (FIN608.v[vid] || 1) : 1; };
+const ffaVil = id => { const d = typeof heroDef === "function" && heroDef(id); const v = d && V[heroVil(d)]; return ((v && FFA_VIL[v.id]) || 1) * (v ? fin608(v.id) : 1) * ((v && window.DM613 && window.DM613.on && window.DM613.vil[v.id]) || 1); };
 const balP = (id, h) => { const m = G && G.cfg && G.cfg.mode; if (m === "aram") return aramP(id); if (m === "ffa") return (BAL_F[id] || 1) * ffaVil(id); if (m === "duel") return (BAL_P[id] || 1) * duelVil(id, h) * (G.cfg.open ? 1 : LOCK_P[id] || 1); return 1; };
 const LOCK_P = {};   /* p534 */   /* p533: a ninja's extra power in village-locked two-village games only */
 setTimeout(() => { for (const d of ALL_HEROES()) { if (BAL_P[d.id] || BAL_F[d.id]) continue; const k = KIT[d.id] || (KIT[d.id] = {}), fo = k.out, fi = k.inc;
@@ -3332,22 +3340,25 @@ setTimeout(() => { try { const vc = V.find(v => v.perk && v.perk.n === "Lightnin
 
 // ---- p533: village bonds. A full village team (village-locked two-village games) gets one more effect, the same for every role.
 const VB533 = { on: 1, cloud: { ms: 20, as: .08, dur: 4 }, mist: { ms: 12, unseen: 2 }, leaf: { heal: .08, r: 1200 }, sand: { sh: .06, wait: 8, dur: 8 }, stone: { hp: .4, cut: .1 } };   /* p533 */
+const VB546 = { on: 1, dmg: .1, dur: 6 };   /* p546: Leaf bond is a damage rally */
+try { window.VB546 = VB546; } catch (e) {}
 const bond533 = h => (VB533.on && G && G.cfg && G.cfg.mode === "duel" && !G.cfg.open && !ARENA && h && h.team >= 0 && V[h.team] && VB533[V[h.team].id]) || null;
-setTimeout(() => { try { const T = { cloud: " Full village team: a takedown gives the team +20 move speed and +8% attack speed for 4s.", mist: " Full village team: +12 move speed while unseen by rival ninjas for 2s.", leaf: " Full village team: when a Leaf ninja falls, nearby allies heal 8% of their max health.", sand: " Full village team: after 8s out of combat, a shield of 6% max health that lasts 8s into the next fight.", stone: " Full village team: below 40% health, take 10% less damage." };
+setTimeout(() => { try { const T = { cloud: " Full village team: a takedown gives the team +20 move speed and +8% attack speed for 4s.", mist: " Full village team: +12 move speed while unseen by rival ninjas for 2s.", leaf: VB546.on ? " Full village team: when a Leaf ninja falls, nearby allies deal 10% more damage for 6s." : " Full village team: when a Leaf ninja falls, nearby allies heal 8% of their max health.", sand: " Full village team: after 8s out of combat, a shield of 6% max health that lasts 8s into the next fight.", stone: " Full village team: below 40% health, take 10% less damage." };
   for (const v of V) if (v.perk && T[v.id] && v.perk.d.indexOf("Full village team") < 0) v.perk.d += T[v.id]; } catch (e) {} }, 50);
 setTimeout(() => { for (const d of ALL_HEROES()) { const k = KIT[d.id] || (KIT[d.id] = {}), ft = k.tick, fs = k.stats, fi = k.inc;
   k.tick = function (h, dt) { if (ft) ft.call(this, h, dt); const b = bond533(h); if (!b) return; const vid = V[h.team].id;
     if (G._b533 !== G.t) { G._b533 = G.t;   // once a frame: falls and takedowns
       for (const a of G.units) { if (a.kind !== "hero") continue;
         if (a.alive) a._bAl = 1; else if (a._bAl) { a._bAl = 0; const ab = bond533(a);
-          if (ab && V[a.team].id === "leaf") for (const m of G.units) if (m.kind === "hero" && m.alive && m.team === a.team && D(m, a) < ab.r) { m.hp = Math.min(m.maxHp, m.hp + m.maxHp * ab.heal); G.fx.push({ k: "ring", x: m.x, y: m.y, r: 70, col: "#5ec46c", t: G.t, dur: .6 }); } } }
+          if (ab && V[a.team].id === "leaf") for (const m of G.units) if (m.kind === "hero" && m.alive && m.team === a.team && D(m, a) < ab.r) { if (VB546.on) { if (m !== a) { m._bWill = G.t + VB546.dur; G.fx.push({ k: "ring", x: m.x, y: m.y, r: 70, col: "#ff8a3c", t: G.t, dur: .6 }); } } else { m.hp = Math.min(m.maxHp, m.hp + m.maxHp * ab.heal); G.fx.push({ k: "ring", x: m.x, y: m.y, r: 70, col: "#5ec46c", t: G.t, dur: .6 }); } } } }
       for (const vv of G.vil) { if (!vv) continue; if (vv._bK !== undefined && vv.kills > vv._bK) vv._bU = G.t; vv._bK = vv.kills; } }
     if (vid === "cloud") { const vv = G.vil[h.team]; h._bRelay = vv && vv._bU !== undefined && G.t - vv._bU < b.dur ? 1 : 0; }
     else if (vid === "mist") { if (!V[h.team].perk.amb) { const seen = G.units.some(u => u.kind === "hero" && u.alive && u.team !== h.team && sees(u.team, h) && D(u, h) < 1200); if (seen) h._mSeen = G.t; } h._bMist = G.t - (h._mSeen || 0) > b.unseen ? 1 : 0; }
     else if (vid === "sand") { if (h.alive && G.t - (h.combatT || 0) >= b.wait) { h.shield = Math.max(h.shield || 0, h.maxHp * b.sh); h.shieldU = Math.max(h.shieldU || 0, G.t + b.dur); } }   /* kept topped up out of combat, fades b.dur into a fight */ };
   k.stats = function (h, st) { if (fs) fs.call(this, h, st); const b = bond533(h); if (!b) return;
     if (h._bRelay && b.as) { st.ms += b.ms; st.asB += b.as; } else if (h._bMist && b.unseen) st.ms += b.ms; };
-  k.inc = function (h, src, o) { const m = fi ? fi.call(this, h, src, o) : 1, b = bond533(h); return b && b.cut && h.hp < h.maxHp * b.hp ? m * (1 - b.cut) : m; }; } }, 0);
+  k.inc = function (h, src, o) { const m = fi ? fi.call(this, h, src, o) : 1, b = bond533(h); return b && b.cut && h.hp < h.maxHp * b.hp ? m * (1 - b.cut) : m; };
+  const fo546 = k.out; k.out = function (h, u, o) { const m = fo546 ? fo546.call(this, h, u, o) : 1, b = VB546.on && h._bWill > G.t ? bond533(h) : null; return b && b.heal ? m * (1 + VB546.dmg) : m; };   /* p546 */ } }, 0);
 
 // ---- p535: home-village heritage. Open roster and ranked: each ninja carries a personal trait from its own village.
 const HV535 = { on: 1, cloud: { ms: 16, as: .06, dur: 4 }, mist: { ms: 10, unseen: 2 }, leaf: { heal: .06, r: 1200 }, sand: { sh: .05, wait: 8, dur: 8 }, stone: { hp: .4, cut: .08 } };   /* p535 */
@@ -3406,6 +3417,35 @@ setTimeout(() => { if (!KR537.on) return; try {
     k.cast = function (h, i, a, tx, ty) { if (fc) fc.call(this, h, i, a, tx, ty); if (i === 3) kBuff(h, { as: .35, kb: "isobuAs" }, 6); };
     k.out = function (h, u, o) { const m = fo ? fo.call(this, h, u, o) : 1; return o && o.aa && u && u.kind === "hero" && (u.slowU > G.t || u.rootU > G.t || u.stunU > G.t) ? m * 1.12 : m; }; }
 } catch (e) { console.error("p537", e); } }, 80);
+
+// ---- p611: kit reworks for Hiruzen and Ebizo (lowest jutsu damage of their classes at every level and item count).
+const KR611 = { on: 1, hz: { pow: .9, /* p612: Hiruzen step */  stack: .08, staff: [20, 2, .25], seal: [60, 8, .5] }, eb: { regen: .006, remedy: [45, 5, .45], bond: [90, 14, .6] } };   /* p611: Hiruzen and Ebizo reworks */
+try { window.KR611 = KR611; } catch (e) {}
+setTimeout(() => { if (!KR611.on) return; try {
+  const mul = (sp, k) => { if (Array.isArray(sp)) for (let i = 0; i < sp.length; i++) sp[i] = +(sp[i] * k).toFixed(4); };
+  { const d = heroDef("hiruzen"), k = KIT.hiruzen, c = KR611.hz;
+    d.ab[0].cd = 6; mul(d.ab[1].fx[0].d, 1.2);
+    d.pas = k.pas = "The Professor: each jutsu he casts that differs from the last adds 8% damage (up to 4 times) for 6s; repeating one resets it.";
+    d.ab[2].ds = "Adamantine Staff: Enma becomes a staff for 5s: +250 attack range, and his attacks knock back and strike for bonus jutsu damage.";
+    d.ab[3].ds = "Reaper Death Seal: seizes an enemy ninja's soul: both are frozen for 1.5s, then the target takes 20% of its max health plus jutsu damage as true damage and is slowed. Costs Hiruzen 15% of his current health.";
+    const fo = k.out, fa = k.aa, fh = k.hit;
+    k.out = function (h, u, o) { const m = fo ? fo.call(this, h, u, o) : 1; return (m > 1 ? 1 + (m - 1) * c.stack / .06 : m) * c.pow; };   // pow: test games gave 59% with the old kit and 66% with the new one (32 each)
+    k.aa = function (h, tg, dmg) { const r = fa ? fa.call(this, h, tg, dmg) : undefined; if (kS(h).staff > G.t && tg && tg.alive) kDmg(h, tg, kV(h, c.staff)); return r; };
+    k.hit = function (h, u, e) { const was = kS(h).seal || 0; if (fh) fh.call(this, h, u, e);
+      if (e && e._an === "Reaper Death Seal" && kS(h).seal > was && kS(h).seal > G.t) G.pend.push({ at: G.t + 1.5, fn: () => { if (u.alive) kDmg(h, u, kV(h, c.seal), { tru: true }); } }); }; }
+  { const d = heroDef("ebizo"), k = KIT.ebizo, c = KR611.eb;
+    mul(d.ab[0].fx[0].d, 1.4);
+    d.pas = k.pas = "Sand Elder: allied ninjas near him regenerate 0.6% of their max health per second while he is out of combat.";
+    d.ab[2].ds = "Elder's Remedy: heals him and nearby allies, draws out every poison and burn, and the drawn poison burns enemies around him.";
+    d.ab[3].ds = "Sibling Bond: binds himself to the ally nearest his cursor for 5s: he takes 40% of the damage they would take (and 25% less himself while bound), both are healed, and sand bursts around both, damaging and slowing enemies.";
+    k.tick = function (h, dt) { if (G.t - h.combatT > 4) for (const u of kAl(h, h.x, h.y, 600)) if (u.kind === "hero" && u.alive && u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + u.maxHp * c.regen * dt); };
+    const fc = k.cast;
+    k.cast = function (h, i, a, tx, ty) { if (fc) fc.call(this, h, i, a, tx, ty);
+      if (i === 2) { for (const u of kEn(h, h.x, h.y, 450)) kDmg(h, u, kV(h, c.remedy)); kFx("ring", h.x, h.y, 450, "#b7d86a", .4); }
+      if (i === 3) { const al = kAlly(h, tx, ty, 900), seen = new Set();
+        for (const p of al && al !== h ? [h, al] : [h]) { kFx("burst", p.x, p.y, 300, "#d8b46a", .5);
+          for (const u of kEn(h, p.x, p.y, 300)) if (!seen.has(u)) { seen.add(u); kDmg(h, u, kV(h, c.bond)); kCC(h, u, { slow: [.3, 1.5] }); } } } }; }
+} catch (e) { console.error("p611", e); } }, 90);
 
 // ---- 13.40 candidate (Jay 2026-10-30 20:32 "adjust overall r cool down times so they take about as long as league"):
 // ults were a flat 55-80s. Like League (about 120/100/80s), the R cooldown is now twice the old value at rank 1, then
@@ -9500,7 +9540,7 @@ function aiTools(h, en) {
     else if (id === "firetag" && en && d < t.rng && en.hp < 50 + 20 * h.lvl + h.atk * 2.5) useTool(h, k, en.x, en.y);
     else if (id === "senbon" && en && d < t.rng && !h.retreat && (hpR < .55 || en.hp / en.maxHp < .4)) useTool(h, k, en.x, en.y);
     else if (id === "reverse" && !en && !h.retreat && D(h, f) < 450 && hpR > .95 && h.role !== "jungle" && G.t > 60) {
-      const dir = h.role === "top" ? 1 : h.role === "mid" ? 0 : -1, lane = laneKey(h.team, dir);
+      const dir = dm613(h, h.role === "top" ? 1 : h.role === "mid" ? 0 : -1), lane = laneKey(h.team, dir);
       const tw = G.units.filter(u => u.kind === "tower" && u.alive && u.team === h.team && u.lane === lane).sort((a, b) => D(b, f) - D(a, f))[0];
       if (tw && D(tw, f) > 600) useTool(h, k, tw.x, tw.y);
     }
@@ -9794,7 +9834,7 @@ function aiRole439(h) {
   if (h.role === "jungle" && aiGank(h)) return;
   if (h.role === "jungle" && !(AI450.on && rally439(h.team)) && (minute() < 16 || (DUEL && G.camps.some(c => c.unit && c.unit.alive && (c.type === "crab" || c.type === "boss" || c.type === "statue" || (c.type === "tt" && ttCall(h))))))) return aiJungle(h);
   if (h.role === "support") return aiSupport(h);
-  aiLane(h, rallyDir439(h, h.role === "top" ? 1 : h.role === "mid" ? 0 : -1));
+  aiLane(h, rallyDir439(h, dm613(h, h.role === "top" ? 1 : h.role === "mid" ? 0 : -1)));
 }
 /* p515: kill pressure */
 function chase515(h, hpR) {
@@ -9874,7 +9914,11 @@ function aiThink(h) {
 // group on a big objective, and teams that see it being taken may come to contest it, so fights happen over objectives.
 // Not every time: a call that could be made goes ahead about half the time, then the team waits a while before the next.
 const OBJ_LEN = 55, OBJ_GAP = 45;
-function heroLane(h) { if (ARAM) return 0; return h.role === "top" ? 1 : h.role === "mid" ? 0 : h.role === "bot" || h.role === "support" ? -1 : null; }
+/* p613: Five Villages duo mid */
+// bot and support take the middle lane and the mid laner takes their side lane, so every border is 1 v 1
+const DM613 = { on: 1, vil: { cloud: 1.025, stone: .95, mist: .975, leaf: 1.05, sand: 1.035 } }; window.DM613 = DM613;
+function dm613(h, d) { return DM613.on && !DUEL && !ARAM && !ARENA && !KURA && h.role !== "top" && h.role !== "jungle" ? (h.role === "mid" ? -1 : 0) : d; }
+function heroLane(h) { if (ARAM) return 0; const d = h.role === "top" ? 1 : h.role === "mid" ? 0 : h.role === "bot" || h.role === "support" ? -1 : null; return d === null ? null : dm613(h, d); }
 // can this ninja leave its lane for a while?
 function lanePrio(h) {
   if (!h.alive || h.recallAt || h.tpAt || h.retreat || h.hp / h.maxHp < .6) return false;
@@ -10378,7 +10422,7 @@ function supRoam(h, bot) {
 }
 function aiSupport(h) {
   const bot = G.units.find(u => u.kind === "hero" && u.alive && u.team === h.team && u.role === "bot");
-  if (!bot || D(bot, fountPos(h.team)) < 500) { if (supRoam(h, null)) return; return aiLane(h, rallyDir439(h, -1)); }   /* p439 */
+  if (!bot || D(bot, fountPos(h.team)) < 500) { if (supRoam(h, null)) return; return aiLane(h, rallyDir439(h, dm613(h, -1))); }   /* p439 */
   const healI = h.def.ab.findIndex((a, i) => a.fx.some(e => e.t === "heal") && canCast(h, i));
   if (healI >= 0 && bot.hp / bot.maxHp < .65 && D(h, bot) < 420) { cast(h, healI, bot.x, bot.y); }
   const tg = nearestEnemy(bot, 550, u => u.kind === "hero" && sees(h.team, u));
@@ -12214,7 +12258,7 @@ const GFX = (() => { const g = k => { try { return localStorage.getItem("kr-gfx-
 // 12.25: phones and tablets start the way Wild Rift does: 60 fps cap, lighter effects under 4 GB, no shadows under 3 GB (each only until changed in the settings)
 if (matchMedia("(pointer: coarse)").matches) { const sv = k => { try { return localStorage.getItem("kr-gfx-" + k); } catch (e) { return null; } }, mem = navigator.deviceMemory || 4;
   if (sv("fps") === null) GFX.fps = 60; if (sv("fx") === null && mem <= 4) GFX.fx = .5; if (sv("shadow") === null && mem <= 3) GFX.shadow = false; }
-function gfxSave(k, v) { GFX[k] = v; try { localStorage.setItem("kr-gfx-" + k, k === "shadow" || k === "meter" ? (v ? "on" : "off") : String(v)); } catch (e) {} gfxApply(); }
+function gfxSave(k, v) { if (window.BDP && window.BDP.on) window.BDP.user();   /* p615 */ GFX[k] = v; try { localStorage.setItem("kr-gfx-" + k, k === "shadow" || k === "meter" ? (v ? "on" : "off") : String(v)); } catch (e) {} gfxApply(); }
 function gfxApply() {
   window.__krScale = GFX.res === "auto" ? 0 : +GFX.res; window.__fixedRes = !!window.__krScale;
   if (window.__krGfx) { window.__krGfx.res(); window.__krGfx.shadows(GFX.shadow); }
@@ -12234,7 +12278,7 @@ function fsLock() { try { if (screen.orientation && screen.orientation.lock) scr
 function fsEnter(user) { if (!FS.can || isFull()) return;
   try { const el = document.documentElement, p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: "hide" }); FS.want = true;
     if (p && p.then) p.then(fsLock, () => { FS.want = false; if (user) { FS.can = false; fsBtn(); addFeed && G && addFeed(`<span class="sys">Full screen isn't allowed in this window. Open the game in its own browser tab to use it.</span>`); } }); else fsLock(); } catch (e) { FS.want = false; } }
-function fsBtn() { const b = $("tFull"); if (!b) return; b.hidden = !(FS.can && document.body.classList.contains("tm")); b.textContent = isFull() ? "⤡" : "⛶"; b.title = isFull() ? "Leave full screen" : "Full screen"; }
+function fsBtn() { const b = $("tFull"); if (!b) return; b.hidden = !(FS.can && (document.body.classList.contains("tm") || !!(window.BDP && window.BDP.on && window.BDP.fs))); if (window.BDP) bdpFsPlace(b);   /* p615 */ b.textContent = isFull() ? "⤡" : "⛶"; b.title = isFull() ? "Leave full screen" : "Full screen"; if (window.BDP && window.BDP.on && !TM.on) b.title += " (F10)";   /* p615 */ }
 const fsChange = () => { if (!isFull() && FS.want) { FS.want = false; FS.auto = false; try { localStorage.setItem("kr-fsauto", "0"); } catch (e) {} } // left on purpose: stop asking on every tap
   fsBtn(); setTimeout(() => dispatchEvent(new Event("resize")), 120); };
 document.addEventListener("fullscreenchange", fsChange); document.addEventListener("webkitfullscreenchange", fsChange);
@@ -12621,11 +12665,67 @@ function touchTick(now) {
 }
 // ---- steady frame rate (Wild Rift keeps the frame rate over the looks): in touch mode, with Auto resolution already doing what it can,
 // four slow stretches in a row (2 s each, frames over 40 ms) step the graphics down for this session: shadows off, then lighter effects, then 30 fps
+// ---- p615: browser demo steady frame rate. On a PC browser the touch-only step-down below now has a
+// desktop ladder: three slow 2 s stretches in a row (median frame over 36 ms, so a 30 Hz screen never trips it), and only
+// once Auto resolution has done what it can, step one rung down; 30 s with room to spare puts it back. Any graphics choice
+// in Settings stops it and puts the shadow map and resolution floor back. It also holds supersampling to a pixel budget
+// until the PC shows it can do more, and shows a full screen button.
+const BDP = (() => { let v = null; try { v = localStorage.getItem("kr-bdp"); } catch (e) {}
+  return { on: v === "on" || (!!window.KK_DEMO && v !== "off"), fs: true, px: 3.7e6, slow: 36, ok: 22, fast: 17.5, wait: 15,
+    bad: 0, good: 0, quick: 0, lvl: 0, floor: 1, stop: false, full: false, hold: 0, did: [0, 0, 0, 0, 0], upT: [-1e9, -1e9, -1e9, -1e9, -1e9], fx0: 1,
+    top(x) { if (!this.on || this.full) return x; const a = (window.innerWidth || 0) * (window.innerHeight || 0); return a > 0 ? Math.max(Math.min(1, x), Math.min(x, Math.sqrt(this.px / a))) : x; },
+    user() { this.stop = true; this.bad = this.good = this.quick = 0; if (!this.lvl) return; this.lvl = 0; this.floor = 1; this.did = [0, 0, 0, 0, 0]; const g = window.__krGfx && window.__krGfx.bdp; if (g) { g.shadowMap(4096); g.floor(); } } }; })();
+window.BDP = BDP;
+// one rung down (d = 1) or back up (d = -1); returns what changed in words, or "" when that rung had nothing to do.
+// Gentlest first: the shadow map, then effects, then resolution, then shadows, then resolution again.
+function bdpRung(l, d) {
+  const g = window.__krGfx.bdp;
+  if (d > 0) {
+    if (l === 0 && g.map() > 2048) { g.shadowMap(2048); return "lighter shadows"; }
+    if (l === 1 && GFX.fx > .5) { BDP.fx0 = GFX.fx; GFX.fx = .5; return "lighter effects"; }
+    if (l === 2 && BDP.floor > .75) { BDP.floor = .75; g.floor(); return "lower resolution"; }
+    if (l === 3 && GFX.shadow) { GFX.shadow = false; window.__krGfx.shadows(false); return "shadows off"; }
+    if (l === 4 && BDP.floor > .6) { BDP.floor = .6; g.floor(); return "lower resolution"; }
+    return ""; }
+  if (l === 0) { g.shadowMap(4096); return "sharper shadows"; }
+  if (l === 1) { GFX.fx = BDP.fx0; return "full effects"; }
+  if (l === 2) { BDP.floor = 1; g.floor(); return "full resolution"; }
+  if (l === 3) { GFX.shadow = true; window.__krGfx.shadows(true); return "shadows on"; }
+  if (l === 4) { BDP.floor = .75; g.floor(); return "higher resolution"; }
+  return "";
+}
+// called once per 2 s stretch of a match on a PC browser, with that stretch's median frame time
+function bdpStep(med) {
+  if (!BDP.on || BDP.stop || (typeof KURA !== "undefined" && KURA)) return;
+  const g = window.__krGfx && window.__krGfx.bdp; if (!g) return;
+  BDP.good = med < BDP.ok ? BDP.good + 1 : 0; BDP.quick = med < BDP.fast ? BDP.quick + 1 : 0;
+  // room to spare for 30 s: put the last rung back (a rung that has to come down again within a minute stays down)
+  if (BDP.lvl > BDP.hold && BDP.good >= BDP.wait) { BDP.good = BDP.quick = 0;
+    while (BDP.lvl > BDP.hold) { const l = --BDP.lvl; if (!BDP.did[l]) continue; BDP.did[l] = 0; BDP.upT[l] = performance.now();
+      addFeed(`Graphics stepped back up (${bdpRung(l, -1)}): the game has room again.`); break; }
+    return; }
+  // a fast PC (60 fps for 30 s with nothing stepped down): lift the pixel budget, Auto resolution takes it from there
+  if (!BDP.lvl && !BDP.full && BDP.quick >= BDP.wait) { BDP.full = true; BDP.quick = 0; g.floor(); return; }
+  if (g.busy()) { BDP.bad = 0; return; }
+  BDP.bad = med > BDP.slow ? BDP.bad + 1 : 0; if (BDP.bad < 3) return; BDP.bad = 0;
+  let what = "";
+  while (!what && BDP.lvl < 5) { const l = BDP.lvl++; what = bdpRung(l, 1);
+    if (what) { BDP.did[l] = 1; if (performance.now() - BDP.upT[l] < 60000) BDP.hold = Math.max(BDP.hold, l + 1); } }
+  if (what) addFeed(`Graphics stepped down to keep the game above 30 fps (${what}). Settings can change it back.`);
+}
+function bdpFsPlace(b) { // a PC browser: a smaller button just left of the music button; touch keeps its own place
+  if (TM.on || !BDP.on) { b.style.right = b.style.top = b.style.width = b.style.height = b.style.fontSize = ""; return; }
+  b.style.width = b.style.height = "32px"; b.style.fontSize = "16px"; b.title = (isFull() ? "Leave full screen" : "Full screen") + " (F10)";
+  const m = $("musicBtn"), r = m && m.getClientRects().length ? m.getBoundingClientRect() : null;
+  b.style.right = r && r.width ? Math.round(window.innerWidth - r.left + 6) + "px" : ""; b.style.top = r && r.height ? Math.max(4, Math.round(r.top + (r.height - 32) / 2)) + "px" : "";
+}
+if (BDP.on) { setTimeout(() => { try { fsBtn(); } catch (e) {} }, 0); addEventListener("resize", () => { try { fsBtn(); } catch (e) {} }); setInterval(() => { try { fsBtn(); } catch (e) {} }, 1500); }
 const PERF = { ft: [], t: 0, bad: 0 };
 function perfGuard(now, dt) {
-  if (!TM.on || !G || G.over || G.paused || GFX.res !== "auto" || !$("codexO").hidden) { PERF.ft = []; PERF.t = now; return; }
+  if (!(TM.on || BDP.on && !BDP.stop) || !G || G.over || G.paused || GFX.res !== "auto" || !$("codexO").hidden || (!TM.on && typeof KKGate !== "undefined" && KKGate.on)) { PERF.ft = []; PERF.t = now; return; }   /* p615 */
   if (dt > 0 && dt < 1000) PERF.ft.push(dt); if (now - PERF.t < 2000) return; PERF.t = now;
   const a = PERF.ft.sort((x, y) => x - y), med = a[a.length >> 1]; PERF.ft = []; if (a.length < 8) return;
+  if (!TM.on) { bdpStep(med); return; }   /* p615 */
   PERF.bad = med > Math.max(40, (GFX.fps ? 1000 / GFX.fps : 16.7) * 1.35) ? PERF.bad + 1 : 0; if (PERF.bad < 4) return; PERF.bad = 0;
   let what = "";
   if (GFX.shadow) { GFX.shadow = false; if (window.__krGfx) window.__krGfx.shadows(false); what = "shadows off"; }
@@ -16834,6 +16934,8 @@ const Music = (() => {
     ng.gain.setValueAtTime(.0001, t); ng.gain.linearRampToValueAtTime(g * (shaku ? .55 : .2), t + .05); ng.gain.exponentialRampToValueAtTime(g * (shaku ? .16 : .05), t + .35); ng.gain.setValueAtTime(g * (shaku ? .16 : .05), t + Math.max(.36, dur)); ng.gain.exponentialRampToValueAtTime(.0001, t + dur + .3);
     n.connect(bf); bf.connect(ng); ng.connect(out); n.start(t, Math.random() * .5); n.stop(t + dur + .35); }
   const third = ch => ch[1] ? 4 : 3;
+  /* p653: the older village songs run 2 to 3 minutes (Jay 2026-12-13). LOOP653.set(0) gives them their old lengths */
+  const LOOP653 = window.LOOP653 = { on: 1, n: { "Raijin": 3, "Arashi": 2, "Hi no Ishi": 2, "Kaze no Sakyū": 2, "Yama no Ayumi": 2 }, set(v) { this.on = v ? 1 : 0; try { updBtn(); } catch (e) {} } };
   const SCORE_PIECES = [
   { k: "霞", name: "Kasumi", jp: "かすみ", key: "G minor", bpm: 112, bars: 32, wet: .42,
     desc: "Mist on the mountain road. A lone shakuhachi over a koto ostinato, then the strings take the melody and swell to one high point before the mist closes in again.",
@@ -17249,7 +17351,9 @@ const Music = (() => {
       const C = str => str.trim().split(/\s+/).map(c => [parseInt(c), /M$/.test(c) ? 1 : 0]);
       const LO = { flute: 24, shaku: 24, leadG: 24, synth: 24, koto: 24, piano: 24, strings: 24, oud: 12, horn: 12, brass: 12 };
       function mk(p) {
-        let at = 0; const secs = p.S.map(x => { const o = { ...x, at, ch: C(x.ch), mel: x.mel ? M(x.mel) : null, mel2: x.mel2 ? M(x.mel2) : null }; at += x.bars; return o; });
+        if (p.form653) { /* p653: build the short and the long order; LOOP653.on picks */ const A = mk({ ...p, form653: null }), B = mk({ ...p, form653: null, form: p.form653 }),
+            o = { ...A, step(s, bar, t, out, sd) { return (LOOP653.on ? B : A).step(s, bar, t, out, sd); } }; Object.defineProperty(o, "bars", { get: () => (LOOP653.on ? B : A).bars, enumerable: true }); return o; }
+          let at = 0; const secs = (p.form ? p.form.map(i => p.S[i]) /* p651 */ : p.S).map(x => { const o = { ...x, at, ch: C(x.ch), mel: x.mel ? M(x.mel) : null, mel2: x.mel2 ? M(x.mel2) : null }; at += x.bars; return o; });
         return { k: p.k, name: p.name, jp: p.jp, key: p.key, bpm: p.bpm, bars: at, wet: p.wet, gain: p.gain, desc: p.desc, insp: p.insp, inst: p.inst, audition: p.v,
           secs: secs.map(x => [x.at, x.n]),
           step(s, bar, t, o, sd) {
@@ -17322,7 +17426,7 @@ const Music = (() => {
           } };
       }
       return [
-        mk({ v: 0, k: "鳴", name: "Raimei", jp: "らいめい", key: "E minor", bpm: 140, root: 40, wet: .22, gain: .6,
+        mk({ v: 0, k: "鳴", name: "Raimei", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4], jp: "らいめい", key: "E minor", bpm: 140, root: 40, wet: .22, gain: .6,
           desc: "Thunder over the cloud village. Palm-muted guitars and a punk beat, a bright synth verse, then a lead guitar chorus doubled by brass.",
           insp: "The punk drive of Seishun Kyousoukyoku and the charging guitars of Haruka Kanata, with the synth lead of the Cloud's own theme.",
           inst: ["synth lead", "lead guitar", "rhythm guitar", "brass", "bass", "drum kit", "synth pluck", "pad"],
@@ -17334,7 +17438,7 @@ const Music = (() => {
               { n: "Static", bars: 4, ch: "0m 0m -4M -2M", comp: "pluck", bass: "sub", drums: "half", ext: ["pad"], riser: 1 },
               { n: "Chorus II", bars: 8, ch: "-4M -2M 0m 0m -4M -2M 3M 0m", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", dbl: "brass", ext: ["strings"],
                 mel: "0 15 6, 6 14 2, 8 12 4, 12 14 4 | 0 15 8, 8 17 8 | 0 19 6, 6 17 2, 8 15 4, 12 14 4 | 0 12 12, 12 14 4 | 0 15 6, 6 14 2, 8 12 4, 12 10 4 | 0 12 8, 8 14 8 | 0 15 4, 4 17 4, 8 19 4, 12 22 4 | 0 24 16" }] }),
-        mk({ v: 0, k: "雲", name: "Kumo no Ue", jp: "くものうえ", key: "C minor", bpm: 118, root: 36, wet: .3, gain: .6,
+        mk({ v: 0, k: "雲", name: "Kumo no Ue", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 3, 4], jp: "くものうえ", key: "C minor", bpm: 118, root: 36, wet: .3, gain: .6,
           desc: "Above the clouds. A heavy half-time groove under a shakuhachi, then the beat lifts and a wide synth lead and strings take over.",
           insp: "The heavy bass and steady 120 of the Naruto Main Theme, with the shakuhachi of its slow version and the Cloud's synths.",
           inst: ["shakuhachi", "synth lead", "strings", "guitar", "synth pluck", "pad", "bass", "drum kit"],
@@ -17346,7 +17450,7 @@ const Music = (() => {
               { n: "Drop", bars: 4, ch: "0m 0m 8M 7m", comp: "pluck", bass: "heavy", drums: "half", ext: ["pad"], riser: 1 },
               { n: "Lift II", bars: 8, ch: "8M 10M 0m 0m 8M 10M 7M 0m", comp: "power", bass: "eighth", drums: "rock", lead: "synth", dbl: "strings", ext: ["strings"],
                 mel: "0 15 4, 4 14 4, 8 12 8 | 0 14 4, 4 12 4, 8 10 8 | 0 12 6, 6 15 2, 8 19 8 | 0 17 12, 12 15 4 | 0 15 4, 4 14 4, 8 12 8 | 0 14 4, 4 15 4, 8 17 8 | 0 19 6, 6 17 2, 8 14 4, 12 11 4 | 0 12 16" }] }),
-        mk({ v: 1, k: "雨", name: "Kirisame", jp: "きりさめ", key: "G minor", bpm: 76, root: 43, wet: .5, gain: .7,
+        mk({ v: 1, k: "雨", name: "Kirisame", form653: [0, 1, 2, 3, 2, 3, 4], jp: "きりさめ", key: "G minor", bpm: 76, root: 43, wet: .5, gain: .7,
           desc: "Drizzle in the mist. No drums: rain, a koto ostinato and a lone shakuhachi, strings that rise once over a harp and fall back into the rain.",
           insp: "The slow version of the Naruto Main Theme (its pace and no drums) and the single build and fade of Yamagasumi, with the Mist's koto and rain.",
           inst: ["shakuhachi", "koto", "strings", "harp", "pad", "drone", "rain"],
@@ -17358,7 +17462,7 @@ const Music = (() => {
               { n: "Shakuhachi II", bars: 8, ch: "0m -2M -4M 7M", comp: "koto", bass: "sub", lead: "shaku", ext: ["pad", "rain"], mel2: "0 10 16 | 0 9 16 | 0 7 16 | 0 6 16",
                 mel: "0 7 6, 6 8 2, 8 7 8 | 0 5 6, 6 3 2, 8 2 8 | 0 3 4, 4 5 4, 8 7 8 | 0 2 4, 4 -1 4, 8 2 8 | 0 7 6, 6 10 2, 8 12 8 | 0 10 6, 6 8 2, 8 7 8 | 0 8 4, 4 7 4, 8 5 4, 12 3 4 | 0 2 16" },
               { n: "Fade", bars: 4, ch: "0m -4M 0m 0m", comp: "koto", ext: ["drone", "pad", "rain"], lv: .55 }] }),
-        mk({ v: 1, k: "刃", name: "Kiri no Yaiba", jp: "きりのやいば", key: "G minor", bpm: 128, root: 43, wet: .32, gain: .6,
+        mk({ v: 1, k: "刃", name: "Kiri no Yaiba", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 3, 4], jp: "きりのやいば", key: "G minor", bpm: 128, root: 43, wet: .32, gain: .6,
           desc: "A blade in the mist. Driving string ostinatos and taiko under a koto and shakuhachi line, a brass and strings climb, and a still moment of rain before the last charge.",
           insp: "The string ostinatos and relentless drive of Experienced Many Battles, with the drum kit of Departure to the Front Lines and the Mist's koto.",
           inst: ["koto", "shakuhachi", "brass", "strings", "taiko", "shime", "drum kit", "bass", "gong", "rain"],
@@ -17371,7 +17475,7 @@ const Music = (() => {
                 mel: "0 7 8, 8 5 8 | 0 3 16 | 0 2 8, 8 3 8 | 0 7 16" },
               { n: "Charge II", bars: 8, ch: "3M -2M 0m 0m 3M -2M 7M 0m", comp: "spic", bass: "eighth", drums: "bandtaiko", lead: "brass", dbl: "strings", ext: ["strings"],
                 mel: "0 15 8, 8 14 4, 12 12 4 | 0 14 12, 12 10 4 | 0 12 6, 6 10 2, 8 12 4, 12 14 4 | 0 15 16 | 0 15 6, 6 17 2, 8 19 8 | 0 17 6, 6 15 2, 8 14 8 | 0 14 4, 4 15 4, 8 14 4, 12 11 4 | 0 12 16" }] }),
-        mk({ v: 2, k: "葉", name: "Konoha no Kaze", jp: "このはのかぜ", key: "A minor", bpm: 117, root: 45, wet: .3, gain: .65,
+        mk({ v: 2, k: "葉", name: "Konoha no Kaze", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 3, 4], jp: "このはのかぜ", key: "A minor", bpm: 117, root: 45, wet: .3, gain: .65,
           desc: "Wind through the leaves. Warm nylon guitar, a flute verse that walks the village streets, and a chorus that lifts with strings and an easy band.",
           insp: "The warm acoustic guitar and gentle lift of Wind by Akeboshi, with the flute and taiko colors of the Leaf's own theme.",
           inst: ["flute", "nylon guitar", "piano", "strings", "pad", "bass", "drum kit", "taiko"],
@@ -17384,7 +17488,7 @@ const Music = (() => {
                 mel: "0 12 4, 4 10 4, 8 8 8 | 0 7 4, 4 8 4, 8 10 8 | 0 12 4, 4 15 4, 8 14 8 | 0 11 16" },
               { n: "Chorus II", bars: 8, ch: "-4M 3M -2M 0m -4M 3M -2M 0m", comp: "strum", bass: "walk", drums: "rock", lead: "flute", dbl: "strings", ext: ["strings"],
                 mel: "0 12 6, 6 10 2, 8 8 8 | 0 7 6, 6 8 2, 8 10 8 | 0 10 6, 6 8 2, 8 7 4, 12 5 4 | 0 7 16 | 0 12 6, 6 14 2, 8 15 8 | 0 14 6, 6 12 2, 8 10 8 | 0 10 4, 4 8 4, 8 7 4, 12 3 4 | 0 0 16" }] }),
-        mk({ v: 2, k: "心", name: "Hi no Kokoro", jp: "ひのこころ", key: "D major", bpm: 150, root: 38, wet: .25, gain: .55,
+        mk({ v: 2, k: "心", name: "Hi no Kokoro", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4], jp: "ひのこころ", key: "D major", bpm: 150, root: 38, wet: .25, gain: .55,
           desc: "The Will of Fire at full stride. A brass call, a lead guitar verse over a rock band, a big chorus doubled by brass, and a taiko break with flute and koto.",
           insp: "The rock band with strings and the forward drive of Departure to the Front Lines, the bright chorus of Haruka Kanata, and the Leaf's flute and taiko.",
           inst: ["lead guitar", "brass", "rhythm guitar", "strings", "flute", "koto", "bass", "drum kit", "taiko", "shime"],
@@ -17398,7 +17502,7 @@ const Music = (() => {
                 mel: "0 9 8, 8 7 8 | 0 4 16 | 0 5 8, 8 7 8 | 0 11 16" },
               { n: "Chorus II", bars: 8, ch: "5M 7M 0M 9m 5M 7M 0M 0M", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", dbl: "brass", ext: ["strings"],
                 mel: "0 12 6, 6 11 2, 8 9 8 | 0 11 6, 6 12 2, 8 14 8 | 0 16 6, 6 14 2, 8 12 4, 12 11 4 | 0 9 16 | 0 12 6, 6 14 2, 8 16 8 | 0 14 6, 6 16 2, 8 19 8 | 0 19 4, 4 16 4, 8 14 4, 12 11 4 | 0 12 16" }] }),
-        mk({ v: 3, k: "月", name: "Sabaku no Tsuki", jp: "さばくのつき", key: "A minor", bpm: 80, root: 45, wet: .4, gain: .7,
+        mk({ v: 3, k: "月", name: "Sabaku no Tsuki", form653: [0, 1, 2, 3, 2, 3, 4], jp: "さばくのつき", key: "A minor", bpm: 80, root: 45, wet: .4, gain: .7,
           desc: "The moon over the desert. Night wind, an oud over piano and soft darbuka, strings that rise in the cold air, then the oud again with a flute above it.",
           insp: "The slow pace and piano and strings of Homecoming and the gentle lift of Wind by Akeboshi, with the oud and darbuka of the Sand's own theme.",
           inst: ["oud", "piano", "strings", "flute", "harp", "nylon guitar", "darbuka", "bass", "drone", "wind"],
@@ -17410,7 +17514,7 @@ const Music = (() => {
               { n: "Oud II", bars: 8, ch: "0m 0m -4M 7M", comp: "nylon", bass: "root", drums: "darb", lead: "oud", dbl: "flute",
                 mel: "0 12 2, 2 11 2, 4 12 4, 8 8 4, 12 7 4 | 0 5 4, 4 7 2, 6 8 2, 8 7 8 | 0 8 2, 2 7 2, 4 5 4, 8 3 4, 12 5 4 | 0 4 4, 4 5 2, 6 4 2, 8 2 4, 12 -1 4" },
               { n: "Dawn", bars: 4, ch: "0m -4M 7M 0m", comp: "harp", ext: ["wind", "drone", "pad"], lv: .6 }] }),
-        mk({ v: 3, k: "塵", name: "Sajin", jp: "さじん", key: "D phrygian", bpm: 136, root: 38, wet: .26, gain: .58,
+        mk({ v: 3, k: "塵", name: "Sajin", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4], jp: "さじん", key: "D phrygian", bpm: 136, root: 38, wet: .26, gain: .58,
           desc: "A sandstorm. Darbuka and a drone, then guitars and a punk beat drive an oud melody, and an overdriven lead with brass howls over the dunes.",
           insp: "The fast eighth-note drive of Seishun Kyousoukyoku and the guitars of Haruka Kanata, in the Sand's desert scale with its oud and darbuka.",
           inst: ["oud", "flute", "lead guitar", "brass", "rhythm guitar", "nylon guitar", "strings", "darbuka", "drum kit", "bass", "drone"],
@@ -17423,7 +17527,7 @@ const Music = (() => {
                 mel: "0 0 2, 2 1 2, 4 4 2, 6 5 2, 8 7 4, 12 5 4 | 0 4 2, 2 5 2, 4 4 2, 6 1 2, 8 0 8" },
               { n: "Storm II", bars: 8, ch: "1M 0M -2m 0M 1M 0M 1M 0M", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", dbl: "brass", ext: ["strings"],
                 mel: "0 13 6, 6 12 2, 8 10 8 | 0 12 6, 6 10 2, 8 8 8 | 0 7 4, 4 8 4, 8 10 4, 12 12 4 | 0 13 12, 12 12 4 | 0 13 6, 6 16 2, 8 17 8 | 0 16 6, 6 13 2, 8 12 8 | 0 13 4, 4 12 4, 8 13 4, 12 16 4 | 0 12 16" }] }),
-        mk({ v: 4, k: "剛", name: "Kongō", jp: "こんごう", key: "E minor", bpm: 96, root: 40, wet: .26, gain: .55,
+        mk({ v: 4, k: "剛", name: "Kongō", form653: [0, 1, 2, 3, 4, 1, 2, 3, 4], jp: "こんごう", key: "E minor", bpm: 96, root: 40, wet: .26, gain: .55,
           desc: "Unbreakable stone. Odaiko and a gong under a drone, then horns over a heavy bass and taiko groove, a lead guitar peak with brass, and a shakuhachi at rest.",
           insp: "The heavy bass and weight of the Naruto Main Theme, with the horns, odaiko and gong of the Stone's own themes.",
           inst: ["horns", "lead guitar", "brass", "guitar", "strings", "shakuhachi", "koto", "bass", "drum kit", "taiko", "odaiko", "gong"],
@@ -17436,7 +17540,7 @@ const Music = (() => {
                 mel: "0 7 8, 8 5 8 | 0 3 16 | 0 5 8, 8 7 8 | 0 11 16" },
               { n: "Peak II", bars: 8, ch: "-4M -2M 0m 0m -4M -2M 7M 0m", comp: "power", bass: "heavy", drums: "bandtaiko", lead: "leadG", dbl: "brass", ext: ["strings", "odaiko"],
                 mel: "0 12 6, 6 10 2, 8 8 8 | 0 10 6, 6 12 2, 8 14 8 | 0 15 8, 8 14 4, 12 12 4 | 0 7 16 | 0 12 6, 6 14 2, 8 15 8 | 0 17 6, 6 15 2, 8 14 8 | 0 15 4, 4 14 4, 8 11 4, 12 14 4 | 0 12 16" }] }),
-        mk({ v: 4, k: "息", name: "Daichi no Ibuki", jp: "だいちのいぶき", key: "D minor", bpm: 108, root: 38, wet: .32, gain: .6,
+        mk({ v: 4, k: "息", name: "Daichi no Ibuki", form653: [0, 1, 2, 3, 1, 2, 3, 2, 3, 4], jp: "だいちのいぶき", key: "D minor", bpm: 108, root: 38, wet: .32, gain: .6,
           desc: "The breath of the earth. Koto and wind at dawn, a horn march over taiko and string ostinatos, a long climb with brass and strings to a guitar summit, and dusk.",
           insp: "The one long build and fade of Yamagasumi and the string ostinatos of Experienced Many Battles, with the Stone's horns and war march.",
           inst: ["horns", "brass", "strings", "lead guitar", "guitar", "shakuhachi", "koto", "bass", "taiko", "drum kit", "odaiko", "wind"],
@@ -17448,7 +17552,114 @@ const Music = (() => {
               { n: "Summit", bars: 8, ch: "-4M -2M 0m 3M -4M -2M 7M 7M", comp: "power", bass: "eighth", drums: "bandtaiko", lead: "leadG", dbl: "brass", ext: ["strings", "odaiko"],
                 mel: "0 10 6, 6 12 2, 8 14 8 | 0 12 6, 6 10 2, 8 7 8 | 0 5 6, 6 7 2, 8 8 4, 12 10 4 | 0 12 16 | 0 10 6, 6 12 2, 8 14 8 | 0 15 6, 6 14 2, 8 12 8 | 0 13 6, 6 12 2, 8 10 4, 12 13 4 | 0 14 16" },
               { n: "Dusk", bars: 4, ch: "0m -4M 0m 0m", comp: "koto", lead: "shaku", ext: ["pad", "wind"], lv: .7,
-                mel: "0 7 8, 8 5 8 | 0 3 8, 8 2 8 | 0 0 16 | " }] })
+                mel: "0 7 8, 8 5 8 | 0 3 8, 8 2 8 | 0 0 16 | " }] }),
+        // ---- p651 (Audio thread, 2026-12-12): one new song for each village, in the same section recipes
+        mk({ v: 2, k: "絆", name: "Kizuna", jp: "きずな", key: "G major", bpm: 104, root: 43, wet: .32, gain: .62, form: [0, 1, 2, 3, 4, 1, 2, 3, 4, 5],
+          desc: "Bonds. A warm nylon guitar at dawn, a flute verse through the streets, a chorus that opens with strings and an easy band, a quiet Will of Fire bridge and a last chorus on brass.",
+          insp: "The warm major-key lift of the Leaf's own songs, written as a hopeful march home.",
+          inst: ["flute", "shakuhachi", "nylon guitar", "strings", "brass", "piano", "pad", "bass", "drum kit", "taiko", "odaiko"],
+          S: [{ n: "Dawn", bars: 4, ch: "0M 7M 9m 5M", comp: "nylon", lead: "shaku", ext: ["pad"], lv: .7,
+                mel: "0 19 10, 10 16 2, 12 14 2, 14 12 2 | 0 14 10, 10 12 2, 12 14 2, 14 16 2 | 0 16 10, 10 14 2, 12 16 2, 14 19 2 | 0 21 16" },
+              { n: "Verse", bars: 8, ch: "0M 7M 9m 5M 0M 7M 5M 7M", comp: "nylon", bass: "root", drums: "soft", lead: "flute",
+                mel: "0 16 10, 10 14 2, 12 16 2, 14 19 2 | 0 23 10, 10 21 2, 12 19 2, 14 14 2 | 0 16 10, 10 14 2, 12 16 2, 14 19 2 | 0 21 8, 8 19 4, 12 16 4 | 0 19 10, 10 21 2, 12 19 2, 14 16 2 | 0 14 10, 10 16 2, 12 14 2, 14 11 2 | 0 12 4, 4 16 4, 8 17 4, 12 21 4 | 0 19 12, 12 14 4" },
+              { n: "Chorus", bars: 8, ch: "5M 7M 4m 9m 5M 7M 0M 0M", comp: "strum", bass: "walk", drums: "rock", lead: "flute", oct: -12, dbl: "strings", ext: ["strings"],
+                mel: "0 12 6, 6 21 6, 12 19 4 | 0 19 6, 6 23 6, 12 21 4 | 0 23 6, 6 19 6, 12 16 4 | 0 21 12, 12 19 2, 14 21 2 | 0 24 6, 6 21 6, 12 19 4 | 0 23 6, 6 19 6, 12 21 4 | 0 19 10, 10 16 2, 12 14 2, 14 12 2 | 0 12 16" },
+              { n: "Will of Fire", bars: 4, ch: "9m 5M 0M 7M", comp: "piano", drums: "soft", lead: "shaku", ext: ["pad"], riser: 1, lv: 1.5,
+                mel: "0 16 10, 10 19 2, 12 21 2, 14 19 2 | 0 21 10, 10 19 2, 12 17 2, 14 16 2 | 0 16 10, 10 14 2, 12 12 2, 14 14 2 | 0 14 16" },
+              { n: "Chorus II", bars: 8, ch: "5M 7M 4m 9m 5M 7M 0M 0M", comp: "strum", bass: "walk", drums: "bandtaiko", lead: "brass", dbl: "strings", ext: ["strings", "odaiko"],
+                mel: "0 12 6, 6 21 6, 12 19 4 | 0 19 6, 6 23 6, 12 21 4 | 0 23 6, 6 19 6, 12 16 4 | 0 21 12, 12 19 2, 14 21 2 | 0 24 6, 6 21 6, 12 19 4 | 0 23 6, 6 19 6, 12 21 4 | 0 19 6, 6 21 6, 12 24 4 | 0 24 16" },
+              { n: "Embers", bars: 4, ch: "0M 5M 0M 0M", comp: "nylon", lead: "flute", ext: ["pad"], lv: .6,
+                mel: "0 19 10, 10 16 2, 12 14 2, 14 12 2 | 0 21 10, 10 19 2, 12 16 2, 14 14 2 | 0 12 16 | " }] }),
+        mk({ v: 0, k: "雷", name: "Ikazuchi", jp: "いかずち", key: "F# minor", bpm: 168, root: 42, wet: .2, gain: .58, form: [0, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 4, 5],
+          desc: "The thunder god's dance. Taiko and strings gather the storm, a fast koto line strikes over a rock and taiko band, a synth and brass chorus, the still eye of the storm, and it breaks again on lead guitar.",
+          insp: "The speed and drums of the Cloud's own theme pushed to a sprint, with the koto running like lightning.",
+          inst: ["koto", "synth lead", "lead guitar", "brass", "strings", "guitar", "shakuhachi", "bass", "drum kit", "taiko", "gong", "wind"],
+          S: [{ n: "Storm Gathers", bars: 4, ch: "0m 0m -4M -2M", comp: "spic", bass: "sub", drums: "taiko", ext: ["gong"], riser: 1 },
+              { n: "Lightning", bars: 8, ch: "0m -4M -2M 0m 0m -4M 5m 7m", comp: "power", bass: "eighth", drums: "bandtaiko", lead: "koto",
+                mel: "0 12 3, 3 12 3, 6 7 2, 8 12 3, 11 15 3, 14 12 2 | 0 12 3, 3 12 3, 6 8 2, 8 12 3, 11 15 3, 14 20 2 | 0 14 3, 3 14 3, 6 10 2, 8 14 3, 11 17 3, 14 22 2 | 0 19 3, 3 15 3, 6 12 2, 8 19 8 | 0 19 3, 3 19 3, 6 15 2, 8 19 3, 11 22 3, 14 19 2 | 0 20 3, 3 20 3, 6 15 2, 8 20 3, 11 24 3, 14 20 2 | 0 17 3, 3 20 3, 6 24 2, 8 20 3, 11 17 3, 14 12 2 | 0 14 3, 3 19 3, 6 22 2, 8 19 8" },
+              { n: "Raijin", bars: 8, ch: "-4M -2M 0m 0m -4M -2M 3M 7M", comp: "power", bass: "heavy", drums: "punk", lead: "synth", dbl: "brass", ext: ["strings"],
+                mel: "0 8 1, 1 12 1, 2 15 1, 3 20 1, 4 24 8, 12 22 4 | 0 10 1, 1 14 1, 2 17 1, 3 19 1, 4 22 8, 12 19 4 | 0 7 1, 1 12 1, 2 15 1, 3 17 1, 4 19 12 | 4 19 4, 8 15 4, 12 12 4 | 0 8 1, 1 12 1, 2 15 1, 3 20 1, 4 24 8, 12 22 4 | 0 10 1, 1 14 1, 2 17 1, 3 19 1, 4 22 8, 12 19 4 | 0 10 1, 1 12 1, 2 15 1, 3 19 1, 4 22 8, 12 24 4 | 0 19 4, 4 23 12" },
+              { n: "Eye of the Storm", bars: 4, ch: "0m -4M -4M 7M", comp: "pluck", bass: "sub", drums: "half", lead: "shaku", ext: ["pad", "wind"], riser: 1,
+                mel: "0 19 12, 12 15 4 | 0 20 16 | 0 15 3, 3 20 3, 6 24 10 | 0 23 16" },
+              { n: "Lightning II", bars: 8, ch: "0m -4M -2M 0m 0m -4M 5m 7m", comp: "power", bass: "eighth", drums: "bandtaiko", lead: "koto", dbl: "shaku",
+                mel: "0 19 3, 3 19 3, 6 15 2, 8 19 3, 11 22 3, 14 24 2 | 0 24 3, 3 20 3, 6 15 2, 8 20 3, 11 15 3, 14 12 2 | 0 22 3, 3 17 3, 6 14 2, 8 17 3, 11 22 3, 14 17 2 | 0 19 3, 3 15 3, 6 12 2, 8 19 8 | 0 12 3, 3 12 3, 6 7 2, 8 12 3, 11 15 3, 14 19 2 | 0 20 3, 3 20 3, 6 15 2, 8 20 3, 11 24 3, 14 20 2 | 0 17 3, 3 20 3, 6 24 2, 8 20 3, 11 17 3, 14 12 2 | 0 14 3, 3 19 3, 6 22 2, 8 19 8" },
+              { n: "Raijin II", bars: 8, ch: "-4M -2M 0m 0m -4M -2M 7M 0m", comp: "power", bass: "heavy", drums: "punk", lead: "leadG", dbl: "brass", ext: ["strings"],
+                mel: "0 8 1, 1 12 1, 2 15 1, 3 20 1, 4 24 8, 12 22 4 | 0 10 1, 1 14 1, 2 17 1, 3 19 1, 4 22 8, 12 19 4 | 0 7 1, 1 12 1, 2 15 1, 3 17 1, 4 19 12 | 4 19 4, 8 15 4, 12 12 4 | 0 8 1, 1 12 1, 2 15 1, 3 20 1, 4 24 8, 12 22 4 | 0 10 1, 1 14 1, 2 17 1, 3 19 1, 4 22 8, 12 19 4 | 0 7 1, 1 11 1, 2 14 1, 3 19 1, 4 23 12 | 0 24 16" }] }),
+        mk({ v: 1, k: "霧", name: "Muon no Kiri", jp: "むおんのきり", key: "D in-sen", bpm: 88, root: 38, wet: .48, gain: .66, form: [0, 1, 2, 3, 4, 1, 4, 5],
+          desc: "The silent mist. Rain and a low drone, a shakuhachi stalking over a half-time beat and a koto ostinato, a blade of strings and koto, one held breath of silence, and the mist closes in.",
+          insp: "The Silent Killing: the in-sen scale of the Mist's koto pieces over a slow, heavy beat that never hurries.",
+          inst: ["shakuhachi", "koto", "strings", "brass", "pad", "drone", "bass", "drum kit", "odaiko", "rain"],
+          S: [{ n: "Fog", bars: 4, ch: "0m 0m 1M 0m", comp: "koto", ext: ["rain", "drone", "pad"], lv: 1 },
+              { n: "Stalk", bars: 8, ch: "0m 1M 0m -4M", comp: "koto", bass: "sub", drums: "trap", lead: "shaku", ext: ["drone"],
+                mel: "2 19 2, 4 12 12 | 8 13 2, 10 17 2, 12 13 4 | 0 22 1, 1 19 15 | 2 17 2, 4 12 4, 12 10 2, 14 12 2" },
+              { n: "Blade", bars: 8, ch: "-4M 1M 0m 1M -4M 1M 7M 0m", comp: "spic", bass: "heavy", drums: "half", lead: "koto", dbl: "shaku", ext: ["strings"],
+                mel: "0 22 1, 1 19 1, 2 12 6, 12 17 2, 14 19 2 | 0 19 1, 1 17 1, 2 13 6, 12 17 2, 14 13 2 | 0 22 1, 1 19 1, 2 12 6, 12 10 2, 14 12 2 | 2 17 2, 4 13 12 | 0 22 1, 1 19 1, 2 24 6, 12 22 2, 14 24 2 | 0 25 1, 1 22 1, 2 17 6, 12 13 2, 14 17 2 | 0 24 1, 1 22 1, 2 19 14 | 2 17 2, 4 12 12" },
+              { n: "Silence", bars: 4, ch: "0m 0m 1M 0m", comp: "koto", lead: "shaku", ext: ["rain", "pad"], riser: 1,
+                mel: "0 12 16 | 8 19 8 | 0 17 1, 1 13 15 | 4 12 12" },
+              { n: "Blade II", bars: 8, ch: "-4M 1M 0m 1M -4M 1M 7M 0m", comp: "spic", bass: "heavy", drums: "trap", lead: "koto", dbl: "brass", ext: ["strings", "odaiko"],
+                mel: "0 12 1, 1 17 1, 2 24 6, 12 19 2, 14 17 2 | 0 13 1, 1 17 1, 2 25 6, 12 22 2, 14 17 2 | 0 12 1, 1 19 1, 2 24 6, 12 22 2, 14 19 2 | 2 17 2, 4 13 12 | 0 22 1, 1 19 1, 2 24 6, 12 22 2, 14 24 2 | 0 25 1, 1 22 1, 2 17 6, 12 13 2, 14 17 2 | 0 24 1, 1 22 1, 2 19 14 | 0 12 16" },
+              { n: "Fog II", bars: 4, ch: "0m 1M 0m 0m", comp: "koto", ext: ["rain", "drone", "pad"], lv: .8 }] }),
+        mk({ v: 3, k: "憶", name: "Suna no Kioku", jp: "すなのきおく", key: "E phrygian dominant", bpm: 104, root: 40, wet: .3, gain: .6, form: [0, 1, 2, 3, 4, 1, 2, 3, 4, 5],
+          desc: "Memories in the sand. An oud alone in the heat haze, a caravan rhythm on darbuka and guitar, a sandstorm of brass and strings, a still oasis, and the storm once more on lead guitar.",
+          insp: "The desert scale and darbuka of the Sand's own theme, with the long ostinatos of the war pieces.",
+          inst: ["oud", "nylon guitar", "brass", "strings", "lead guitar", "shakuhachi", "harp", "drone", "bass", "darbuka", "odaiko", "wind"],
+          S: [{ n: "Mirage", bars: 4, ch: "0M 0M 1M 0M", comp: "harp", lead: "oud", dbl: "shaku", ext: ["wind", "drone"], lv: .8,
+                mel: "0 12 1, 1 13 1, 2 12 2, 4 16 4, 8 19 8 | 0 19 1, 1 20 1, 2 19 2, 4 17 4, 8 16 8 | 0 17 1, 1 20 1, 2 17 2, 4 13 4, 8 20 8 | 0 16 1, 1 17 1, 2 16 2, 4 13 4, 8 12 8" },
+              { n: "Caravan", bars: 8, ch: "0M 1M 0M -2m 0M 1M -4M 0M", comp: "nylon", bass: "root", drums: "darb", lead: "oud", ext: ["drone"],
+                mel: "0 12 2, 2 16 2, 4 17 1, 5 16 1, 6 13 2, 8 12 4, 12 19 4 | 0 20 2, 2 17 2, 4 20 1, 5 22 1, 6 20 2, 8 17 4, 12 13 4 | 0 19 2, 2 16 2, 4 19 1, 5 20 1, 6 19 2, 8 16 4, 12 12 4 | 0 13 2, 2 17 2, 4 22 1, 5 20 1, 6 17 2, 8 13 8 | 0 12 2, 2 16 2, 4 17 1, 5 16 1, 6 13 2, 8 12 4, 12 19 4 | 0 20 2, 2 24 2, 4 25 1, 5 24 1, 6 20 2, 8 17 4, 12 20 4 | 0 24 2, 2 20 2, 4 22 1, 5 20 1, 6 19 2, 8 20 4, 12 24 4 | 0 19 2, 2 17 2, 4 16 1, 5 17 1, 6 16 2, 8 12 8" },
+              { n: "Sandstorm", bars: 8, ch: "1M 0M -2m 0M 1M 0M -4M 0M", comp: "spic", bass: "heavy", drums: "darb", lead: "brass", dbl: "strings", ext: ["strings", "odaiko"],
+                mel: "0 20 1, 1 22 1, 2 20 6, 8 17 8 | 0 19 1, 1 20 1, 2 19 6, 8 16 8 | 0 17 1, 1 20 1, 2 22 6, 8 25 8 | 0 24 1, 1 25 1, 2 24 14 | 0 22 1, 1 24 1, 2 25 6, 8 20 8 | 0 19 1, 1 20 1, 2 19 6, 8 16 8 | 0 20 1, 1 22 1, 2 24 6, 8 20 8 | 0 16 1, 1 17 1, 2 16 6, 8 12 8" },
+              { n: "Oasis", bars: 4, ch: "-2m 1M -2m 0M", comp: "harp", drums: "soft", lead: "shaku", ext: ["pad"], riser: 1, lv: 1.5,
+                mel: "0 17 12, 12 20 1, 13 22 1, 14 20 2 | 0 17 12, 12 13 1, 13 17 1, 14 20 2 | 0 22 12, 12 20 1, 13 17 1, 14 13 2 | 0 12 16" },
+              { n: "Sandstorm II", bars: 8, ch: "1M 0M -2m 0M 1M 0M -4M 0M", comp: "power", bass: "heavy", drums: "bandtaiko", lead: "leadG", dbl: "brass", ext: ["strings"],
+                mel: "0 20 1, 1 22 1, 2 20 6, 8 17 2, 10 20 2, 12 25 4 | 0 24 1, 1 25 1, 2 24 6, 8 19 2, 10 16 2, 12 12 4 | 0 17 1, 1 20 1, 2 22 6, 8 20 2, 10 22 2, 12 25 4 | 0 24 1, 1 25 1, 2 24 14 | 0 22 1, 1 24 1, 2 25 6, 8 24 2, 10 22 2, 12 20 4 | 0 19 1, 1 20 1, 2 19 6, 8 16 2, 10 19 2, 12 24 4 | 0 20 1, 1 22 1, 2 24 6, 8 22 2, 10 20 2, 12 22 4 | 0 16 1, 1 17 1, 2 16 6, 8 12 8" },
+              { n: "Mirage II", bars: 4, ch: "0M 1M 0M 0M", comp: "harp", lead: "oud", dbl: "shaku", ext: ["wind", "drone"], lv: .7,
+                mel: "0 12 1, 1 13 1, 2 12 2, 4 16 4, 8 19 8 | 0 20 1, 1 22 1, 2 20 2, 4 17 4, 8 13 8 | 0 16 1, 1 17 1, 2 16 2, 4 13 4, 8 12 8 | " }] }),
+        mk({ v: 1, k: "刀", name: "Shinobigatana", jp: "しのびがたな", key: "E minor", bpm: 152, root: 40, wet: .3, gain: .58, form: [0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 5],
+          desc: "The seven swords. Taiko and a gong as the blades are drawn, a fast string line over a driving band, a brass war cry, a moment of still water, and the last charge on lead guitar.",
+          insp: "The Seven Ninja Swordsmen of the Mist: the string ostinatos of the war pieces at a sprint.",
+          inst: ["strings", "brass", "lead guitar", "guitar", "shakuhachi", "koto", "bass", "drum kit", "taiko", "odaiko", "gong", "rain"],
+          S: [{ n: "Unsheathed", bars: 4, ch: "0m 0m -2M -4M", comp: "spic", bass: "sub", drums: "taiko", ext: ["gong"], riser: 1 },
+              { n: "Seven", bars: 8, ch: "0m -4M -2M 0m 0m -4M -2M 7M", comp: "spic", bass: "eighth", drums: "bandtaiko", lead: "strings", oct: -12, dbl: "flute",
+                mel: "0 12 2, 2 12 1, 3 12 1, 4 15 2, 6 15 1, 7 15 1, 8 19 4, 12 24 4 | 0 20 2, 2 20 1, 3 20 1, 4 15 2, 6 15 1, 7 15 1, 8 12 4, 12 20 4 | 0 22 2, 2 22 1, 3 22 1, 4 17 2, 6 17 1, 7 17 1, 8 14 4, 12 22 4 | 0 19 2, 2 19 1, 3 19 1, 4 15 2, 6 15 1, 7 15 1, 8 12 8 | 0 12 2, 2 12 1, 3 12 1, 4 19 2, 6 19 1, 7 19 1, 8 24 4, 12 27 4 | 0 24 2, 2 24 1, 3 24 1, 4 20 2, 6 20 1, 7 20 1, 8 15 4, 12 20 4 | 0 22 2, 2 22 1, 3 22 1, 4 26 2, 6 26 1, 7 26 1, 8 22 4, 12 17 4 | 0 23 2, 2 23 1, 3 23 1, 4 19 2, 6 19 1, 7 19 1, 8 23 8" },
+              { n: "Bloody Mist", bars: 8, ch: "0m -2M -4M 7M 0m -2M -4M 7M", comp: "power", bass: "eighth", drums: "punk", lead: "brass", dbl: "strings", ext: ["strings", "odaiko"],
+                mel: "0 24 8, 8 19 2, 10 19 1, 11 19 1, 12 15 4 | 0 22 8, 8 17 2, 10 17 1, 11 17 1, 12 14 4 | 0 20 8, 8 15 2, 10 15 1, 11 15 1, 12 12 4 | 0 11 8, 8 14 2, 10 14 1, 11 14 1, 12 19 4 | 0 24 8, 8 27 2, 10 27 1, 11 27 1, 12 24 4 | 0 26 8, 8 22 2, 10 22 1, 11 22 1, 12 17 4 | 0 24 8, 8 20 2, 10 20 1, 11 20 1, 12 15 4 | 0 23 16" },
+              { n: "Still Water", bars: 4, ch: "0m -4M 0m 7M", comp: "koto", drums: "soft", lead: "shaku", ext: ["rain", "pad"], riser: 1, lv: 1.5,
+                mel: "0 19 12, 12 22 4 | 0 20 16 | 0 15 12, 12 14 4 | 0 11 16" },
+              { n: "Bloody Mist II", bars: 8, ch: "0m -2M -4M 7M 0m -2M 7M 0m", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", oct: -12, dbl: "brass", ext: ["strings", "odaiko"],
+                mel: "0 24 8, 8 19 2, 10 19 1, 11 19 1, 12 15 4 | 0 22 8, 8 17 2, 10 17 1, 11 17 1, 12 14 4 | 0 20 8, 8 15 2, 10 15 1, 11 15 1, 12 12 4 | 0 11 8, 8 14 2, 10 14 1, 11 14 1, 12 19 4 | 0 24 8, 8 27 2, 10 27 1, 11 27 1, 12 24 4 | 0 26 8, 8 22 2, 10 22 1, 11 22 1, 12 17 4 | 0 23 8, 8 19 2, 10 19 1, 11 19 1, 12 23 4 | 0 24 16" },
+              { n: "Sheathed", bars: 4, ch: "0m -4M 0m 0m", comp: "koto", lead: "shaku", ext: ["rain", "drone"], lv: .9,
+                mel: "0 12 2, 2 12 1, 3 12 1, 4 15 12 | 0 20 2, 2 20 1, 3 20 1, 4 15 12 | 0 12 16 | " }] }),
+        mk({ v: 2, k: "旋", name: "Konoha Senpū", jp: "このはせんぷう", key: "E minor", bpm: 164, root: 40, wet: .24, gain: .58, form: [0, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 4, 5],
+          desc: "The Leaf Whirlwind. Guitars count it in, a flute sprints over a punk beat, and the chorus turns to G major on lead guitar: youth at full speed.",
+          insp: "Rock Lee and Might Guy: the springtime of youth, at the pace of Seishun Kyousoukyoku.",
+          inst: ["flute", "lead guitar", "rhythm guitar", "brass", "strings", "nylon guitar", "pad", "bass", "drum kit"],
+          S: [{ n: "Ready", bars: 4, ch: "0m 0m -2M -2M", comp: "power", bass: "eighth", drums: "half", lv: .8, riser: 1 },
+              { n: "Run", bars: 8, ch: "0m 3M -2M 0m 0m 3M -2M 7M", comp: "chug", bass: "eighth", drums: "punk", lead: "flute",
+                mel: "0 19 2, 2 19 2, 4 19 2, 6 24 6, 12 22 2, 14 19 2 | 0 15 2, 2 15 2, 4 15 2, 6 19 6, 12 17 2, 14 15 2 | 0 14 2, 2 14 2, 4 14 2, 6 17 6, 12 19 2, 14 22 2 | 0 24 2, 2 22 2, 4 19 2, 6 19 10 | 0 19 2, 2 19 2, 4 19 2, 6 24 6, 12 22 2, 14 24 2 | 0 22 2, 2 22 2, 4 22 2, 6 19 6, 12 22 2, 14 24 2 | 0 17 2, 2 17 2, 4 17 2, 6 22 6, 12 21 2, 14 22 2 | 0 23 2, 2 23 2, 4 23 2, 6 23 10" },
+              { n: "Whirlwind", bars: 8, ch: "3M -2M 0m -4M 3M -2M -4M -2M", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", oct: -12, dbl: "flute", ext: ["strings"],
+                mel: "0 22 4, 4 19 2, 6 22 4, 10 27 6 | 0 26 4, 4 22 2, 6 26 4, 10 22 6 | 0 24 4, 4 19 2, 6 24 4, 10 27 6 | 0 27 4, 4 24 2, 6 22 4, 10 20 6 | 0 22 4, 4 19 2, 6 22 4, 10 27 6 | 0 29 4, 4 26 2, 6 22 4, 10 26 6 | 0 27 4, 4 24 2, 6 27 4, 10 24 6 | 0 26 4, 4 22 2, 6 26 4, 10 29 6" },
+              { n: "Breath", bars: 4, ch: "0m -4M 3M -2M", comp: "nylon", drums: "soft", lead: "flute", ext: ["pad"], riser: 1, lv: 1.4,
+                mel: "0 19 2, 2 19 2, 4 19 2, 6 24 10 | 0 20 2, 2 20 2, 4 20 2, 6 24 10 | 0 22 2, 2 22 2, 4 22 2, 6 19 10 | 0 17 2, 2 17 2, 4 17 2, 6 14 10" },
+              { n: "Run II", bars: 8, ch: "0m 3M -2M 0m 0m 3M -2M 7M", comp: "chug", bass: "eighth", drums: "punk", lead: "flute", dbl: "brass",
+                mel: "0 12 2, 2 12 2, 4 12 2, 6 15 6, 12 19 2, 14 22 2 | 0 22 2, 2 22 2, 4 22 2, 6 19 6, 12 15 2, 14 19 2 | 0 17 2, 2 17 2, 4 17 2, 6 14 6, 12 17 2, 14 22 2 | 0 24 2, 2 22 2, 4 19 2, 6 19 10 | 0 19 2, 2 19 2, 4 19 2, 6 24 6, 12 22 2, 14 24 2 | 0 22 2, 2 22 2, 4 22 2, 6 19 6, 12 22 2, 14 24 2 | 0 17 2, 2 17 2, 4 17 2, 6 22 6, 12 21 2, 14 22 2 | 0 23 2, 2 23 2, 4 23 2, 6 23 10" },
+              { n: "Whirlwind II", bars: 8, ch: "3M -2M 0m -4M 3M -2M -2M 3M", comp: "power", bass: "eighth", drums: "punk", lead: "leadG", oct: -12, dbl: "brass", ext: ["strings"],
+                mel: "0 22 4, 4 19 2, 6 22 4, 10 27 6 | 0 26 4, 4 22 2, 6 26 4, 10 22 6 | 0 24 4, 4 19 2, 6 24 4, 10 27 6 | 0 27 4, 4 24 2, 6 22 4, 10 20 6 | 0 22 4, 4 19 2, 6 22 4, 10 27 6 | 0 29 4, 4 26 2, 6 22 4, 10 26 6 | 0 26 4, 4 22 2, 6 26 4, 10 29 6 | 0 27 16" }] }),
+        mk({ v: 4, k: "爆", name: "Bakuton", jp: "ばくとん", key: "G minor", bpm: 150, root: 43, wet: .24, gain: .58, form: [0, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 3, 4, 5],
+          desc: "Explosion Release. A fuse of muted guitars, a bright synth line shaping the clay, and a chorus that goes off on lead guitar, brass and odaiko. Art is an explosion.",
+          insp: "Deidara and the Stone's Explosion Corps: the village's weight thrown into a sprint.",
+          inst: ["synth lead", "lead guitar", "rhythm guitar", "brass", "strings", "shakuhachi", "koto", "pad", "bass", "drum kit", "odaiko", "gong", "wind"],
+          S: [{ n: "Fuse", bars: 4, ch: "0m 0m 0m 0m", comp: "chug", bass: "sub", drums: "half", lv: .85, riser: 1 },
+              { n: "Clay", bars: 8, ch: "0m 0m -4M -2M 0m 0m -4M 7M", comp: "chug", bass: "eighth", drums: "rock", lead: "synth",
+                mel: "0 12 1, 1 14 1, 2 15 1, 3 17 1, 4 19 1, 5 17 1, 6 19 1, 7 22 1, 8 24 8 | 4 22 4, 12 19 4 | 0 8 1, 1 10 1, 2 12 1, 3 14 1, 4 15 1, 5 17 1, 6 19 1, 7 20 1, 8 24 8 | 4 22 4, 12 17 4 | 0 24 1, 1 22 1, 2 19 1, 3 17 1, 4 15 1, 5 17 1, 6 15 1, 7 14 1, 8 12 8 | 4 15 4, 12 19 4 | 0 8 1, 1 10 1, 2 12 1, 3 14 1, 4 15 1, 5 17 1, 6 19 1, 7 20 1, 8 24 8 | 0 23 4, 6 23 2, 8 19 8" },
+              { n: "Art is an Explosion", bars: 8, ch: "0m 5M -2M 3M 0m 5M -4M 7M", comp: "power", bass: "heavy", drums: "punk", lead: "leadG", oct: -12, dbl: "brass", ext: ["strings", "odaiko"],
+                mel: "0 19 4, 6 19 2, 8 22 4, 14 24 2 | 0 24 4, 6 21 2, 8 24 4, 14 26 2 | 0 26 4, 6 22 2, 8 26 4, 14 27 2 | 0 27 4, 6 27 2, 8 22 4, 14 19 2 | 0 19 4, 6 19 2, 8 22 4, 14 24 2 | 0 24 4, 6 21 2, 8 24 4, 14 26 2 | 0 27 4, 6 24 2, 8 27 4, 14 24 2 | 0 26 4, 6 23 2, 8 26 8" },
+              { n: "Dust", bars: 4, ch: "0m -4M 0m 7M", comp: "koto", bass: "sub", lead: "shaku", ext: ["pad", "wind", "gong"], riser: 1,
+                mel: "4 19 4, 12 15 4 | 4 20 4, 12 15 4 | 4 19 4, 12 12 4 | 0 11 16" },
+              { n: "Clay II", bars: 8, ch: "0m 0m -4M -2M 0m 0m -4M 7M", comp: "chug", bass: "eighth", drums: "rock", lead: "synth", dbl: "brass",
+                mel: "0 24 1, 1 22 1, 2 19 1, 3 17 1, 4 15 1, 5 17 1, 6 15 1, 7 14 1, 8 12 8 | 4 15 4, 12 19 4 | 0 8 1, 1 10 1, 2 12 1, 3 14 1, 4 15 1, 5 17 1, 6 19 1, 7 20 1, 8 24 8 | 4 22 4, 12 14 4 | 0 12 1, 1 14 1, 2 15 1, 3 17 1, 4 19 1, 5 17 1, 6 19 1, 7 22 1, 8 24 8 | 4 22 4, 12 19 4 | 0 24 1, 1 22 1, 2 20 1, 3 19 1, 4 17 1, 5 15 1, 6 14 1, 7 12 1, 8 8 8 | 0 23 4, 6 23 2, 8 19 8" },
+              { n: "Katsu!", bars: 8, ch: "0m 5M -2M 3M 0m 5M 7M 0m", comp: "power", bass: "heavy", drums: "punk", lead: "leadG", oct: -12, dbl: "brass", ext: ["strings", "odaiko"],
+                mel: "0 19 4, 6 19 2, 8 22 4, 14 24 2 | 0 24 4, 6 21 2, 8 24 4, 14 26 2 | 0 26 4, 6 22 2, 8 26 4, 14 27 2 | 0 27 4, 6 27 2, 8 22 4, 14 19 2 | 0 19 4, 6 19 2, 8 22 4, 14 24 2 | 0 24 4, 6 21 2, 8 24 4, 14 26 2 | 0 26 4, 6 23 2, 8 26 4, 14 26 2 | 0 24 16" }] })
       ];
     })()
 
@@ -17458,6 +17669,19 @@ const Music = (() => {
   SCORE_PIECES.push(...BAND_PIECES);
   // 11.9: each village theme rotates through its songs (its own first, then the two written for it in 11.9)
   SCORE_PIECES.forEach((p, k) => { if (p.audition != null) { const T = THEMES[p.audition]; (T.songs ||= [T.piece]).push(k); T.si = 0; } });
+  /* p651: Jay's picked village songs (2026-12-13). MUS651.set(0) takes them out of the rotations */
+  const MUS651 = window.MUS651 = { on: 1, names: ["Kizuna", "Ikazuchi", "Muon no Kiri", "Suna no Kioku", "Shinobigatana", "Konoha Senpū", "Bakuton"],
+    set(v) { this.on = v ? 1 : 0; THEMES.forEach(T => { if (!T.songs) return; T.all651 ||= T.songs.slice(); T.songs = T.all651.filter(k => this.on || !this.names.includes(SCORE_PIECES[k].name));
+      if (!T.songs.includes(T.piece)) { T.si = 0; T.piece = T.songs[0]; T.bpm = SCORE_PIECES[T.piece].bpm; if (THEMES[cur] === T) step = 0; } else T.si = T.songs.indexOf(T.piece); }); try { updBtn(); } catch (e) {} },
+    list() { return THEMES.map(T => (T.songs || []).map(k => { const p = SCORE_PIECES[k]; return { name: p.name, bars: p.bars, bpm: p.bpm, sec: Math.round(p.bars * 240 / p.bpm) }; })); },
+    go(nm) { const k = SCORE_PIECES.findIndex(p => p.name === nm), p = SCORE_PIECES[k], T = p && THEMES[p.audition]; if (!T || !T.songs || !T.songs.includes(k)) return false;
+      T.si = T.songs.indexOf(k); T.piece = k; T.bpm = p.bpm; if (cur === p.audition) { step = 0; updBtn(); } else play(p.audition); return true; },
+    walk(nm) { const pc = SCORE_PIECES.find(p => p.name === nm); if (!pc) return 0; const keep = [ac, master, rev, noise], oc = new OfflineAudioContext(2, 64, 44100); let n = 0; ac = oc;
+      try { master = oc.createGain(); rev = oc.createConvolver(); noise = oc.createBuffer(1, 4410, 44100); const o = oc.createGain(); for (; n < pc.bars * 16; n++) pieceStep(pc, n, .1 + n * .01, o); } finally { [ac, master, rev, noise] = keep; pc._g = null; }
+      return n; } };
+  /* p653: the hand-scored village songs play through LOOP653.n times */
+  SCORE_PIECES.forEach(p => { const n = LOOP653.n[p.name]; if (!n || p.l653 || typeof p.step !== "function") return; const b = p.bars, f = p.step; p.l653 = 1;
+    Object.defineProperty(p, "bars", { get: () => b * (LOOP653.on ? n : 1), enumerable: true, configurable: true }); p.step = function (s, bar, t, o, sd) { return f.call(this, s, bar % b, t, o, sd); }; });
   function nextSong(i) { const T = THEMES[i]; if (!T || !T.songs) return; T.si = (T.si + 1) % T.songs.length; T.piece = T.songs[T.si]; T.bpm = SCORE_PIECES[T.piece].bpm; }
   function pieceStep(pc, st, t, out) {
     const sd = 60 / pc.bpm / 4, x = st % (pc.bars * 16);
@@ -20881,7 +21105,7 @@ const VSTAGE = (() => {
   api.add = (vi, f, bd, toG) => {
     const id = PICK[VIL[vi].id], a = AS(), inf = INFO[id]; if (!api.on || !id || !inf || !a || !a.get || typeof ARENA_STAGES === "undefined" || !ARENA_STAGES[id]) return;
     const z5 = typeof VO670 !== "undefined" ? VO670.zoneOf(vi) : null;   /* p670: five villages, the stage stands whole behind the base */
-    if (!z5 && typeof VO670 !== "undefined" && VO670.home(vi)) return;   /* p670: a district built in code stands there instead */
+    if (!z5 && typeof VO670 !== "undefined" && (VO670.home(vi) || VO670.none(vi))) return;   /* p671 */   /* p670: a district built in code stands there instead */
     const s = z5 ? z5.s : window.__vsS || SCALE;
     let ux = f.x - W / 2, uy = f.y - W / 2; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
     // two villages: the bases sit in the map's corners, whose open ground runs to the edge, so the stage starts at the edge;
@@ -20930,26 +21154,25 @@ const VSTAGE = (() => {
     return out.length ? new src.constructor(out) : null; };
   // p670, five villages: the whole stage stands behind the base. A piece goes only when it stands on, or its top leans
   // over, ground the stage leaves alone (zone.prot: the lanes and their shoulders, the fountain plaza, the village model)
-  const keep5 = (k, M, st) => {
-    const { box, tri } = pieces(k.geo), ok = new Uint8Array(box.length), lean = 1 / Math.tan(PITCH), z = st.zone;
-    for (let q = 0; q < box.length; q++) { const b = box[q]; if (b[4] <= 0) continue;
-      const up = b[4] * st.s * lean / SC; let bad = false;
-      for (let a = 0; a < 3 && !bad; a++) for (let c = 0; c < 3; c++) { v3.set(b[0] + (b[3] - b[0]) * a / 2, 0, b[2] + (b[5] - b[2]) * c / 2).applyMatrix4(M);
-        const px = v3.x / SC + C.x, py = v3.z / SC + C.y; if (z.prot(px, py) || z.prot(px, py - up)) { bad = true; break; } }
-      if (!bad) ok[q] = 1; }
-    const src = k.geo.index.array, out = [];
-    for (let t = 0; t < tri.length; t++) if (ok[tri[t]]) out.push(src[t * 3], src[t * 3 + 1], src[t * 3 + 2]);
-    return out.length ? new src.constructor(out) : null; };
+  const keep5 = (k, M, st) => {   /* p671: by triangle, not by connected piece: a wall no longer goes while its windows stay */
+    const p = k.geo.attributes.position.array, src = k.geo.index.array, out = [], z = st.zone, e = M.elements, hk = st.s / Math.tan(PITCH) / SC; let cut = 0;
+    for (let t = 0; t < src.length; t += 3) { const a = src[t] * 3, b = src[t + 1] * 3, c = src[t + 2] * 3, lx = (p[a] + p[b] + p[c]) / 3, lz = (p[a + 2] + p[b + 2] + p[c + 2]) / 3, top = Math.max(p[a + 1], p[b + 1], p[c + 1]);
+      const px = (e[0] * lx + e[8] * lz + e[12]) / SC + C.x, py = (e[2] * lx + e[10] * lz + e[14]) / SC + C.y;
+      if (z.prot(px, py) || (top > 0 && z.prot(px, py - top * hk))) { cut++; continue; } out.push(src[t], src[t + 1], src[t + 2]); }
+    st.cut = (st.cut || 0) + cut; return !out.length ? null : cut ? new src.constructor(out) : src; };
+  // p671: a stage is modelled to be seen from inside its arena; behind a base its walls and roofs are drawn from both sides
+  const mat2 = m0 => { if (m0.side === T.DoubleSide) return m0; const key = m0.uuid + "2s"; let m = api.tm.get(key); if (m) return m; m = m0.clone(); if (m0.onBeforeCompile) m.onBeforeCompile = m0.onBeforeCompile;
+    if (Object.prototype.hasOwnProperty.call(m0, "customProgramCacheKey")) m.customProgramCacheKey = m0.customProgramCacheKey; m.side = T.DoubleSide; api.tm.set(key, m); return m; };
   const make = (r, st) => {
     const inf = INFO[st.id], g = new T.Group(), s = st.s, c = Math.cos(st.yaw), sn = Math.sin(st.yaw);
     g.name = "vstage:" + st.id; g.rotation.y = st.yaw; g.scale.setScalar(s);
     g.position.set(mx(st.x) - (inf[0] * c + inf[1] * sn) * s, .05, mz(st.y) - (-inf[0] * sn + inf[1] * c) * s); g.updateMatrix();
-    let tris = 0;
-    for (const k of r.meshes) { if (k.sky || (k.floor && !(st.zone && st.zone.floor)) || !k.geo.index || (st.zone && k.geo.index.count < 90)) continue;   /* p670 */
+    let tris = 0; st.cut = 0;
+    for (const k of r.meshes) { if (k.sky || (k.floor && !(st.zone && st.zone.floor)) || !k.geo.index) continue;   /* p670, p671: small roofs and panes are drawn too */
       const ix = st.zone ? keep5(k, g.matrix, st) : keepIx(k, g.matrix, s); if (!ix) continue;
       const geo = new T.BufferGeometry(); for (const a in k.geo.attributes) geo.setAttribute(a, k.geo.attributes[a]);
       geo.setIndex(new T.BufferAttribute(ix, 1)); geo.computeBoundingSphere(); tris += ix.length / 3;
-      const me = new T.Mesh(geo, st.zone && st.zone.gray ? matGray(k.mat, st.zone.gray) : matFor(k.mat, VIL[st.vi].id));   /* p670 */ me.renderOrder = k.order; me.receiveShadow = true; me.matrixAutoUpdate = false; g.add(me); }
+      const m5 = st.zone && st.zone.gray ? matGray(k.mat, st.zone.gray) : matFor(k.mat, VIL[st.vi].id), me = new T.Mesh(geo, st.zone ? mat2(m5) : m5);   /* p670, p671 */ me.renderOrder = k.order; me.receiveShadow = true; me.matrixAutoUpdate = false; g.add(me); }
     st.tris = tris; g.updateMatrixWorld(true); return g; };
   const drop = st => { if (st.g && st.g.parent) st.g.parent.remove(st.g); if (st.g) st.g.traverse(m => m.isMesh && m.geometry.dispose());
     st.g = null; const a = AS(); if (a && a.pin) a.pin.delete(st.id); };
@@ -20986,7 +21209,9 @@ const VO670 = { on: 1, solid: 1, stage: 1, n: 0, sets: [], zones: [], seats: [],
   // the stage behind each base: s scale, d how far behind the fountain its content centre stands, side: shift along the rim
   // (game units, to the left seen from the map centre), floor: draw the stage's own floor too, gray: [how much of its own colour stays, r, g, b of the stone it turns to] so it sits in its land.
   // Mist has none: its stage is a forest arena, so a Kiri district built in code stands behind its base instead (VO_.HOME)
-  ST: { leaf: { s: .22, d: 1385, side: 700 }, sand: { s: .22, d: 1775, side: 0 }, cloud: { s: .22, d: 1960, side: 0, floor: 1, gray: [.3, .9, .9, 1.12] }, stone: { s: .22, d: 1290, side: 0 } },
+  ST: { sand: { s: .22, d: 1500, side: 0 }, cloud: { s: .22, d: 1800, side: 0, floor: 1, gray: [.3, .9, .9, 1.12] }, stone: { s: .22, d: 1100, side: 0 } },   /* p671 whole stage buildings */
+  // p671 (Jay 2026-12-13: for Leaf "just use" the Hidden Leaf village with the water around it): these villages get no stage at all in Five Villages
+  NONE: { leaf: 1 },
   // per stage, from its triangles between 6 and 80 units above its floor (studio/handoffs/backdrops-thread/wip/probe:
   // stagedump.js, stagecol.py): bounds [x0, z0, x1, z1] and blocking circles x, z, r, ... in stage units at scale 1
   FOOT: {
@@ -21017,9 +21242,11 @@ VO670.zone = (i, vc) => {
 VO670.zoneOf = i => VO670.zones.find(z => z.i === i) || null;
 // true when a village's own district stands behind its base: its stage is then left out
 VO670.home = i => (VO670.seats || []).some(s => s.home === i);
+VO670.none = i => !!VO670.five && !!VO670.NONE[VIL[i].id];   /* p671: no stage behind this base (true only in Five Villages with VO670.stage on) */
 // called once per new world, before the villages are dressed: where the stages and the set pieces will stand
-VO670.begin = VCS => { VO670.zones = []; VO670.seats = []; VO670.old = []; VO670.sets = []; VO670.cl = []; VO670.n = VO670.fill = VO670.inst = VO670.parts = VO670.cols = VO670.ms = 0;
+VO670.begin = VCS => { VO670.five = 0; VO670.zones = []; VO670.seats = []; VO670.old = []; VO670.sets = []; VO670.cl = []; VO670.n = VO670.fill = VO670.inst = VO670.parts = VO670.cols = VO670.ms = 0;
   if (DUEL || ARENA || ACT.length < 3) return;
+  VO670.five = VO670.stage ? 1 : 0;   /* p671 */
   if (VO670.stage && typeof VSTAGE !== "undefined" && VSTAGE.PICK) ACT.forEach((i, j) => { const z = VO670.zone(i, VCS[j]); if (z) VO670.zones.push(z); });
   if (VO670.on) VO670.plan(VCS); };
 // a seat for every set piece: on its village's flank toward a neighbour, t along the outer lane from its own core (.5 is the
@@ -21772,8 +21999,8 @@ if (!renderer.getContext()) return { ok: false };
 cv.parentNode.insertBefore(glCv, cv);
 // full resolution: the long side reaches 1920 device pixels (1080×1920 on a phone held upright) wherever the screen has them.
 // The floor is the old fixed ratio, so the picture is never worse than before; between the two an adaptive scale settles.
-const PR_TOP = () => coarse ? Math.min(window.devicePixelRatio || 1, Math.max(1.5, 1920.5 / Math.max(window.innerWidth, window.innerHeight, 1))) : Math.min(2, Math.max(1.5, window.devicePixelRatio || 1)); // desktop: native up to 2x, 1x screens supersampled
-const PR_FLOOR = () => Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 1.75);
+const PR_TOP = () => coarse ? Math.min(window.devicePixelRatio || 1, Math.max(1.5, 1920.5 / Math.max(window.innerWidth, window.innerHeight, 1))) : (window.BDP ? window.BDP.top(Math.min(2, Math.max(1.5, window.devicePixelRatio || 1))) : Math.min(2, Math.max(1.5, window.devicePixelRatio || 1))); // desktop: native up to 2x, 1x screens supersampled   /* p615 */
+const PR_FLOOR = () => Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 1.75) * (window.BDP && window.BDP.on && !coarse ? window.BDP.floor : 1);   /* p615 */
 const res = { k: 1, cap: 1, t: 0, ft: [], probe: null, lock: false, lockMed: 0, gpu: false, slow: 0, good: 0, wait: 20 };
 function setRes() { if (typeof KURA !== "undefined" && KURA) { const pr = coarse ? Math.min(window.devicePixelRatio || 1, 2.4) : Math.min(2.5, Math.max(2, window.devicePixelRatio || 1)); if (Math.abs(renderer.getPixelRatio() - pr) > .005) renderer.setPixelRatio(pr); return; }
   const top = PR_TOP(), pr = window.__krScale ? clamp((window.devicePixelRatio || 1) * window.__krScale, .25, 4) : Math.max(PR_FLOOR(), top * res.k); if (Math.abs(renderer.getPixelRatio() - pr) > .005) renderer.setPixelRatio(pr); } // 12.13: a fixed scale from the settings
@@ -21865,6 +22092,10 @@ function dayTick() { const t = window.__dayT != null ? window.__dayT : (KURA || 
   C(scene.background, a.bg, b.bg); scene.fog.color.copy(scene.background); DAY.sx = L(a.sx, b.sx); DAY.sy = L(a.sy, b.sy); DAY.sz = L(a.sz, b.sz); try { vilAir(); } catch (e) {} try { riftGrade(); } catch (e) {} }
 const sun = new T.DirectionalLight("#fff1dc", .78); sun.castShadow = true;
 const SHM = window.__shm || Math.min(renderer.capabilities.maxTextureSize, coarse ? 2048 : 4096); sun.shadow.mapSize.set(SHM, SHM); sun.shadow.bias = -.0015; sun.shadow.normalBias = .4;
+window.__krGfx.bdp = { map: () => sun.shadow.mapSize.x,   /* p615 */
+  shadowMap: n => { n = Math.min(n, SHM); if (sun.shadow.mapSize.x === n) return; sun.shadow.mapSize.set(n, n); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } },
+  floor: () => { res.lock = false; res.probe = null; res.slow = 0; window.__krGfx.res(); },
+  busy: () => !window.__fixedRes && (!!res.probe || (!res.lock && res.k > Math.min(1, PR_FLOOR() / PR_TOP()) + .001)) };
 scene.add(sun, sun.target);
 const camera = new T.PerspectiveCamera(38, 1, 2, 2000);
 // after a lost GPU context (a phone backgrounding the tab, or running short of memory) the ground has to be painted again:
@@ -34952,13 +35183,14 @@ function kkStep(T) {
     if (u.zPu && t % 50 === 49) for (const a of T) if (a.alive && a.side === u.side) { if (a.stn > 0) { a.stn = 0; a.sti = 25; } a.slw = 0; a.wk = 0; a.brnT = 0; a.gwT = 0; kkHeal(u, a, a.max * u.zPu); }
     if (u.stn > 0) { if (--u.stn === 0) u.sti = 25; continue; }
     const en = kkLive(T, u.side === "a" ? "b" : "a"); if (!en.length) return;
-    const tg = kkNearest(u, en); u.tg = tg;
+    const tg = KKC.on && KKC.move ? kkcTarget(u, en) : kkNearest(u, en); u.tg = tg;   /* p614 */
+    if (KKC.on && KKC.move && kkcMove(u, tg, en, T)) continue;   /* p614 */
     if (kkHxd(u.r, u.c, tg.r, tg.c) <= u.rng) {
       if (u.cd > 0) u.cd--;
       else { kkAct(u, tg); const fz = T.some(o => o.fzh && o.alive && o.side !== u.side && kkHxd(o.r, o.c, u.r, u.c) <= 2) ? 1 - Math.max(...T.filter(o => o.fzh && o.alive && o.side !== u.side && kkHxd(o.r, o.c, u.r, u.c) <= 2).map(o => o.fzh)) : 1;
         const as = (u.as + (u.zFo ? u.zFo * (u.foN || 0) : 0) + (u.fsgT > 0 ? u.fsg : 0)) * fz * (u.yun && t < 30 ? 1.3 : 1) * (u.fr > 0 ? 1.6 : 1) * (u.hst > 0 ? 1.4 : 1) * (u.slw > 0 ? .7 : 1) * (u.chT > 0 ? 1 - u.chS : 1); u.cd = Math.round(10 / Math.max(.2, as)); }
     } else if (u.mv > 0) u.mv--;
-    else { const s = kkPath(u, en); if (s) { u.r = s[0]; u.c = s[1]; kkEv({ k: "move", u }); } u.mv = u.slw > 0 ? 5 : 3; }
+    else { const s = kkPath(u, en); if (s) { u.r = s[0]; u.c = s[1]; kkEv({ k: "move", u }); } u.mv = u.slw > 0 ? 5 : KKC.on && KKC.move && u.rng <= 1 && !u.cr ? 2 : 3;   /* p614 */ }
   }
 }
 const kkHpSum = (T, s) => T.reduce((a, o) => a + (o.alive && o.side === s ? o.hp : 0), 0);
@@ -35301,7 +35533,7 @@ function kvSync(dt) {
       if (!g) { const p = kvHex(o.r, o.c); g = o.cr ? kvCreep(o, p) : kvMakeUnit(o.n, kvFoeTeam(), p.x, p.y, o.s); KV.en.set(o.id, g); if (!o.cr) g.face = Math.PI / 2; }
       if (o.side === "a" && o.u && o.u.uid) live.add(o.u.uid);
       if (KV.drag && KV.drag.g === g) continue;
-      step(g, kvHex(o.r, o.c), o.blinkT > 0);
+      if (KKC.on && KKC.fx) kkcStep(g, o, dt); else step(g, kvHex(o.r, o.c), o.blinkT > 0);   /* p614 */
       g.maxHp = o.max; g.hp = Math.max(0, o.hp); g.shield = o.sh; g.chakra = o.mana; g.maxCh = 60;
       if (o.alive && o.tg && o.tg.alive) { const gt = KV.en.get(o.tg.id) || (o.tg.u && KV.gu.get(o.tg.u.uid)); if (gt && Math.hypot(gt.x - g.x, gt.y - g.y) < (o.rng + .6) * KV_HX && Math.hypot(kvHex(o.r, o.c).x - g.x, kvHex(o.r, o.c).y - g.y) < 8) g.face = Math.atan2(gt.y - g.y, gt.x - g.x); }
       if (!o.alive && g.alive) g.alive = false;
@@ -35435,6 +35667,7 @@ function kvDown(e) {
   if (KV.selIt >= 0) { if (u) kvGiveItem(u); else KV.selIt = -1; KV.dirty = true; return; }
   if (u && !kvLocked(u)) { KV.drag = { u, g: KV.gu.get(u.uid), sx: e.clientX, sy: e.clientY, moved: false, id: e.pointerId }; try { kvEl("cv").setPointerCapture(e.pointerId); } catch (er) {} return; }
   if (u) { kvInfo(u); return; }
+  if (KKC.on && KKC.qol && kkcFoeTap(w)) return;   /* p614 */
   if (KV.sel) { const s = kvSpotAt(w); if (s) kvMove(KV.sel.u, s.loc); else kvTacGo(w); KV.sel = null; }
   else { kvCloseInfo(); kvTacGo(w); }
 }
@@ -36157,6 +36390,223 @@ function kvTip() {
   T.hidden = false; const r = T.getBoundingClientRect(), y = at.up ? at.y - r.height : at.y;
   T.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, at.left ? at.x - r.width : at.x)) + "px"; T.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y)) + "px";
 }
+
+// ---------------------------------------------------------------- p614: Kami Kura combat and quality of life
+// One switch for the whole patch (KKC.on) and one for each part:
+//   move  = the sim's role movement (the only part that changes how a fight plays out)
+//   fx    = pieces step, lunge, recoil and get knocked back; the enemy team runs in; each kind of jutsu has its own effects
+//   combo = every fourth basic attack is shown as one of the ninja's own jutsu (looks only, the damage is the sim's attack)
+//   qol   = enemy cards, income preview, the rounds ahead, the fight clock, range preview while dragging
+const KKC = { on: true, move: true, fx: true, combo: true, qol: true, v: 1 };
+try { window.KKC = KKC; } catch (e) {}
+const kkcOn = k => KKC.on && KKC[k];
+
+// ---------------------------------------------------------------- sim: who to hit and how each role moves
+// a ninja stays on the enemy it is hitting while that enemy lives and is in reach (no flicking between equal targets)
+function kkcTarget(u, en) {
+  const g = u.tg;
+  if (g && g.alive && g.side !== u.side && kkHxd(u.r, u.c, g.r, g.c) <= u.rng) return g;
+  return kkNearest(u, en);
+}
+// true when the ninja spent this tick moving: assassins leap behind the enemy line once, ranged ninjas step back from a
+// melee enemy that has reached them (at most once every three seconds, and only to a hex they can still fight from)
+function kkcMove(u, tg, en, T) {
+  if (u.cr) return false;
+  const t = KS.t;
+  if (u.role === "assassin" && !u.kcL && t >= 3 + (u.id % 3)) {
+    u.kcL = 1;
+    const e = en.slice().sort((a, b) => (b.rng > 1) - (a.rng > 1) || kkHxd(u.r, u.c, b.r, b.c) - kkHxd(u.r, u.c, a.r, a.c))[0];
+    if (e && kkHxd(u.r, u.c, e.r, e.c) > 1) {
+      const occ = new Set(T.filter(o => o.alive && o !== u).map(o => o.r * 7 + o.c)), back = u.side === "a" ? -1 : 1; let best = null, bs = -1e9;
+      for (const [dr, dc] of KK_HNB[e.r & 1]) { const r = e.r + dr, c = e.c + dc; if (r < 0 || r > 7 || c < 0 || c > 6 || occ.has(r * 7 + c)) continue;
+        const s = (r - e.r) * back * 10 - kkHxd(r, c, u.r, u.c); if (s > bs) { bs = s; best = [r, c]; } }
+      if (best) { const fr = u.r, fc = u.c; u.r = best[0]; u.c = best[1]; u.tg = e; u.cd = Math.max(u.cd, 3); u.mv = 0; kkEv({ k: "leap", u, fr, fc }); return true; }
+    }
+  }
+  if (u.rng > 1 && !(u.slw > 0) && t - (u.kcK ?? -99) >= 30) {
+    let near = false; for (const e of en) if (kkHxd(u.r, u.c, e.r, e.c) <= 1) { near = true; break; }
+    if (near) {
+      const occ = new Set(T.filter(o => o.alive && o !== u).map(o => o.r * 7 + o.c)), back = u.side === "a" ? 1 : -1; let best = null, bs = -1e9;
+      for (const [dr, dc] of KK_HNB[u.r & 1]) { const r = u.r + dr, c = u.c + dc; if (r < 0 || r > 7 || c < 0 || c > 6 || occ.has(r * 7 + c)) continue;
+        let md = 99, reach = false; for (const e of en) { const d = kkHxd(r, c, e.r, e.c); if (d < md) md = d; if (d <= u.rng) reach = true; }
+        if (md < 2 || !reach) continue;
+        const s = md * 10 + dr * back; if (s > bs) { bs = s; best = [r, c]; } }
+      if (best) { u.r = best[0]; u.c = best[1]; u.kcK = t; u.cd = Math.max(u.cd, 2); u.mv = 3; kkEv({ k: "move", u, kite: 1 }); return true; }
+      u.kcK = t - 20;   // boxed in: look again in a second
+    }
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- view: the pieces fight with their bodies
+const kkcG = o => o && (KV.en.get(o.id) || (o.u && o.u.uid && KV.gu.get(o.u.uid)));
+const kkcCol = g => g && g.def && NAT[g.def.nat] ? NAT[g.def.nat].c : "#c39cff";
+const kkcNat = g => g && g.def ? g.def.nat : "none";
+const kkc3 = fn => { try { if (window.R3 && R3.ok && R3.kura) fn(R3.kura, R3.kura.VFX); } catch (e) {} };
+const kkcLater = (s, fn) => G.pend.push({ at: G.t + s / Math.max(1, KV.spd), fn });
+// a piece's place this frame: it walks hex to hex (melee a little quicker), and on top of that it leans in on the enemy it
+// is hitting, lunges with each blow, recoils from its own shot and is shoved back by a heavy hit
+function kkcStep(g, o, dt) {
+  const p = kvHex(o.r, o.c), f = Math.max(1, KV.spd); let k = g.kc;
+  if (!k) { k = g.kc = { bx: g.x, by: g.y, sx: 0, sy: 0, kx: 0, ky: 0, lt: -9, lx: 0, ly: 0, la: 0 };
+    if (o.side === "b" && !o.cr && KS.t < 2 && KG.fight && !KG.fight.kcIn) { k.bx = p.x; k.by = p.y - 3.2 * KV_HY; k.intro = 1; g.x = k.bx; g.y = k.by; } }   // the enemy team runs in from its edge
+  const dx = p.x - k.bx, dy = p.y - k.by, d = Math.hypot(dx, dy);
+  const v = (k.leap ? 2100 : k.intro ? 760 : o.rng <= 1 ? 640 : 520) * f * dt, moving = d > 6;
+  if (d <= v) { k.bx = p.x; k.by = p.y; k.intro = 0;
+    if (k.leap) { k.leap = 0; g.dash = null; G.fx.push({ k: "burst", x: p.x, y: p.y, r: 70, col: kkcCol(g), t: G.t, dur: .35, poof: 1 }); kkc3((K3, VFX) => VFX.dust(K3.mx(p.x), K3.mz(p.y))); } }
+  else { k.bx += dx / d * v; k.by += dy / d * v; }
+  const tg = o.alive && o.tg && o.tg.alive ? kkcG(o.tg) : null; let sx = 0, sy = 0, ux = 0, uy = 0;
+  if (tg) { const ax = (tg.kc ? tg.kc.bx : tg.x) - k.bx, ay = (tg.kc ? tg.kc.by : tg.y) - k.by, l = Math.hypot(ax, ay) || 1; ux = ax / l; uy = ay / l;
+    if (!moving && o.rng <= 1 && !o.cr && l < KV_HX * 1.25) { sx = ux * 22; sy = uy * 22; } }
+  { const ex = sx - k.sx, ey = sy - k.sy, l = Math.hypot(ex, ey), s = 170 * f * dt; if (l <= s) { k.sx = sx; k.sy = sy; } else { k.sx += ex / l * s; k.sy += ey / l * s; } }
+  let lx = 0, ly = 0; const q = (G.t - k.lt) * f / .3;
+  if (q >= 0 && q < 1) { const a = k.la * (q < .3 ? q / .3 : 1 - (q - .3) / .7); lx = k.lx * a; ly = k.ly * a; }
+  if (k.kx || k.ky) { const z = Math.exp(-dt * 9 * f); k.kx *= z; k.ky *= z; if (Math.abs(k.kx) + Math.abs(k.ky) < .6) k.kx = k.ky = 0; }
+  if (!o.alive) { lx = ly = 0; }
+  const nx = k.bx + k.sx + lx + k.kx, ny = k.by + k.sy + ly + k.ky;
+  if (moving && d > 20) g.face = Math.atan2(dy, dx); else if (tg && !moving) g.face = Math.atan2(tg.y - ny, tg.x - nx);
+  g.x = nx; g.y = ny;
+}
+function kkcKnock(g, fx, fy, amt) { const k = g && g.kc; if (!k) return; const dx = g.x - fx, dy = g.y - fy, l = Math.hypot(dx, dy) || 1; k.kx = Math.max(-34, Math.min(34, k.kx + dx / l * amt)); k.ky = Math.max(-34, Math.min(34, k.ky + dy / l * amt)); }
+// what the sim did this frame, after the game's own handling: body movement, then each jutsu kind's own effects
+function kkcEvents(E) {
+  let heavy = 0;
+  for (const e of E) {
+    if (e.k === "atk") { const a = kkcG(e.u), t = kkcG(e.t); if (!a || !t || !a.kc) continue; const dx = t.x - a.x, dy = t.y - a.y, l = Math.hypot(dx, dy) || 1, k = a.kc;
+      k.lt = G.t; k.lx = dx / l; k.ly = dy / l; k.la = e.u.rng <= 1 ? (e.u.cr ? 20 : 30) : -9;
+      if (kkcOn("combo") && a.def && !e.u.cr) { a.kcN = (a.kcN || 0) + 1; if (a.kcN % 4 === 0 && G.t - (a.kcJ || -9) > .9) { a.kcJ = G.t; kkcFlourish(a, t); } } }
+    else if (e.k === "dmg") { const t = kkcG(e.t), a = kkcG(e.u); if (!t || !a || t === a || e.sub || !e.t.alive) continue; const sh = e.v / (e.t.max || 1);
+      if (sh > .035 && !e.t.cr) kkcKnock(t, a.x, a.y, Math.min(26, 7 + sh * 120));
+      if ((e.crit || sh > .16) && heavy++ < 4) { G.fx.push({ k: "ring", x: t.x, y: t.y, r: 34, col: e.crit ? "#ffd34d" : "#ffffff", t: G.t, dur: .22 }); kkc3((K3, VFX) => VFX.flash(K3.mx(t.x), 4, K3.mz(t.y), 5, e.crit ? "#ffd34d" : "#ffffff", .16)); } }
+    else if (e.k === "leap") { const g = kkcG(e.u); if (!g || !g.kc) continue; const p0 = kvHex(e.fr, e.fc), p1 = kvHex(e.u.r, e.u.c), l = Math.hypot(p1.x - p0.x, p1.y - p0.y) || 1;
+      g.kc.leap = 1; g.dash = { ux: (p1.x - p0.x) / l, uy: (p1.y - p0.y) / l, left: l, spd: 2100, e: { t: "dash" }, hit: new Set(), nat: kkcNat(g) };
+      G.fx.push({ k: "burst", x: p0.x, y: p0.y, r: 60, col: kkcCol(g), t: G.t, dur: .35, poof: 1 }); G.fx.push({ k: "beam", x: p0.x, y: p0.y, ex: p1.x, ey: p1.y, w: 7, col: kkcCol(g), nat: kkcNat(g), t: G.t, dur: .22 });
+      if (e.u.side === "a" || Math.random() < .5) G.nums.push({ x: p1.x, y: p1.y - 90, txt: "Ambush!", col: "#ffd34d", t: G.t, crit: 1 }); }
+    else if (e.k === "blink") { const g = kkcG(e.u); if (!g || !g.kc) continue; const k = g.kc;
+      G.fx.push({ k: "beam", x: k.bx, y: k.by, ex: g.x, ey: g.y, w: 6, col: "#ffd34d", t: G.t, dur: .2 }); k.bx = g.x; k.by = g.y; k.sx = k.sy = k.kx = k.ky = 0; k.leap = 0; g.dash = null; }
+    else if (e.k === "cast") { try { kkcCastFx(e); } catch (er) {} }
+    else if (e.k === "die") { const t = kkcG(e.t); if (t) { if (t.dash) t.dash = null; G.fx.push({ k: "burst", x: t.x, y: t.y, r: 54, col: "#e8e2d2", t: G.t, dur: .4, poof: 1 }); const a = kkcG(e.u); if (a && a !== t && t.kc) kkcKnock(t, a.x, a.y, 20); } }
+  }
+}
+// every fourth basic attack plays one of the ninja's own basic jutsu: its body animation, its signature effect, its
+// projectile or blast. Looks only: the sim has already dealt that attack's normal damage.
+function kkcFlourish(g, t) {
+  const ab = g.def.ab; if (!ab) return; let i = -1;
+  for (let n = 0; n < 3; n++) { const j = ((g.kcI || 0) + n) % 3, a = ab[j]; if (a && a.fx && a.fx.some(e => e.t === "proj" || e.t === "aoe" || e.t === "beam" || e.t === "zone" || e.t === "dash" || e.t === "blink")) { i = j; break; } }
+  if (i < 0) return; g.kcI = i + 1; const a = ab[i], tx = t.x, ty = t.y;
+  g.cds["QWE"[i]] = (g.cds["QWE"[i]] || 0) + 3; g.lastCast = { an: a.n, i, t: G.t, tx, ty };
+  for (const e of a.fx) {
+    if (e.t === "proj" || e.t === "aoe" || e.t === "zone" || e.t === "beam") { const n0 = G.projs.length; runFx(g, e.t === "zone" ? { ...e, dur: Math.min(e.dur || 1.2, 1.2) } : e, tx, ty); for (let k = n0; k < G.projs.length; k++) G.projs[k].tg = t; }
+    else if (e.t === "dash" || e.t === "blink") G.fx.push({ k: "burst", x: tx, y: ty, r: 70, col: NAT[(e.nat || g.def.nat)].c, t: G.t, dur: .35, an: e._an });
+  }
+  try { Sfx.jutsu(g, i, a); } catch (er) {}
+}
+// each kind of special jutsu shows what it does: who it hit, in what order, who it healed or shielded
+function kkcCastFx(e) {
+  const o = e.u, g = kkcG(o); if (!g || o.cr || !o.sk) return;
+  const K = o.sk, col = kkcCol(g), nat = kkcNat(g), hits = (e.hits || []).map(h => [h, kkcG(h)]).filter(h => h[1]), tg = kkcG(e.t) || g;
+  const P = x => ({ x: x.x, y: x.y });
+  const burst = (p, r, c, dur, x) => G.fx.push({ k: "burst", x: p.x, y: p.y, r, col: c || col, nat, t: G.t, dur: dur || .4, ...(x || {}) });
+  const ring = (u, r, c, dur) => G.fx.push({ k: "ring", x: u.x, y: u.y, r, col: c || col, t: G.t, dur: dur || .5, follow: u });
+  const beam = (a, b, w, c, dur) => G.fx.push({ k: "beam", x: a.x, y: a.y, ex: b.x, ey: b.y, w: w || 10, col: c || col, nat, t: G.t, dur: dur || .26 });
+  const slash = (u, r, a) => G.fx.push({ k: "slash", x: u.x, y: u.y, r, col, t: G.t, dur: .24, a });
+  const flash = (u, s, c) => kkc3((K3, VFX) => VFX.flash(K3.mx(u.x), 4, K3.mz(u.y), s, c || col, .2));
+  const each = (L, gap, fn) => L.forEach((h, i) => i ? kkcLater(i * gap, () => fn(h[1], i, h[0])) : fn(h[1], 0, h[0]));
+  const GREEN = "#7dffa8", SHLD = "#9fd0ff";
+  switch (K.k) {
+    case "strike": slash(tg, 40, g.face - .7); slash(tg, 40, g.face + .7); ring(tg, 46, col, .3); flash(tg, 7); kkcKnock(tg, g.x, g.y, 14); break;
+    case "burn": burst(tg, 60, "#ff8a3a", .5); for (let i = 1; i <= 3; i++) kkcLater(i * .45, () => { if (tg.alive) ring(tg, 30, "#ff8a3a", .35); }); break;
+    case "exe": slash(tg, 52, g.face - 1); slash(tg, 52, g.face + 1); kkcLater(.08, () => { slash(tg, 60, g.face); burst(tg, 70, "#ffffff", .3); flash(tg, 9, "#ffffff"); }); kkcKnock(tg, g.x, g.y, 22); break;
+    case "leech": slash(tg, 40, g.face); kkcLater(.12, () => { beam(P(tg), P(g), 8, "#ff6b8a", .3); ring(g, 40, GREEN, .5); }); break;
+    case "cleave": each(hits, .05, (u, i) => { slash(u, 38, g.face + (i % 2 ? .8 : -.8)); if (i) burst(u, 40, col, .3); kkcKnock(u, g.x, g.y, 12); }); break;
+    case "curse": each(hits, .06, u => { burst(u, 46, "#b07cff", .45); ring(u, 34, "#b07cff", .9); }); break;
+    case "nova": ring(g, 90, col, .45); kkcLater(.1, () => ring(g, 150, col, .5)); each(hits, .04, u => { burst(u, 44, col, .3); kkcKnock(u, g.x, g.y, 16); }); flash(g, 10); break;
+    case "pierce": { let from = P(g); each(hits, .05, u => { beam(from, P(u), 12, col, .28); burst(u, 34, col, .25); from = P(u); }); break; }
+    case "chain": { let from = P(g); each(hits, .09, u => { beam(from, P(u), 7, col, .22); burst(u, 36, col, .25); flash(u, 5); from = P(u); }); break; }
+    case "rain": each(hits, .14, u => { G.fx.push({ k: "tele", x: u.x, y: u.y, r: 44, col, t: G.t, dur: .16 }); kkcLater(.14, () => { burst(u, 54, col, .3); flash(u, 6); kkcKnock(u, u.x, u.y - 40, 8); }); }); break;
+    case "blink": slash(tg, 44, g.face - .8); slash(tg, 44, g.face + .8); burst(tg, 50, col, .3); each(hits.slice(1), .05, u => burst(u, 36, col, .25)); break;
+    case "shield": case "ward": each(hits, .05, u => { ring(u, 44, SHLD, .8); kkc3((K3, VFX) => VFX.ring(K3.mx(u.x), K3.mz(u.y), 1, 5, SHLD, .5, .6)); }); break;
+    case "rally": ring(g, 70, "#ffd34d", .4); kkcLater(.08, () => burst(g, 170, "#ffd34d", .45)); break;
+    case "heal": case "healall": case "dream": each(hits, .05, (u, i) => { if (u !== g) beam(P(g), P(u), 5, GREEN, .25); ring(u, 38, GREEN, .7); if (K.k === "dream") ring(u, 48, SHLD, .8); kkc3((K3, VFX) => VFX.mote(K3.mx(u.x), K3.mz(u.y), GREEN)); }); break;
+    case "warp": ring(g, 110, "#b07cff", .5); each(hits, .05, u => { burst(u, 40, "#b07cff", .35); ring(u, 30, "#b07cff", .8); }); break;
+    case "healdmg": slash(tg, 40, g.face); if (hits[1]) kkcLater(.1, () => { beam(P(g), P(hits[1][1]), 5, GREEN, .25); ring(hits[1][1], 38, GREEN, .7); }); break;
+  }
+}
+
+// ---------------------------------------------------------------- quality of life
+const KKC_CSS = `#kura .kkc-rt{display:inline-flex;gap:3px;align-items:center;margin-left:6px;vertical-align:middle}
+#kura .kkc-rt i{font-style:normal;font:700 11px var(--f-ui,sans-serif);width:20px;height:20px;display:grid;place-items:center;border-radius:5px;border:1px solid #6b5a3e;color:#d8cfb8;background:#1b1611}
+#kura .kkc-rt i.pve{color:#9fe08a;border-color:#4f7a44}#kura .kkc-rt i.dr{color:#ffd34d;border-color:#8a6d1c}#kura .kkc-rt i.aug{box-shadow:0 0 0 1px #c9a6ff inset}
+#kura .kkc-inc{color:#ffd34d;white-space:nowrap}#kura .kkc-inc small{color:#a69e8c}
+#kura .kkc-hpb{height:6px;border-radius:3px;background:#2a221a;overflow:hidden}#kura .kkc-hpb i{display:block;height:100%;background:#e0584c}
+@media (max-width:700px){#kura .kkc-rt{display:none}#kura .kkc-inc small{display:none}}`;
+const kkcRoundKind = r => KK_CAR.has(r) ? "dr" : kkIsPve(r) ? "pve" : "pvp";
+// what next round's payout will be if nothing changes, and how much more gold lifts the interest
+function kkcIncome(p) {
+  const int = Math.min(5, Math.floor(p.gold / 10)), st = p.ws >= 6 ? 3 : p.ws >= 4 ? 2 : p.ws >= 2 ? 1 : 0, ex = p.aug.includes("gamble") ? 1 : 0;
+  return { base: 5, int, st, ex, sum: kkIncome(p), more: int < 5 ? (int + 1) * 10 - p.gold : 0 };
+}
+function kkcHud() {
+  if (!kvEl("kkcCss")) { const s = document.createElement("style"); s.id = "kkcCss"; s.textContent = KKC_CSS; document.head.appendChild(s); }
+  const me = KG.me, top = kvEl("kkTop"), row = kvEl("kkShop") && kvEl("kkShop").querySelector(".kk-row");
+  if (top && KG.phase !== "over" && !top.querySelector(".kkc-rt")) {   // the rounds ahead
+    const G1 = { pvp: "⚔", pve: "獣", dr: "巻" }, N1 = { pvp: "a fight against another player", pve: "a camp to clear for loot", dr: "the Shinobi Draft" }; let h = "";
+    for (let r = KG.round + 1; r <= KG.round + 5; r++) { const k = kkcRoundKind(r), aug = KK_AUGR.includes(r); h += `<i class="${k}${aug ? " aug" : ""}" title="Round ${r}: ${N1[k]}${aug ? ", and a Kinjutsu to choose" : ""}">${G1[k]}</i>`; }
+    const sp = document.createElement("span"); sp.className = "kkc-rt"; sp.title = "The next five rounds"; sp.innerHTML = h; const ph = top.querySelector(".ph"); (ph || top).appendChild(sp);
+  }
+  if (row && !me.dead && KG.phase !== "over" && !row.querySelector(".kkc-inc")) {   // next round's income
+    const I = kkcIncome(me), sp = document.createElement("span"); sp.className = "kk-hint kkc-inc";
+    sp.title = `Next round: ${I.base} base + ${I.int} interest (1 per 10 Ryō held, up to 5)${I.st ? ` + ${I.st} for your streak` : ""}${I.ex ? ` + ${I.ex} from a Kinjutsu` : ""}. A won fight pays 1 more.`;
+    sp.innerHTML = `+${I.sum} 両 next${I.more > 0 ? ` <small>· ${I.more} more for +1</small>` : ""}`;
+    const gold = row.querySelector(".kk-gold"); if (gold && gold.nextSibling) row.insertBefore(sp, gold.nextSibling); else row.appendChild(sp);
+  }
+  if (KV.info && KV.info.foe) kkcFoeInfo(KV.info.foe, true);
+}
+// tap any ninja in a fight that is not yours to read its card: who it is, its health now, its jutsu and its items
+function kkcFoeAt(w) {
+  if (!KG.fight || !KG.fight.T.length || (KG.phase !== "fight" && KG.phase !== "result")) return null; let best = null, bd = 1e9;
+  for (const o of KG.fight.T) { if (!o.alive || o.cr || (o.side === "a" && o.u && o.u.uid && KV.gu.has(o.u.uid))) continue; const g = KV.en.get(o.id); if (!g) continue; const d = Math.hypot(g.x - w.x, g.y - (w.y + 25)); if (d < bd) { bd = d; best = o; } }
+  return bd < 70 ? best : null;
+}
+function kkcFoeTap(w) { const o = kkcFoeAt(w); if (!o) return false; kkcFoeInfo(o); return true; }
+function kkcFoeInfo(o, quiet) {
+  const e = kvEl("kkInfo"); if (!e || !KV) return; if (!KG.fight || !KG.fight.T.includes(o)) { kvCloseInfo(); return; }
+  const d = KK_U[o.n]; if (!d) return; KV.info = { foe: o }; KV.sel = null;
+  e.style.setProperty("--c", KV_KC[d.cost]); e.hidden = false;
+  e.innerHTML = `<div class="hd"><span class="ic">${kvIco(o.n)}</span><div><b>${kvEsc(d.name)}</b> <span class="st">${kvStars(o.s)}</span> <small style="color:#ff8a7a">enemy</small><br><small>${d.cost}-cost ${kvEsc(KK_TR[d.role] ? KK_TR[d.role].n : d.role)} · <span class="kkc-hpt">${Math.max(0, Math.round(o.hp))} / ${Math.round(o.max)}</span> health · ${Math.round(kkSb(o))} attack · range ${o.rng}</small></div><button class="x" data-a="close">✕</button></div>
+    <div class="kkc-hpb"><i style="width:${Math.max(0, Math.min(100, o.hp / o.max * 100)).toFixed(1)}%"></i></div>
+    <div class="kk-chips">${d.tr.filter(t => KK_TR[t]).map(t => `<span style="--c:${KK_TR[t].col}">${KK_TR[t].g} ${kvEsc(KK_TR[t].n)}</span>`).join("")}</div>
+    <p><b>${kvEsc(d.sk.nm || d.def.ab[3].n)}</b>: ${kvEsc(kvSkText(d))}</p>
+    ${(o.it || []).length ? o.it.map(k => `<p>${kvItIco(k).replace("<img", '<img style="width:18px;height:18px;vertical-align:middle"')} <b>${kvEsc(kkIName(k))}</b>: ${kvEsc(kkIText(k))}</p>`).join("") : `<p><small>No items.</small></p>`}`;
+}
+// the open enemy card follows the fight: its health number and bar move with every blow
+function kkcFoeLive() {
+  const o = KV && KV.info && KV.info.foe, e = kvEl("kkInfo"); if (!o || !e || e.hidden) return;
+  const t = e.querySelector(".kkc-hpt"), b = e.querySelector(".kkc-hpb i"); if (!t || !b) return;
+  t.textContent = o.alive ? Math.max(0, Math.round(o.hp)) + " / " + Math.round(o.max) : "defeated, 0 / " + Math.round(o.max);
+  b.style.width = (o.alive ? Math.max(0, Math.min(100, o.hp / o.max * 100)) : 0).toFixed(1) + "%";
+}
+
+// ---------------------------------------------------------------- hooks (each keeps the game's own function and adds to it)
+{ const f0 = kvEvents; kvEvents = function () { const E = KS.ev; f0();
+    if (!KKC.on || !KG || !KG.fight) return;
+    if (KKC.fx && E && E.length) kkcEvents(E);
+    if (KKC.qol) kkcFoeLive();
+    if (KKC.qol && KG.phase === "fight" && KS.t >= 500 && !KG.fight.kcOt && !KG.fight.spect) { KG.fight.kcOt = 1; kvBanner("Overtime", "All damage keeps rising until one side falls"); } }; }
+{ const f0 = kvFightStart; kvFightStart = function () { f0();
+    if (!kkcOn("fx") || !KG.fight || !KG.fight.T.length) return;
+    for (const o of KG.fight.T) { const g = kkcG(o); if (g) { g.kc = null; g.dash = null; g.kcN = 0; } }
+    if (!KG.fight.pve) KV.acc = -6.5 * Math.max(1, KV.spd);   // a breath for the enemy team to run in before the first blow
+  }; }
+{ const f0 = kvClearFight; kvClearFight = function () { for (const [, g] of KV.gu) { g.kc = null; if (g.dash) g.dash = null; } if (KV.info && KV.info.foe) kvCloseInfo(); f0(); }; }
+{ const f0 = kvRender; kvRender = function () { f0(); if (kkcOn("qol")) try { kkcHud(); } catch (e) {} }; }
+{ const f0 = kvTimeText; kvTimeText = function () { const s = f0();
+    if (kkcOn("qol") && KG.phase === "fight" && KG.fight && !KG.fight.spect && KG.fight.T.length) { const t = Math.floor(KS.t / 10); return (KS.t >= 500 ? "overtime " : "") + t + "s · " + s; }
+    return s; }; }
+// while you drag a ninja over the board, the hexes it could strike from there light up a little
+{ const f0 = kvLight; kvLight = function (cell) { f0(cell);
+    if (!kkcOn("qol") || !cell || !KV.cells || !KV.drag || !KV.drag.u) return; const d = KK_U[KV.drag.u.n], rng = d ? KK_RT[d.role][2] : 0; if (!rng) return;
+    for (const q of KV.cells) { if (q.r === cell.r && q.c === cell.c) continue; if (kkHxd(q.r, q.c, cell.r, cell.c) <= rng && q.r < cell.r + 1) q.m.material.opacity = Math.max(q.base, q.r < 4 ? .34 : .3); } }; }
 
 </script>
 
