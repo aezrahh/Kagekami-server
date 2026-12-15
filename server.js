@@ -62,7 +62,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), net = require('net');
 const { WebSocketServer } = require('ws');
 
-const VERSION = '2.7.2';
+const VERSION = '2.7.3';
 // what this server supports, so a game can check before offering a mode online (welcome.feat and /status)
 const FEATURES = ['acct', 'kage', 'vwar', 'arena'];
 const Store = require('./store');
@@ -142,7 +142,7 @@ function start(o = {}) {
   function serveHttp(req, res) {
     const hdr = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' };
     let u, rel; try { u = new URL(req.url, 'http://x'); rel = decodeURIComponent(u.pathname).replace(/^\/+/, ''); } catch (e) { res.writeHead(400, hdr); res.end(); return; }
-    if (rel === 'status') { res.writeHead(200, { ...hdr, 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify({ kageKami: true, version: VERSION, feat: FEATURES, rooms: rooms.size, players: count(), game: !!game, accounts: store ? store.kind : 'off' })); return; }
+    if (rel === 'status') { res.writeHead(200, { ...hdr, 'content-type': 'application/json', 'access-control-allow-origin': '*' }); res.end(JSON.stringify({ kageKami: true, version: VERSION, feat: FEATURES, rooms: rooms.size, players: count(), game: !!game, accounts: store ? store.kind : 'off', rankWinSeals: Math.max(1, Math.min(30, Math.round(+rankWinSeals) || 30)) })); return; }
     if (rel === 'kage') {   // the Top 500 Kage, read-only and public (names and short public ids only)
       const mode = u.searchParams.get('mode') || 'duel', J = (code, o) => { res.writeHead(code, { ...hdr, 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'max-age=30' }); res.end(JSON.stringify(o)); };
       if (!store) return J(200, { off: true });
