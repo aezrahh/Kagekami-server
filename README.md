@@ -113,6 +113,11 @@ the arena online only on a server that lists `arena`.
   is not a match), and each seat's games go to one account: signing in to another account on the same connection after a
   match doesn't count it again.
 
+## Server 2.7.3
+
+- `/status` now also reports `rankWinSeals`: the cap in force from `KK_RANK_WIN_SEALS` (1 to 30, default 30), so the
+  setting can be checked without opening the host's dashboard. It is a public tuning number, not a secret.
+
 ## Server 2.7.2
 
 - New setting `KK_RANK_WIN_SEALS` (1 to 30, default 30): the most seals one counted ranked win may add. Game 30.4 split each
